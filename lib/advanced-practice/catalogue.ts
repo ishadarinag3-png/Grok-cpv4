@@ -1,14 +1,15 @@
 /** Commissioning catalogue. Source references are reading assignments, not verified conclusions.
  * Preserve these chapter IDs independently from language and existing module IDs. */
 import type {SourceId} from "./sources";
+import {ADVANCED_LESSON_BODIES} from "./lesson-bodies";
 export {SOURCES} from "./sources";
 export type {SourceId} from "./sources";
 export type ReadingMode='en'|'pa'|'parallel';
-export interface Chapter {id:string; phase:number; title:string; pa:string; learning:string; learningPa:string; task:string; taskPa:string; sources:SourceId[]; locator:string; status:'draft'};
+export interface Chapter {id:string; phase:number; title:string; pa:string; learning:string; learningPa:string; task:string; taskPa:string; sources:SourceId[]; locator:string; status:'draft'; contentEn?:string; contentPa?:string; editorialStage?:'draft'};
 export interface Phase {number:number; title:string; pa:string; description:string; studio:string; engineering:string; chapters:Chapter[]}
 const c = (title:string,pa:string,learning:string,learningPa:string,task:string,taskPa:string,refs:SourceId[],locator:string) => ({title,pa,learning,learningPa,task,taskPa,sources:refs,locator,status:'draft' as const});
 function p(number:number,title:string,pa:string,description:string,studio:string,engineering:string,chapters:ReturnType<typeof c>[]):Phase{
-  return {number,title,pa,description,studio,engineering,chapters:chapters.map((ch,i)=>({...ch,phase:number,id:`ADV${number}.${String(i+1).padStart(2,'0')}`}))};
+  return {number,title,pa,description,studio,engineering,chapters:chapters.map((ch,i)=>{const id=`ADV${number}.${String(i+1).padStart(2,'0')}`;const body=ADVANCED_LESSON_BODIES[id];return {...ch,phase:number,id,...(body?{contentEn:body.contentEn,contentPa:body.contentPa,editorialStage:body.editorialStage}:{})}})};
 }
 export const PHASES:Phase[]=[
 p(20,'Appeals, complete bilingual trial and learning pilot','ਅਪੀਲ, ਪੂਰਾ ਮੁਕੱਦਮਾ ਅਤੇ ਅਭਿਆਸ','Follow one fictional collision file through trial and post-order choices.','Collision file and post-order desk','Original P20.01–31 / A20.01–04; pilot and commercial offers remain inactive.',[

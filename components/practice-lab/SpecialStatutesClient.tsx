@@ -1,4 +1,5 @@
 'use client';
+import Markdown from 'react-markdown';
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -320,6 +321,35 @@ export function SpecialStatutesClient() {
                       </article>
                     ))}
                   </div>
+                  {selectedLesson.supplements && selectedLesson.supplements.length > 0 && (
+                    <div className="space-y-3" aria-label="Additional draft study sections">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-primary)]">
+                        Additional Draft Study Sections · ਵਾਧੂ ਖਰੜਾ ਅਧਿਐਨ ਭਾਗ
+                      </h4>
+                      {selectedLesson.supplements.map((sup) => (
+                        <article
+                          key={sup.id}
+                          id={sup.id}
+                          className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 space-y-2"
+                        >
+                          <h5 className="text-sm font-semibold text-[var(--link-color)]">
+                            {sup.titleEn}
+                            <span lang="pa" className="font-gurmukhi font-normal block text-[var(--ink-secondary)]">
+                              {sup.titlePa}
+                            </span>
+                          </h5>
+                          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <div className="legal-prose text-sm">
+                              <Markdown>{sup.en}</Markdown>
+                            </div>
+                            <div lang="pa" className="legal-prose font-gurmukhi text-sm">
+                              <Markdown>{sup.pa}</Markdown>
+                            </div>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  )}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {(
                       [

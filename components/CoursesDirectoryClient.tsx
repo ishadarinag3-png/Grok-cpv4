@@ -18,6 +18,8 @@ import { Phase16VigilanceNdpsArmsPanel } from '@/components/courses/Phase16Vigil
 import { Phase17MatrimonialProtectiveRemediesPanel } from '@/components/courses/Phase17MatrimonialProtectiveRemediesPanel';
 import { Phase18MotorAccidentsMactPanel } from '@/components/courses/Phase18MotorAccidentsMactPanel';
 import { Phase19PunjabSpecialCyberFinancialPanel } from '@/components/courses/Phase19PunjabSpecialCyberFinancialPanel';
+import { Phase18PracticeSupplement } from '@/components/courses/Phase18PracticeSupplement';
+import { EssentialLawBooksReference } from '@/components/courses/EssentialLawBooksReference';
 
 type TrackFilter = 'all' | 'pre-trial' | 'special-property' | 'trial-evidence' | 'appellate-remedies';
 
@@ -415,8 +417,14 @@ export function CoursesDirectoryClient() {
       {/* Phase 18 — Motor Accidents, Rash & Negligent Driving & MACT Coordination Subject Module */}
       <Phase18MotorAccidentsMactPanel />
 
+      {/* Phase 18 supplement — motor accident practice points (Gemini research notes) */}
+      <Phase18PracticeSupplement />
+
       {/* Phase 19 — Punjab Special Statutes, Cyber & Financial Crime Files Subject Module */}
       <Phase19PunjabSpecialCyberFinancialPanel />
+
+      {/* Reference — Essential Law Books & Bare Acts */}
+      <EssentialLawBooksReference />
 
       {/* Owner-Published Custom Firestore Modules (if any) */}
       {ownerCourses.length > 0 && (
