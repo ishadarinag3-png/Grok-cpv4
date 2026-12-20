@@ -12,7 +12,7 @@ import {
   type PrecedentTreatmentStatus,
 } from './legal-verification';
 import { SAMPLE_JUDGMENTS, type LanguageMode } from './legal-data';
-import { SAMPLE_PRECEDENT_RECORDS } from './phase07/precedent-data';
+import { SAMPLE_PRECEDENT_RECORDS, DRAFT_VERIFIED_PRECEDENT_RECORDS } from './phase07/precedent-data';
 import { STATUTORY_MAPPINGS, type StatutoryMappingRecord } from './statutory-comparison';
 
 export type CourtFacetKey = 'supreme_court' | 'phhc' | 'district_sessions';
@@ -31,7 +31,7 @@ export interface LocalizedText {
 export interface IndexedJudgmentRecord {
   id: string;
   slug: string;
-  sourceDataset: 'legal_data_sample' | 'phase07_precedent_sample' | 'synthetic_demo_fixture';
+  sourceDataset: 'legal_data_sample' | 'phase07_precedent_sample' | 'synthetic_demo_fixture' | 'verified_sci_draft_brief';
   caseTitle: string;
   citation: string;
   neutralCitation?: string;
@@ -94,7 +94,7 @@ export interface JudgmentSearchResult {
 
 export const JUDGMENT_SEARCH_DISCLAIMER: LocalizedText = {
   en: 'Research & educational index only. Official court URLs alone never establish legal correctness; every judgment requires 4-part Sole-Owner verification (document, case identity, relevant paragraphs, subsequent treatment). No record is assumed "good_law". Always verify against official Supreme Court / P&H High Court records before court reliance.',
-  pa: 'ਸਿਰਫ਼ ਖੋਜ ਅਤੇ ਸਿੱਖਿਆ ਸੂਚੀ। ਸਿਰਫ਼ ਸਰਕਾਰੀ ਅਦਾਲਤੀ URL ਕਾਨੂੰਨੀ ਸਹੀ-ਪਣ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰਦਾ; ਹਰ ਫੈਸਲੇ ਲਈ 4-ਭਾਗਾਂ ਵਾਲੀ ਤਸਦੀਕ (ਦਸਤਾਵੇਜ਼, ਕੇਸ ਪਛਾਣ, ਪੈਰਾਗ੍ਰਾਫ਼, ਬਾਅਦ ਦਾ ਇਲਾਜ) ਲਾਜ਼ਮੀ ਹੈ। ਕਿਸੇ ਵੀ ਫੈਸਲੇ ਨੂੰ ਆਪਣੇ ਆਪ "good_law" ਨਹੀਂ ਮੰਨਿਆ ਜਾਂਦਾ।',
+  pa: 'ਸਿਰਫ਼ ਖੋਜ ਅਤੇ ਸਿੱਖਿਆ ਸੂਚੀ. ਸਿਰਫ਼ ਸਰਕਾਰੀ ਅਦਾਲਤੀ URL ਕਾਨੂੰਨੀ ਸਹੀ-ਪਣ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰਦਾ; ਹਰ ਫੈਸਲੇ ਲਈ 4-ਭਾਗਾਂ ਵਾਲੀ ਤਸਦੀਕ (ਦਸਤਾਵੇਜ਼, ਕੇਸ ਪਛਾਣ, ਪੈਰਾਗ੍ਰਾਫ਼, ਬਾਅਦ ਦਾ ਇਲਾਜ) ਲਾਜ਼ਮੀ ਹੈ. ਕਿਸੇ ਵੀ ਫੈਸਲੇ ਨੂੰ ਆਪਣੇ ਆਪ "good_law" ਨਹੀਂ ਮੰਨਿਆ ਜਾਂਦਾ.',
   hi: 'केवल शोध एवं शैक्षणिक सूचकांक। केवल आधिकारिक न्यायालय URL से कानूनी सत्यता सिद्ध नहीं होती; प्रत्येक निर्णय के लिए 4-स्तरीय सत्यापन (दस्तावेज़, केस पहचान, प्रासंगिक पैरा, पश्चातवर्ती उपचार) अनिवार्य है। किसी भी निर्णय को स्वतः "good_law" नहीं माना जाता।',
 };
 
@@ -256,7 +256,7 @@ const SYNTHETIC_FACET_FIXTURES: IndexedJudgmentRecord[] = [
     linkedStatutoryMappingIds: ['map-crpc-438-bnss-482', 'map-crpc-154-bnss-173'],
     headnote: {
       en: '[SYNTHETIC DEMO — NOT A REAL JUDGMENT] Structural fixture illustrating District & Sessions practice indexing for anticipatory bail and Zero-FIR transitional queries in Sangrur / Sunam courts.',
-      pa: '[ਨਕਲੀ ਡੈਮੋ — ਅਸਲ ਫੈਸਲਾ ਨਹੀਂ] ਸੰਗਰੂਰ/ਸੁਨਾਮ ਸੈਸ਼ਨ ਅਦਾਲਤਾਂ ਵਿੱਚ ਅਗਾਊਂ ਜ਼ਮਾਨਤ (ਧਾਰਾ 482 BNSS / 438 CrPC) ਅਤੇ ਜ਼ੀਰੋ-FIR ਖੋਜ ਢਾਂਚੇ ਦਾ ਡੈਮੋ।',
+      pa: '[ਨਕਲੀ ਡੈਮੋ — ਅਸਲ ਫੈਸਲਾ ਨਹੀਂ] ਸੰਗਰੂਰ/ਸੁਨਾਮ ਸੈਸ਼ਨ ਅਦਾਲਤਾਂ ਵਿੱਚ ਅਗਾਊਂ ਜ਼ਮਾਨਤ (ਧਾਰਾ 482 BNSS / 438 CrPC) ਅਤੇ ਜ਼ੀਰੋ-FIR ਖੋਜ ਢਾਂਚੇ ਦਾ ਡੈਮੋ.',
       hi: '[सिंथेटिक डेमो — वास्तविक निर्णय नहीं] संगरूर/सुनाम सत्र न्यायालय में अग्रिम जमानत (धारा 482 BNSS / 438 CrPC) व ज़ीरो-FIR खोज संरचना का डेमो।',
     },
     summary:
@@ -290,7 +290,7 @@ const SYNTHETIC_FACET_FIXTURES: IndexedJudgmentRecord[] = [
     linkedStatutoryMappingIds: ['map-ipc-302-bns-103', 'map-iea-25-27-bsa-23'],
     headnote: {
       en: '[SYNTHETIC DEMO — NOT A REAL JUDGMENT] Structural fixture demonstrating Division Bench facet filtering and evidence-backed precedent relationship metadata (citing case, source reference, paragraph excerpt, verification record ID, reviewer, and timestamp).',
-      pa: '[ਨਕਲੀ ਡੈਮੋ — ਅਸਲ ਫੈਸਲਾ ਨਹੀਂ] ਡਿਵੀਜ਼ਨ ਬੈਂਚ ਫਿਲਟਰ ਅਤੇ ਸਬੂਤ-ਅਧਾਰਤ ਪੂਰਵ-ਨਿਰਣਾ ਸਬੰਧ ਮੈਟਾਡੇਟਾ (ਧਾਰਾ 103 BNS / 23 BSA) ਦਾ ਢਾਂਚਾਗਤ ਡੈਮੋ।',
+      pa: '[ਨਕਲੀ ਡੈਮੋ — ਅਸਲ ਫੈਸਲਾ ਨਹੀਂ] ਡਿਵੀਜ਼ਨ ਬੈਂਚ ਫਿਲਟਰ ਅਤੇ ਸਬੂਤ-ਅਧਾਰਤ ਪੂਰਵ-ਨਿਰਣਾ ਸਬੰਧ ਮੈਟਾਡੇਟਾ (ਧਾਰਾ 103 BNS / 23 BSA) ਦਾ ਢਾਂਚਾਗਤ ਡੈਮੋ.',
       hi: '[सिंथेटिक डेमो — वास्तविक निर्णय नहीं] डिवीजन बेंच फ़िल्टर और साक्ष्य-आधारित पूर्वनिर्णय संबंध मेटाडेटा (धारा 103 BNS / 23 BSA) का संरचनात्मक डेमो।',
     },
     summary:
@@ -320,10 +320,124 @@ const SYNTHETIC_FACET_FIXTURES: IndexedJudgmentRecord[] = [
   },
 ];
 
+
+const VERIFIED_SCI_BILINGUAL_HEADNOTES: Record<string, { pa: string; hi: string }> = {
+  'prec-sci-sushila-aggarwal-2020': {
+    pa: '5-ਜੱਜ ਸੰਵਿਧਾਨਕ ਬੈਂਚ ਨੇ ਫੈਸਲਾ ਦਿੱਤਾ ਕਿ ਧਾਰਾ 438 CrPC (ਹੁਣ ਧਾਰਾ 482 BNSS) ਅਧੀਨ ਅਗਾਊਂ ਜ਼ਮਾਨਤ ਦੀ ਸੁਰੱਖਿਆ ਨੂੰ ਲਾਜ਼ਮੀ ਤੌਰ ਉੱਤੇ ਕਿਸੇ ਨਿਸ਼ਚਿਤ ਸਮੇਂ ਤੱਕ ਸੀਮਤ ਨਹੀਂ ਕੀਤਾ ਜਾਣਾ ਚਾਹੀਦਾ ਅਤੇ ਇਹ ਆਮ ਤੌਰ ਉੱਤੇ ਮੁਕੱਦਮੇ ਦੇ ਅੰਤ ਤੱਕ ਜਾਰੀ ਰਹਿੰਦੀ ਹੈ, ਜਦਕਿ ਵਿਸ਼ੇਸ਼ ਹਾਲਾਤਾਂ ਵਿੱਚ ਅਦਾਲਤ ਉਚਿਤ ਸ਼ਰਤਾਂ ਲਗਾ ਸਕਦੀ ਹੈ.',
+    hi: '5-न्यायाधीश संविधान पीठ ने निर्धारित किया कि धारा 438 CrPC (अब धारा 482 BNSS) के अंतर्गत अग्रिम जमानत की सुरक्षा को अनिवार्य रूप से निश्चित अवधि तक सीमित नहीं किया जाना चाहिए और यह सामान्यतः विचारण के अंत तक जारी रहती है।',
+  },
+  'prec-sci-satender-antil-2022': {
+    pa: 'ਸੁਪਰੀਮ ਕੋਰਟ ਨੇ ਨਿੱਜੀ ਆਜ਼ਾਦੀ ਅਤੇ ਧਾਰਾ 41 ਤੇ 41A CrPC (ਹੁਣ ਧਾਰਾ 35 BNSS) ਦੀ ਸਖ਼ਤ ਪਾਲਣਾ ਉੱਤੇ ਜ਼ੋਰ ਦਿੱਤਾ; ਨਿਰਦੇਸ਼ ਦਿੱਤਾ ਕਿ ਇਨ੍ਹਾਂ ਨਿਯਮਾਂ ਦੀ ਅਣਪਾਲਣਾ ਮੁਲਜ਼ਮ ਨੂੰ ਜ਼ਮਾਨਤ ਦਾ ਹੱਕਦਾਰ ਬਣਾਉਂਦੀ ਹੈ ਅਤੇ ਬੇਲੋੜੀ ਹਿਰਾਸਤ ਤੋਂ ਬਚਿਆ ਜਾਵੇ.',
+    hi: 'सर्वोच्च न्यायालय ने व्यक्तिगत स्वतंत्रता और धारा 41 तथा 41A CrPC (अब धारा 35 BNSS) के कठोर अनुपालन पर बल दिया और निर्देश दिया कि इनका उल्लंघन अभियुक्त को जमानत का अधिकारी बनाता है।',
+  },
+  'prec-sci-satender-antil-2026-insc-115': {
+    pa: 'ਸੁਪਰੀਮ ਕੋਰਟ (2026 INSC 115) ਨੇ ਸਪਸ਼ਟ ਕੀਤਾ ਕਿ ਧਾਰਾ 35(3) BNSS ਨੋਟਿਸ ਤੋਂ ਬਾਅਦ ਧਾਰਾ 35(6) ਅਤੇ 35(1)(b) BNSS ਅਧੀਨ ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੀ ਸ਼ਕਤੀ ਰੁਟੀਨ ਨਹੀਂ ਸਗੋਂ ਇੱਕ ਅਪਵਾਦ ਹੈ, ਅਤੇ ਪੁਲਿਸ ਅਧਿਕਾਰੀਆਂ ਨੂੰ ਲਾਜ਼ਮੀ ਲੋੜ ਤੋਂ ਬਿਨਾਂ ਗ੍ਰਿਫ਼ਤਾਰੀ ਤੋਂ ਗੁਰੇਜ਼ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ.',
+    hi: 'सर्वोच्च न्यायालय (2026 INSC 115) ने स्पष्ट किया कि धारा 35(3) BNSS नोटिस के पश्चात धारा 35(6) सहपठित 35(1)(b) BNSS के तहत गिरफ्तारी की शक्ति सामान्य प्रक्रिया नहीं बल्कि अपवाद है।',
+  },
+  'prec-sci-rakesh-kumar-paul-2017': {
+    pa: 'ਬਹੁਮਤ ਫੈਸਲੇ ਅਨੁਸਾਰ 90-ਦਿਨਾਂ ਦੀ ਡਿਫਾਲਟ ਜ਼ਮਾਨਤ ਮਿਆਦ ਸਿਰਫ਼ ਉੱਥੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ ਜਿੱਥੇ ਘੱਟੋ-ਘੱਟ ਸਜ਼ਾ 10 ਸਾਲ ਤੋਂ ਘੱਟ ਨਾ ਹੋਵੇ (ਜਾਂ ਮੌਤ/ਉਮਰ ਕੈਦ); 10 ਸਾਲ ਤੱਕ ਦੀ ਸਜ਼ਾ ਵਾਲੇ ਅਪਰਾਧ 60-ਦਿਨਾਂ ਦੀ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਆਉਂਦੇ ਹਨ ਅਤੇ ਚਲਾਨ ਪੇਸ਼ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਜ਼ਮਾਨਤ ਦੀ ਪੇਸ਼ਕਸ਼ ਕਰਨ ਉੱਤੇ ਇਹ ਅਟੱਲ ਅਧਿਕਾਰ ਬਣਦਾ ਹੈ.',
+    hi: 'बहुमत निर्णय के अनुसार 90 दिनों की डिफ़ॉल्ट जमानत अवधि केवल न्यूनतम 10 वर्ष (या मृत्यु/आजीवन कारावास) के अपराधों पर लागू होती है; 10 वर्ष तक की सजा वाले अपराध 60 दिनों की श्रेणी में आते हैं।',
+  },
+  'prec-sci-deepak-yadav-2022': {
+    pa: '3-ਜੱਜ ਬੈਂਚ ਨੇ ਜ਼ਮਾਨਤ ਤੋਂ ਬਾਅਦ ਦੁਰਵਰਤੋਂ ਕਾਰਨ ਜ਼ਮਾਨਤ ਰੱਦ ਕਰਨ ਅਤੇ ਅਪਰਾਧ ਦੀ ਗੰਭੀਰਤਾ, ਭੂਮਿਕਾ ਤੇ ਪਿਛੋਕੜ ਵਰਗੇ ਅਹਿਮ ਤੱਥਾਂ ਨੂੰ ਅਣਦੇਖਿਆ ਕਰਕੇ ਦਿੱਤੇ ਗਏ ਗ਼ੈਰ-ਵਾਜਬ ਜ਼ਮਾਨਤ ਹੁਕਮ ਨੂੰ ਰੱਦ ਕਰਨ ਵਿਚਕਾਰ ਸਪਸ਼ਟ ਅੰਤਰ ਦਰਸਾਇਆ.',
+    hi: '3-न्यायाधीश पीठ ने जमानत के बाद के कदाचार के आधार पर जमानत निरस्तीकरण और अपराध की गंभीरता, भूमिका व पृष्ठभूमि की अनदेखी कर पारित त्रुटिपूर्ण जमानत आदेश को निरस्त करने के बीच अंतर स्पष्ट किया।',
+  },
+  'prec-sci-tarun-kumar-2023-insc-1006': {
+    pa: 'ਸੁਪਰੀਮ ਕੋਰਟ (2023 INSC 1006) ਨੇ ਫੈਸਲਾ ਦਿੱਤਾ ਕਿ ਸਮਾਨਤਾ (Parity) ਜ਼ਮਾਨਤ ਦਾ ਇਕੱਲਾ ਜਾਂ ਮਸ਼ੀਨੀ ਆਧਾਰ ਨਹੀਂ ਹੈ; ਅਦਾਲਤਾਂ ਨੂੰ ਹਰੇਕ ਮੁਲਜ਼ਮ ਦੀ ਭੂਮਿਕਾ ਅਤੇ ਸਬੂਤਾਂ ਦੀ ਤੁਲਨਾ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ ਅਤੇ ਧਾਰਾ 21 ਅਧੀਨ ਤੇਜ਼ ਸੁਣਵਾਈ ਦਾ ਵੀ ਧਿਆਨ ਰੱਖਣਾ ਚਾਹੀਦਾ ਹੈ.',
+    hi: 'सर्वोच्च न्यायालय (2023 INSC 1006) ने निर्णय दिया कि समता (Parity) जमानत का एकमात्र या यांत्रिक आधार नहीं है; न्यायालय को प्रत्येक अभियुक्त की भूमिका व साक्ष्य की तुलना करनी होगी।',
+  },
+  'prec-sci-inhuman-conditions-1382-prisons-2024': {
+    pa: 'ਸੁਪਰੀਮ ਕੋਰਟ ਨੇ ਪੁਸ਼ਟੀ ਕੀਤੀ ਕਿ ਧਾਰਾ 479 BNSS 2023 ਦੇ ਲਾਭਦਾਇਕ ਉਪਬੰਧ (ਪਹਿਲੀ ਵਾਰ ਦੇ ਮੁਲਜ਼ਮਾਂ ਲਈ 1/3 ਹਿਰਾਸਤ ਸੀਮਾ ਅਤੇ ਧਾਰਾ 479(3) ਅਧੀਨ ਜੇਲ੍ਹ ਸੁਪਰਡੈਂਟ ਦੀ ਡਿਊਟੀ) 1 ਜੁਲਾਈ 2024 ਤੋਂ ਪਹਿਲਾਂ ਦਰਜ ਲੰਬਿਤ ਮਾਮਲਿਆਂ ਉੱਤੇ ਵੀ ਪਿਛਲੀ ਤਾਰੀਖ ਤੋਂ ਲਾਗੂ ਹੁੰਦੇ ਹਨ.',
+    hi: 'सर्वोच्च न्यायालय ने पुष्टि की कि धारा 479 BNSS 2023 के लाभकारी प्रावधान (प्रथम बार के अभियुक्तों हेतु 1/3 अवधि एवं धारा 479(3) का कर्तव्य) 1 जुलाई 2024 से पूर्व दर्ज लंबित मामलों पर भी पूर्वव्यापी रूप से लागू होते हैं।',
+  },
+  'prec-sci-general-insurance-council-2010': {
+    pa: 'ਸੁਪਰੀਮ ਕੋਰਟ ਨੇ Sunderbhai Ambalal Desai ਦੇ ਸਿਧਾਂਤਾਂ ਨੂੰ ਅੱਗੇ ਵਧਾਉਂਦਿਆਂ ਜ਼ਬਤ, ਬਰਾਮਦ ਅਤੇ ਲਾਵਾਰਿਸ ਵਾਹਨਾਂ ਦੀ ਫੋਟੋਗ੍ਰਾਫੀ ਤੇ ਪੰਚਨਾਮੇ ਉਪਰੰਤ ਮਾਲਕਾਂ ਅਤੇ ਬੀਮਾ ਕੰਪਨੀਆਂ ਨੂੰ ਤੁਰੰਤ ਸਪੁਰਦਾਰੀ/ਨਿਪਟਾਰੇ ਲਈ ਦੇਸ਼-ਵਿਆਪੀ ਨਿਰਦੇਸ਼ ਜਾਰੀ ਕੀਤੇ.',
+    hi: 'सर्वोच्च न्यायालय ने Sunderbhai Ambalal Desai के निर्देशों को आगे बढ़ाते हुए जब्त व बरामद वाहनों की शीघ्र सुपुर्दगी और बीमा कंपनियों के दावों के निस्तारण हेतु राष्ट्रव्यापी निर्देश जारी किए।',
+  },
+  'prec-sci-bishwajit-dey-2025-insc-32': {
+    pa: 'ਸੁਪਰੀਮ ਕੋਰਟ (2025 INSC 32) ਨੇ ਫੈਸਲਾ ਦਿੱਤਾ ਕਿ NDPS ਐਕਟ ਅਧੀਨ ਜ਼ਬਤ ਵਾਹਨ ਦੀ ਅੰਤਰਿਮ ਸਪੁਰਦਾਰੀ ਉੱਤੇ ਕੋਈ ਖਾਸ ਪਾਬੰਦੀ ਨਹੀਂ ਹੈ; ਪੈਰਾ 29-30 ਵਿੱਚ ਚਾਰ ਤੱਥ-ਆਧਾਰਤ ਸ਼੍ਰੇਣੀਆਂ ਨਿਰਧਾਰਤ ਕਰਦਿਆਂ ਬੇਕਸੂਰ ਤੀਜੇ ਪੱਖ ਦੇ ਮਾਲਕਾਂ ਨੂੰ ਸਪੁਰਦਾਰੀਨਾਮੇ ਉੱਤੇ ਵਾਹਨ ਛੱਡਣ ਨੂੰ ਤਰਜੀਹ ਦਿੱਤੀ ਗਈ.',
+    hi: 'सर्वोच्च न्यायालय (2025 INSC 32) ने स्पष्ट किया कि NDPS अधिनियम में जब्त वाहन की अंतरिम सुपुर्दगी पर कोई विशिष्ट रोक नहीं है और निर्दोष तृतीय-पक्ष मालिकों हेतु चार परिस्थितियां निर्धारित कीं।',
+  },
+  'prec-sci-denash-2025-insc-1258': {
+    pa: 'ਸੁਪਰੀਮ ਕੋਰਟ (2025 INSC 1258) ਨੇ ਫੈਸਲਾ ਦਿੱਤਾ ਕਿ NDPS ਨਿਯਮ 2022 (Drug Disposal Committee) ਮੂਲ NDPS ਐਕਟ ਦੀਆਂ ਧਾਰਾਵਾਂ 60(3) ਤੇ 63 ਅਤੇ ਧਾਰਾਵਾਂ 497 ਤੇ 503 BNSS (451/457 CrPC) ਤੋਂ ਉੱਪਰ ਨਹੀਂ ਜਾ ਸਕਦੇ; ਵਿਸ਼ੇਸ਼ ਅਦਾਲਤ/ਮੈਜਿਸਟ੍ਰੇਟ ਕੋਲ ਵਾਹਨ ਸਪੁਰਦਾਰੀ ਦਾ ਪੂਰਾ ਅਧਿਕਾਰ ਹੈ.',
+    hi: 'सर्वोच्च न्यायालय (2025 INSC 1258) ने निर्णय दिया कि NDPS नियम 2022 (ड्रग डिस्पोजल कमेटी) मूल अधिनियम की धारा 60(3)/63 और धारा 497/503 BNSS को अधिरोहित नहीं कर सकते।',
+  },
+  'prec-sci-parvinder-singh-2026-insc-519': {
+    pa: 'ਸੁਪਰੀਮ ਕੋਰਟ (2026 INSC 519) ਨੇ ਧਾਰਾ 223(1) BNSS ਦੇ ਪਹਿਲੇ ਪਰੰਤੂਕ ਨੂੰ ਧਾਰਾ 21 ਅਧੀਨ ਮੂਲ ਨਿਰਪੱਖ ਸੁਣਵਾਈ ਅਧਿਕਾਰ ਕਰਾਰ ਦਿੱਤਾ; ਸੁਣਵਾਈ ਤੋਂ ਬਿਨਾਂ ਲਿਆ ਗਿਆ ਸੰਘਿਆਨ ਸ਼ੁਰੂ ਤੋਂ ਹੀ ਰੱਦ (void ab initio) ਹੈ ਅਤੇ ਧਾਰਾ 531(2)(a) ਅਧੀਨ ਜਾਂਚ ਅਦਾਲਤੀ ਮਨ ਲਾਗੂ ਹੋਣ ਉੱਤੇ ਹੀ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ.',
+    hi: 'सर्वोच्च न्यायालय (2026 INSC 519) ने धारा 223(1) BNSS के प्रथम परंतुक को अनुच्छेद 21 के अंतर्गत सारवान अधिकार माना; सुनवाई के बिना लिया गया संज्ञान आरंभ से ही शून्य (void ab initio) है।',
+  },
+  'prec-sci-kushal-kumar-agarwal-2025-insc-760': {
+    pa: 'ਸੁਪਰੀਮ ਕੋਰਟ (2025 INSC 760) ਨੇ ਫੈਸਲਾ ਦਿੱਤਾ ਕਿ 1 ਜੁਲਾਈ 2024 ਤੋਂ ਬਾਅਦ ਦਾਇਰ ਸ਼ਿਕਾਇਤਾਂ ਉੱਤੇ ਅਧਿਆਇ XVI BNSS ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਅਤੇ ਧਾਰਾ 223(1) ਪਰੰਤੂਕ ਮੁਲਜ਼ਮ ਨੂੰ ਸੁਣਵਾਈ ਦਾ ਮੌਕਾ ਦਿੱਤੇ ਬਿਨਾਂ ਸੰਘਿਆਨ ਲੈਣ ਉੱਤੇ ਸਪਸ਼ਟ ਕਾਨੂੰਨੀ ਰੋਕ ਲਗਾਉਂਦਾ ਹੈ.',
+    hi: 'सर्वोच्च न्यायालय (2025 INSC 760) ने निर्धारित किया कि 1 जुलाई 2024 के पश्चात दायर परिवादों पर धारा 223(1) BNSS का प्रथम परंतुक अभियुक्त को सुने बिना संज्ञान लेने पर स्पष्ट वैधानिक रोक लगाता है।',
+  },
+  'prec-sci-sanjabij-tari-2025-insc-1158': {
+    pa: 'ਸੁਪਰੀਮ ਕੋਰਟ (2025 INSC 1158) ਨੇ ਧਾਰਾ 138 NI Act ਸ਼ਿਕਾਇਤਾਂ ਨੂੰ ਧਾਰਾ 223(1) BNSS ਪੂਰਵ-ਸੰਘਿਆਨ ਸੁਣਵਾਈ ਤੋਂ ਬਾਹਰ ਰੱਖਿਆ, Damodar S. Prabhu ਸਮਝੌਤਾ-ਖ਼ਰਚ ਸੂਚੀ (0%/5%/7.5%/10%) ਵਿੱਚ ਸੋਧ ਕੀਤੀ ਅਤੇ ਲਾਜ਼ਮੀ Synopsis ਤੇ ਇਲੈਕਟ੍ਰਾਨਿਕ/ਦਸਤੀ ਸੰਮਨ ਨਿਰਦੇਸ਼ ਦਿੱਤੇ.',
+    hi: 'सर्वोच्च न्यायालय (2025 INSC 1158) ने धारा 138 NI Act परिवादों को धारा 223(1) BNSS पूर्व-संज्ञान सुनवाई से बाहर रखा, समझौता शुल्क दर (0%/5%/7.5%/10%) संशोधित की और अनिवार्य सार-संक्षेप (Synopsis) का निर्देश दिया।',
+  },
+  'prec-sci-rakesh-ranjan-shrivastava-2024-insc-205': {
+    pa: 'ਸੁਪਰੀਮ ਕੋਰਟ (2024 INSC 205) ਨੇ ਸਪਸ਼ਟ ਕੀਤਾ ਕਿ ਧਾਰਾ 143A NI Act ਅਧੀਨ 20% ਤੱਕ ਅੰਤਰਿਮ ਮੁਆਵਜ਼ਾ ਲਾਜ਼ਮੀ ਨਹੀਂ ਸਗੋਂ ਵਿਵੇਕਾਧੀਨ ਹੈ; ਮੈਜਿਸਟ੍ਰੇਟ ਨੂੰ ਮੁੱਢਲੇ ਕੇਸ, ਬਚਾਅ ਦੀ ਸੰਭਾਵਨਾ ਅਤੇ ਵਿੱਤੀ ਸਮਰੱਥਾ ਦਾ ਤਰਕਪੂਰਨ ਮੁਲਾਂਕਣ ਕਰਨਾ ਲਾਜ਼ਮੀ ਹੈ.',
+    hi: 'सर्वोच्च न्यायालय (2024 INSC 205) ने स्पष्ट किया कि धारा 143A NI Act के अंतर्गत अंतरिम मुआवजा अनिवार्य नहीं बल्कि विवेकाधीन है और इसके लिए सकारण आदेश आवश्यक है।',
+  },
+  'prec-sci-srikant-upadhyay-2024-insc-202': {
+    pa: 'ਸੁਪਰੀਮ ਕੋਰਟ (2024 INSC 202) ਨੇ ਫੈਸਲਾ ਦਿੱਤਾ ਕਿ ਧਾਰਾ 82 CrPC (ਹੁਣ ਧਾਰਾ 84 BNSS) ਅਧੀਨ ਇਸ਼ਤਿਹਾਰੀ ਕਾਰਵਾਈ ਸ਼ੁਰੂ ਹੋਣ ਅਤੇ ਭਗੌੜਾ ਘੋਸ਼ਿਤ ਹੋਣ ਉਪਰੰਤ ਧਾਰਾ 438 CrPC / 482 BNSS ਅਧੀਨ ਅਗਾਊਂ ਜ਼ਮਾਨਤ ਆਮ ਤੌਰ ਉੱਤੇ ਵਰਜਿਤ ਹੈ; ਪਹਿਲਾਂ PO ਹੁਕਮ ਨੂੰ ਸਿੱਧੀ ਚੁਣੌਤੀ ਦੇਣੀ ਚਾਹੀਦੀ ਹੈ.',
+    hi: 'सर्वोच्च न्यायालय (2024 INSC 202) ने निर्णय दिया कि धारा 82 CrPC (अब धारा 84 BNSS) के तहत उद्घोषणा जारी होने के बाद अग्रिम जमानत सामान्यतः वर्जित है; पहले उद्घोषणा आदेश को चुनौती देनी चाहिए।',
+  },
+  'prec-sci-daljit-singh-2025-insc-21': {
+    pa: 'ਸੁਪਰੀਮ ਕੋਰਟ (2025 INSC 21) ਨੇ ਧਾਰਾ 174A IPC (ਹੁਣ ਧਾਰਾ 209 BNS) ਦੇ ਸੁਤੰਤਰ ਅਪਰਾਧ ਹੋਣ ਅਤੇ ਨੁਕਸਦਾਰ PO ਹੁਕਮ ਜਾਂ ਮੂਲ ਧਾਰਾ 138 NI Act ਵਿਵਾਦ ਦੇ ਸਮਝੌਤੇ ਉਪਰੰਤ consequential FIR ਰੱਦ ਕਰਨ ਦੇ ਮਾਪਦੰਡ ਸਪਸ਼ਟ ਕੀਤੇ.',
+    hi: 'सर्वोच्च न्यायालय (2025 INSC 21) ने धारा 174A IPC (अब धारा 209 BNS) की स्वतंत्र प्रकृति तथा त्रुटिपूर्ण उद्घोषणा या मूल विवाद के समझौते पर FIR निरस्तीकरण के मानदंड स्पष्ट किए।',
+  },
+};
+
+const FROM_VERIFIED_SCI_DRAFT_RECORDS: IndexedJudgmentRecord[] = DRAFT_VERIFIED_PRECEDENT_RECORDS.map((p) => {
+  const localized = VERIFIED_SCI_BILINGUAL_HEADNOTES[p.precedentId] ?? {
+    pa: `[ਡਰਾਫਟ — ਕਾਨੂੰਨੀ ਤਸਦੀਕ ਬਾਕੀ] ${p.ratio}`,
+    hi: `[ड्राफ्ट — कानूनी सत्यापन लंबित] ${p.ratio}`,
+  };
+  const citationLabel =
+    p.neutralCitation && !p.neutralCitation.startsWith('VERIFICATION PENDING')
+      ? p.neutralCitation
+      : p.reportedCitation && !p.reportedCitation.startsWith('VERIFICATION PENDING')
+        ? p.reportedCitation
+        : p.caseTypeNumberYear;
+
+  return {
+    id: p.precedentId,
+    slug: p.slug,
+    sourceDataset: 'verified_sci_draft_brief',
+    caseTitle: p.title,
+    citation: citationLabel,
+    neutralCitation: p.neutralCitation,
+    courtKey: classifyCourtKey(p.court),
+    courtName: p.court,
+    benchLabel: p.coram,
+    benchStrength: classifyBenchStrength(p.coram),
+    decisionDate: p.decisionDate,
+    decisionYear: extractYear(p.decisionDate),
+    statutes: p.applicableLaw,
+    linkedStatutoryMappingIds: inferLinkedStatutoryMappingIds(p.applicableLaw, `${p.title} ${p.ratio}`),
+    headnote: {
+      en: p.ratio,
+      pa: localized.pa,
+      hi: localized.hi,
+    },
+    summary: `${p.facts} ${p.reasoning} [Draft — Legal Verification Pending; grounded in official api.sci.gov.in PDF awaiting Sole-Owner 4-part review.]`,
+    officialSourceUrl: p.officialUrl || 'https://www.sci.gov.in/',
+    editorialStage: 'draft',
+    precedentTreatment: 'unverified',
+    treatmentScopeNote:
+      'Draft — Legal Verification Pending. Grounded in official api.sci.gov.in PDF; awaits Sole-Owner 4-part verification before publication.',
+    fourPartVerification: makeUnverifiedFourPart(p.officialUrl || 'https://www.sci.gov.in/'),
+    precedentRelationships: [],
+    syntheticDemoRecord: false,
+    punjabRelevance: p.punjabRelevance,
+  };
+});
+
 export const INDEXED_JUDGMENT_RECORDS: IndexedJudgmentRecord[] = [
   ...FROM_SAMPLE_JUDGMENTS,
   ...FROM_PRECEDENT_RECORDS,
   ...SYNTHETIC_FACET_FIXTURES,
+  ...FROM_VERIFIED_SCI_DRAFT_RECORDS,
 ];
 
 export function assertJudgmentSearchStorageSafety(): JudgmentSearchStoragePolicy {

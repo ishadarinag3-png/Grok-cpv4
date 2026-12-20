@@ -433,6 +433,556 @@ export const ADVANCED_LEGAL_GLOSSARY: readonly AdvancedGlossaryEntry[] = [
       hi: 'उन्मोचन आवेदन और BNS धारा 318 (छल) के बचाव में प्रारंभिक कपटपूर्ण आशय के अभाव को दर्शाने हेतु प्रयुक्त करें।',
     },
   },
+  {
+    id: "term-discharge",
+    category: "criminal_procedure",
+    term: {
+      en: "Discharge",
+      pa: "ਡਿਸਚਾਰਜ (ਦੋਸ਼ ਤੋਂ ਮੁਕਤੀ ਤੋਂ ਪਹਿਲਾਂ ਰਿਹਾਈ)",
+      hi: "उन्मोचन (डिस्चार्ज)",
+    },
+    transliteration: "Discharge / Bari",
+    definition: {
+      en: "Release of the accused before trial when the court finds no sufficient ground to proceed, for example under BNSS s. 250 in sessions cases triable on a police report and BNSS s. 262 in warrant cases.",
+      pa: "ਮੁਕੱਦਮਾ ਚੱਲਣ ਤੋਂ ਪਹਿਲਾਂ ਮੁਲਜ਼ਮ ਨੂੰ ਰਿਹਾਅ ਕਰਨਾ ਜਦੋਂ ਅਦਾਲਤ ਨੂੰ ਅੱਗੇ ਕਾਰਵਾਈ ਲਈ ਲੋੜੀਂਦਾ ਆਧਾਰ ਨਾ ਮਿਲੇ, ਜਿਵੇਂ ਪੁਲਿਸ ਰਿਪੋਰਟ ਉੱਤੇ ਸੈਸ਼ਨ ਕੇਸਾਂ ਵਿੱਚ BNSS ਧਾਰਾ 250 ਅਤੇ ਵਾਰੰਟ ਕੇਸਾਂ ਵਿੱਚ BNSS ਧਾਰਾ 262 ਅਧੀਨ.",
+      hi: "Release of the accused before trial when the court finds no sufficient ground to proceed, for example under BNSS s. 250 in sessions cases triable on a police report and BNSS s. 262 in warrant cases.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "CrPC ss. 227, 239",
+      newRef: "BNSS ss. 250, 262",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Sangrur Sessions practice drill: argue from the challan papers alone that the material, even if accepted, does not disclose the ingredients of the offence; keep discharge distinct from acquittal after trial.",
+      pa: "ਸੰਗਰੂਰ ਸੈਸ਼ਨ ਅਭਿਆਸ: ਸਿਰਫ਼ ਚਲਾਨ ਦੇ ਕਾਗ਼ਜ਼ਾਂ ਤੋਂ ਦਲੀਲ ਦਿਓ ਕਿ ਸਮੱਗਰੀ ਮੰਨ ਵੀ ਲਈ ਜਾਵੇ ਤਾਂ ਵੀ ਅਪਰਾਧ ਦੇ ਤੱਤ ਨਹੀਂ ਬਣਦੇ; ਡਿਸਚਾਰਜ ਨੂੰ ਟ੍ਰਾਇਲ ਤੋਂ ਬਾਅਦ ਬਰੀਅਤ ਤੋਂ ਵੱਖ ਰੱਖੋ.",
+      hi: "Sangrur Sessions practice drill: argue from the challan papers alone that the material, even if accepted, does not disclose the ingredients of the offence; keep discharge distinct from acquittal after trial.",
+    },
+  },
+  {
+    id: "term-framing-of-charge",
+    category: "criminal_procedure",
+    term: {
+      en: "Framing of Charge",
+      pa: "ਦੋਸ਼ ਤੈਅ ਕਰਨਾ (ਚਾਰਜ ਫਰੇਮ ਕਰਨਾ)",
+      hi: "आरोप विरचन",
+    },
+    transliteration: "Charge Frame Karna",
+    definition: {
+      en: "The stage where the court formally states the accusation to which the accused must plead, under BNSS s. 251 in sessions trials and BNSS s. 263 in warrant cases.",
+      pa: "ਉਹ ਪੜਾਅ ਜਿੱਥੇ ਅਦਾਲਤ ਰਸਮੀ ਤੌਰ ਤੇ ਉਹ ਦੋਸ਼ ਦੱਸਦੀ ਹੈ ਜਿਸ ਦਾ ਮੁਲਜ਼ਮ ਨੂੰ ਜਵਾਬ ਦੇਣਾ ਹੁੰਦਾ ਹੈ, ਸੈਸ਼ਨ ਟ੍ਰਾਇਲਾਂ ਵਿੱਚ BNSS ਧਾਰਾ 251 ਅਤੇ ਵਾਰੰਟ ਕੇਸਾਂ ਵਿੱਚ BNSS ਧਾਰਾ 263 ਅਧੀਨ.",
+      hi: "The stage where the court formally states the accusation to which the accused must plead, under BNSS s. 251 in sessions trials and BNSS s. 263 in warrant cases.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "CrPC ss. 228, 240",
+      newRef: "BNSS ss. 251, 263",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Before charge, confirm supply of police report and documents under BNSS s. 230; after charge, record the plea and the list of prosecution witnesses.",
+      pa: "ਦੋਸ਼ ਤੈਅ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ BNSS ਧਾਰਾ 230 ਅਧੀਨ ਪੁਲਿਸ ਰਿਪੋਰਟ ਅਤੇ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਸਪਲਾਈ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ; ਦੋਸ਼ ਤੋਂ ਬਾਅਦ ਮੁਲਜ਼ਮ ਦਾ ਜਵਾਬ ਅਤੇ ਸਰਕਾਰੀ ਗਵਾਹਾਂ ਦੀ ਸੂਚੀ ਦਰਜ ਕਰੋ.",
+      hi: "Before charge, confirm supply of police report and documents under BNSS s. 230; after charge, record the plea and the list of prosecution witnesses.",
+    },
+  },
+  {
+    id: "term-commitment-sessions",
+    category: "criminal_procedure",
+    term: {
+      en: "Commitment to Court of Session",
+      pa: "ਸੈਸ਼ਨ ਅਦਾਲਤ ਨੂੰ ਸੌਂਪਣਾ (ਕਮਿਟਮੈਂਟ)",
+      hi: "सत्र न्यायालय को सुपुर्दगी",
+    },
+    transliteration: "Commitment",
+    definition: {
+      en: "Sending a case by the Magistrate to the Court of Session when the offence is triable exclusively by it, under BNSS s. 232.",
+      pa: "ਜਦੋਂ ਅਪਰਾਧ ਸਿਰਫ਼ ਸੈਸ਼ਨ ਅਦਾਲਤ ਵੱਲੋਂ ਹੀ ਸੁਣਿਆ ਜਾ ਸਕਦਾ ਹੋਵੇ, ਤਾਂ ਮੈਜਿਸਟ੍ਰੇਟ ਵੱਲੋਂ ਕੇਸ ਸੈਸ਼ਨ ਅਦਾਲਤ ਨੂੰ ਭੇਜਣਾ, BNSS ਧਾਰਾ 232 ਅਧੀਨ.",
+      hi: "Sending a case by the Magistrate to the Court of Session when the offence is triable exclusively by it, under BNSS s. 232.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "CrPC s. 209",
+      newRef: "BNSS s. 232",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Track the commitment order, supply of documents and the date fixed before the Sessions Court in Sangrur; local listing practice: PENDING LOCAL VERIFICATION.",
+      pa: "ਸੌਂਪਣ ਦਾ ਹੁਕਮ, ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਸਪਲਾਈ ਅਤੇ ਸੰਗਰੂਰ ਸੈਸ਼ਨ ਅਦਾਲਤ ਅੱਗੇ ਤੈਅ ਤਾਰੀਖ਼ ਦਾ ਧਿਆਨ ਰੱਖੋ; ਸਥਾਨਕ ਪੇਸ਼ੀ ਪ੍ਰਬੰਧ: PENDING LOCAL VERIFICATION.",
+      hi: "Track the commitment order, supply of documents and the date fixed before the Sessions Court in Sangrur; local listing practice: PENDING LOCAL VERIFICATION.",
+    },
+  },
+  {
+    id: "term-default-bail",
+    category: "criminal_procedure",
+    term: {
+      en: "Default Bail (Statutory / Indefeasible Bail)",
+      pa: "ਡਿਫਾਲਟ ਜ਼ਮਾਨਤ (ਕਾਨੂੰਨੀ ਮਿਆਦ ਪੂਰੀ ਹੋਣ ਉੱਤੇ ਜ਼ਮਾਨਤ)",
+      hi: "डिफॉल्ट जमानत",
+    },
+    transliteration: "Default Zamanat",
+    definition: {
+      en: "Right to be released on bail when investigation is not completed within the statutory period and the accused is prepared to furnish bail, under the proviso to BNSS s. 187.",
+      pa: "ਜਦੋਂ ਜਾਂਚ ਕਾਨੂੰਨੀ ਮਿਆਦ ਅੰਦਰ ਪੂਰੀ ਨਾ ਹੋਵੇ ਅਤੇ ਮੁਲਜ਼ਮ ਜ਼ਮਾਨਤ ਦੇਣ ਲਈ ਤਿਆਰ ਹੋਵੇ, ਤਾਂ ਜ਼ਮਾਨਤ ਉੱਤੇ ਰਿਹਾਈ ਦਾ ਅਧਿਕਾਰ, BNSS ਧਾਰਾ 187 ਦੇ ਪਰੰਤੁਕ ਅਧੀਨ.",
+      hi: "Right to be released on bail when investigation is not completed within the statutory period and the accused is prepared to furnish bail, under the proviso to BNSS s. 187.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "CrPC s. 167(2)",
+      newRef: "BNSS s. 187",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Calculate the period from the date of remand, check the date and time of challan filing, and record readiness to furnish bail; verify the period applicable to the offence.",
+      pa: "ਰਿਮਾਂਡ ਦੀ ਮਿਤੀ ਤੋਂ ਮਿਆਦ ਗਿਣੋ, ਚਲਾਨ ਦਾਖ਼ਲ ਹੋਣ ਦੀ ਮਿਤੀ ਅਤੇ ਸਮਾਂ ਜਾਂਚੋ, ਅਤੇ ਜ਼ਮਾਨਤ ਦੇਣ ਦੀ ਤਿਆਰੀ ਦਰਜ ਕਰੋ; ਅਪਰਾਧ ਉੱਤੇ ਲਾਗੂ ਮਿਆਦ ਤਸਦੀਕ ਕਰੋ.",
+      hi: "Calculate the period from the date of remand, check the date and time of challan filing, and record readiness to furnish bail; verify the period applicable to the offence.",
+    },
+  },
+  {
+    id: "term-regular-bail",
+    category: "criminal_procedure",
+    term: {
+      en: "Regular Bail after Arrest",
+      pa: "ਗ੍ਰਿਫ਼ਤਾਰੀ ਤੋਂ ਬਾਅਦ ਨਿਯਮਤ ਜ਼ਮਾਨਤ",
+      hi: "गिरफ्तारी के बाद नियमित जमानत",
+    },
+    transliteration: "Niyamit Zamanat",
+    definition: {
+      en: "Release on bail of a person in custody, considered by a Magistrate under BNSS s. 480 in non-bailable offences or by the High Court or Court of Session under BNSS s. 483.",
+      pa: "ਹਿਰਾਸਤ ਵਿੱਚ ਵਿਅਕਤੀ ਨੂੰ ਜ਼ਮਾਨਤ ਉੱਤੇ ਰਿਹਾਅ ਕਰਨਾ, ਜਿਸ ਉੱਤੇ ਗ਼ੈਰ-ਜ਼ਮਾਨਤੀ ਅਪਰਾਧਾਂ ਵਿੱਚ ਮੈਜਿਸਟ੍ਰੇਟ BNSS ਧਾਰਾ 480 ਅਧੀਨ ਜਾਂ ਹਾਈ ਕੋਰਟ ਜਾਂ ਸੈਸ਼ਨ ਅਦਾਲਤ BNSS ਧਾਰਾ 483 ਅਧੀਨ ਵਿਚਾਰ ਕਰਦੀ ਹੈ.",
+      hi: "Release on bail of a person in custody, considered by a Magistrate under BNSS s. 480 in non-bailable offences or by the High Court or Court of Session under BNSS s. 483.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "CrPC ss. 437, 439",
+      newRef: "BNSS ss. 480, 483",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Address period of custody, role attributed, stage of investigation and likelihood of tampering; separate the grant from bond acceptance and robkar.",
+      pa: "ਹਿਰਾਸਤ ਦੀ ਮਿਆਦ, ਲਾਈ ਗਈ ਭੂਮਿਕਾ, ਜਾਂਚ ਦਾ ਪੜਾਅ ਅਤੇ ਸਬੂਤਾਂ ਨਾਲ ਛੇੜਛਾੜ ਦੀ ਸੰਭਾਵਨਾ ਬਾਰੇ ਦਲੀਲ ਦਿਓ; ਜ਼ਮਾਨਤ ਮਨਜ਼ੂਰੀ ਨੂੰ ਬਾਂਡ ਪ੍ਰਵਾਨਗੀ ਅਤੇ ਰੋਬਕਾਰ ਤੋਂ ਵੱਖ ਰੱਖੋ.",
+      hi: "Address period of custody, role attributed, stage of investigation and likelihood of tampering; separate the grant from bond acceptance and robkar.",
+    },
+  },
+  {
+    id: "term-examination-in-chief",
+    category: "evidence",
+    term: {
+      en: "Examination-in-Chief",
+      pa: "ਮੁੱਖ ਗਵਾਹੀ (ਪਰੀਖਿਆ-ਮੁੱਖ)",
+      hi: "मुख्य परीक्षा",
+    },
+    transliteration: "Mukhya Gawahi",
+    definition: {
+      en: "Examination of a witness by the party who calls the witness, under BSA s. 142; BSA s. 143 sets the order: examination-in-chief, then cross-examination, then re-examination.",
+      pa: "ਗਵਾਹ ਨੂੰ ਪੇਸ਼ ਕਰਨ ਵਾਲੀ ਧਿਰ ਵੱਲੋਂ ਗਵਾਹ ਦੀ ਪੁੱਛਗਿੱਛ, BSA ਧਾਰਾ 142 ਅਧੀਨ; BSA ਧਾਰਾ 143 ਕ੍ਰਮ ਤੈਅ ਕਰਦੀ ਹੈ: ਪਹਿਲਾਂ ਮੁੱਖ ਗਵਾਹੀ, ਫਿਰ ਜਿਰ੍ਹਾ, ਫਿਰ ਮੁੜ-ਪੁੱਛਗਿੱਛ.",
+      hi: "Examination of a witness by the party who calls the witness, under BSA s. 142; BSA s. 143 sets the order: examination-in-chief, then cross-examination, then re-examination.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "IEA ss. 137, 138",
+      newRef: "BSA ss. 142, 143",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Check whether the deposition matches the FIR and police statement, and note exhibits proved through the witness.",
+      pa: "ਜਾਂਚੋ ਕਿ ਗਵਾਹੀ ਐਫ.ਆਈ.ਆਰ. ਅਤੇ ਪੁਲਿਸ ਬਿਆਨ ਨਾਲ ਮਿਲਦੀ ਹੈ ਜਾਂ ਨਹੀਂ, ਅਤੇ ਗਵਾਹ ਰਾਹੀਂ ਸਾਬਤ ਕੀਤੀਆਂ ਨੁਮਾਇਸ਼ਾਂ ਨੋਟ ਕਰੋ.",
+      hi: "Check whether the deposition matches the FIR and police statement, and note exhibits proved through the witness.",
+    },
+  },
+  {
+    id: "term-cross-examination",
+    category: "evidence",
+    term: {
+      en: "Cross-Examination (Jirha)",
+      pa: "ਜਿਰ੍ਹਾ (ਵਿਰੋਧੀ ਪੱਖ ਦੀ ਪੁੱਛਗਿੱਛ)",
+      hi: "प्रतिपरीक्षा (जिरह)",
+    },
+    transliteration: "Jirha",
+    definition: {
+      en: "Examination of a witness by the adverse party, under BSA s. 142(2); leading questions are generally permitted in cross-examination under BSA s. 146.",
+      pa: "ਵਿਰੋਧੀ ਧਿਰ ਵੱਲੋਂ ਗਵਾਹ ਦੀ ਪੁੱਛਗਿੱਛ, BSA ਧਾਰਾ 142(2) ਅਧੀਨ; BSA ਧਾਰਾ 146 ਅਧੀਨ ਜਿਰ੍ਹਾ ਵਿੱਚ ਆਮ ਤੌਰ ਤੇ ਸੁਝਾਊ ਸਵਾਲਾਂ ਦੀ ਇਜਾਜ਼ਤ ਹੁੰਦੀ ਹੈ.",
+      hi: "Examination of a witness by the adverse party, under BSA s. 142(2); leading questions are generally permitted in cross-examination under BSA s. 146.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "IEA ss. 137, 143",
+      newRef: "BSA ss. 142, 146",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Prepare a question plan tied to the record: presence, opportunity to see, contradictions with prior statements, and omissions of material facts.",
+      pa: "ਰਿਕਾਰਡ ਨਾਲ ਜੁੜੀ ਸਵਾਲ ਯੋਜਨਾ ਤਿਆਰ ਕਰੋ: ਮੌਜੂਦਗੀ, ਦੇਖਣ ਦਾ ਮੌਕਾ, ਪਿਛਲੇ ਬਿਆਨਾਂ ਨਾਲ ਵਿਰੋਧਾਭਾਸ, ਅਤੇ ਮਹੱਤਵਪੂਰਨ ਤੱਥਾਂ ਦੀਆਂ ਕਮੀਆਂ.",
+      hi: "Prepare a question plan tied to the record: presence, opportunity to see, contradictions with prior statements, and omissions of material facts.",
+    },
+  },
+  {
+    id: "term-contradiction-prior-statement",
+    category: "evidence",
+    term: {
+      en: "Contradiction with Previous Statement",
+      pa: "ਪਿਛਲੇ ਬਿਆਨ ਨਾਲ ਵਿਰੋਧਾਭਾਸ",
+      hi: "पूर्व बयान से विरोधाभास",
+    },
+    transliteration: "Virodhabhaas",
+    definition: {
+      en: "Use of a previous written statement to contradict a witness, permitted under BSA s. 148 (corresponding to IEA s. 145), after drawing the attention of the witness to the relevant parts.",
+      pa: "ਗਵਾਹ ਦਾ ਖੰਡਨ ਕਰਨ ਲਈ ਪਿਛਲੇ ਲਿਖਤੀ ਬਿਆਨ ਦੀ ਵਰਤੋਂ, ਜੋ ਗਵਾਹ ਦਾ ਧਿਆਨ ਸੰਬੰਧਤ ਹਿੱਸਿਆਂ ਵੱਲ ਦਿਵਾਉਣ ਤੋਂ ਬਾਅਦ BSA ਧਾਰਾ 148 (IEA ਧਾਰਾ 145 ਦੇ ਬਰਾਬਰ) ਅਧੀਨ ਮਨਜ਼ੂਰ ਹੈ.",
+      hi: "Use of a previous written statement to contradict a witness, permitted under BSA s. 148 (corresponding to IEA s. 145), after drawing the attention of the witness to the relevant parts.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "IEA s. 145",
+      newRef: "BSA s. 148",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Put the exact passage to the witness, have it marked, and prove it through the person who recorded the police statement where required.",
+      pa: "ਗਵਾਹ ਨੂੰ ਸਹੀ ਹਿੱਸਾ ਪੜ੍ਹ ਕੇ ਸੁਣਾਓ, ਉਸ ਉੱਤੇ ਨਿਸ਼ਾਨ ਲਗਵਾਓ, ਅਤੇ ਲੋੜ ਪੈਣ ਉੱਤੇ ਪੁਲਿਸ ਬਿਆਨ ਦਰਜ ਕਰਨ ਵਾਲੇ ਰਾਹੀਂ ਉਸ ਨੂੰ ਸਾਬਤ ਕਰੋ.",
+      hi: "Put the exact passage to the witness, have it marked, and prove it through the person who recorded the police statement where required.",
+    },
+  },
+  {
+    id: "term-hostile-witness",
+    category: "evidence",
+    term: {
+      en: "Witness Cross-Examined by Party Calling (Hostile Witness)",
+      pa: "ਪੱਖ ਬਦਲਣ ਵਾਲਾ ਗਵਾਹ (ਮੁੱਕਰਿਆ ਗਵਾਹ)",
+      hi: "पक्षद्रोही गवाह",
+    },
+    transliteration: "Mukkar Gawah",
+    definition: {
+      en: "Under BSA s. 157, the court may permit the party who calls a witness to put questions that might be put in cross-examination by the adverse party.",
+      pa: "BSA ਧਾਰਾ 157 ਅਧੀਨ ਅਦਾਲਤ ਗਵਾਹ ਨੂੰ ਪੇਸ਼ ਕਰਨ ਵਾਲੀ ਧਿਰ ਨੂੰ ਅਜਿਹੇ ਸਵਾਲ ਪੁੱਛਣ ਦੀ ਇਜਾਜ਼ਤ ਦੇ ਸਕਦੀ ਹੈ ਜੋ ਵਿਰੋਧੀ ਧਿਰ ਜਿਰ੍ਹਾ ਵਿੱਚ ਪੁੱਛ ਸਕਦੀ ਹੈ.",
+      hi: "Under BSA s. 157, the court may permit the party who calls a witness to put questions that might be put in cross-examination by the adverse party.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "IEA s. 154",
+      newRef: "BSA s. 157",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Seek permission on record before cross-examining your own witness; the evidence of such a witness is not automatically erased and must be assessed as a whole.",
+      pa: "ਆਪਣੇ ਗਵਾਹ ਤੋਂ ਜਿਰ੍ਹਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਰਿਕਾਰਡ ਉੱਤੇ ਇਜਾਜ਼ਤ ਮੰਗੋ; ਅਜਿਹੇ ਗਵਾਹ ਦੀ ਗਵਾਹੀ ਆਪਣੇ ਆਪ ਮਿਟਦੀ ਨਹੀਂ ਅਤੇ ਉਸ ਦਾ ਮੁਲਾਂਕਣ ਸਮੁੱਚੇ ਤੌਰ ਤੇ ਹੁੰਦਾ ਹੈ.",
+      hi: "Seek permission on record before cross-examining your own witness; the evidence of such a witness is not automatically erased and must be assessed as a whole.",
+    },
+  },
+  {
+    id: "term-leading-question",
+    category: "evidence",
+    term: {
+      en: "Leading Question",
+      pa: "ਸੁਝਾਊ ਸਵਾਲ (ਲੀਡਿੰਗ ਸਵਾਲ)",
+      hi: "सूचक प्रश्न",
+    },
+    transliteration: "Sujhau Sawal",
+    definition: {
+      en: "A question suggesting the answer which the questioner wishes to receive, regulated by BSA s. 146.",
+      pa: "ਅਜਿਹਾ ਸਵਾਲ ਜੋ ਉਹ ਜਵਾਬ ਸੁਝਾਉਂਦਾ ਹੈ ਜੋ ਪੁੱਛਣ ਵਾਲਾ ਚਾਹੁੰਦਾ ਹੈ, ਜਿਸ ਨੂੰ BSA ਧਾਰਾ 146 ਨਿਯਮਤ ਕਰਦੀ ਹੈ.",
+      hi: "A question suggesting the answer which the questioner wishes to receive, regulated by BSA s. 146.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "IEA s. 141-143",
+      newRef: "BSA s. 146",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Object when leading questions are put in examination-in-chief on disputed matters, and use them properly in cross-examination.",
+      pa: "ਜਦੋਂ ਵਿਵਾਦਤ ਗੱਲਾਂ ਉੱਤੇ ਮੁੱਖ ਗਵਾਹੀ ਵਿੱਚ ਸੁਝਾਊ ਸਵਾਲ ਪੁੱਛੇ ਜਾਣ ਤਾਂ ਇਤਰਾਜ਼ ਕਰੋ, ਅਤੇ ਜਿਰ੍ਹਾ ਵਿੱਚ ਉਨ੍ਹਾਂ ਦੀ ਸਹੀ ਵਰਤੋਂ ਕਰੋ.",
+      hi: "Object when leading questions are put in examination-in-chief on disputed matters, and use them properly in cross-examination.",
+    },
+  },
+  {
+    id: "term-dying-declaration",
+    category: "evidence",
+    term: {
+      en: "Dying Declaration",
+      pa: "ਮਰਨ-ਕਾਲ ਬਿਆਨ",
+      hi: "मृत्युकालिक कथन",
+    },
+    transliteration: "Maran Kaal Bayaan",
+    definition: {
+      en: "A statement by a person as to the cause of their death or circumstances of the transaction resulting in death, relevant under BSA s. 26(a).",
+      pa: "ਕਿਸੇ ਵਿਅਕਤੀ ਵੱਲੋਂ ਆਪਣੀ ਮੌਤ ਦੇ ਕਾਰਨ ਜਾਂ ਮੌਤ ਵੱਲ ਲਿਜਾਣ ਵਾਲੀ ਘਟਨਾ ਦੇ ਹਾਲਾਤ ਬਾਰੇ ਦਿੱਤਾ ਬਿਆਨ, ਜੋ BSA ਧਾਰਾ 26(a) ਅਧੀਨ ਸੰਬੰਧਤ ਹੈ.",
+      hi: "A statement by a person as to the cause of their death or circumstances of the transaction resulting in death, relevant under BSA s. 26(a).",
+    },
+    statutoryCrossRef: {
+      legacyRef: "IEA s. 32(1)",
+      newRef: "BSA s. 26(a)",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Check who recorded it, fitness certification, questions asked, and consistency with other evidence.",
+      pa: "ਜਾਂਚੋ ਕਿ ਇਹ ਕਿਸ ਨੇ ਦਰਜ ਕੀਤਾ, ਬਿਆਨ ਦੇਣ ਦੀ ਹਾਲਤ ਦੀ ਤਸਦੀਕ, ਪੁੱਛੇ ਗਏ ਸਵਾਲ, ਅਤੇ ਹੋਰ ਸਬੂਤਾਂ ਨਾਲ ਇਕਸਾਰਤਾ.",
+      hi: "Check who recorded it, fitness certification, questions asked, and consistency with other evidence.",
+    },
+  },
+  {
+    id: "term-confession-police",
+    category: "evidence",
+    term: {
+      en: "Confession to Police Officer",
+      pa: "ਪੁਲਿਸ ਅਫ਼ਸਰ ਅੱਗੇ ਇਕਬਾਲ",
+      hi: "पुलिस अधिकारी के समक्ष संस्वीकृति",
+    },
+    transliteration: "Iqbal",
+    definition: {
+      en: "A confession made to a police officer is not to be proved against the accused; BSA s. 23 also governs statements made in police custody and discovery.",
+      pa: "ਪੁਲਿਸ ਅਫ਼ਸਰ ਅੱਗੇ ਕੀਤਾ ਇਕਬਾਲ ਮੁਲਜ਼ਮ ਵਿਰੁੱਧ ਸਾਬਤ ਨਹੀਂ ਕੀਤਾ ਜਾਣਾ; BSA ਧਾਰਾ 23 ਪੁਲਿਸ ਹਿਰਾਸਤ ਵਿੱਚ ਦਿੱਤੇ ਬਿਆਨਾਂ ਅਤੇ ਬਰਾਮਦਗੀ ਬਾਰੇ ਵੀ ਹੈ.",
+      hi: "A confession made to a police officer is not to be proved against the accused; BSA s. 23 also governs statements made in police custody and discovery.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "IEA ss. 25-27",
+      newRef: "BSA s. 23",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Separate a confession from the portion of a disclosure that distinctly relates to a fact discovered, and check custody status at the time.",
+      pa: "ਇਕਬਾਲ ਨੂੰ ਖੁਲਾਸੇ ਦੇ ਉਸ ਹਿੱਸੇ ਤੋਂ ਵੱਖ ਕਰੋ ਜੋ ਲੱਭੀ ਗਈ ਗੱਲ ਨਾਲ ਸਿੱਧਾ ਸੰਬੰਧ ਰੱਖਦਾ ਹੈ, ਅਤੇ ਉਸ ਵੇਲੇ ਹਿਰਾਸਤ ਦੀ ਸਥਿਤੀ ਜਾਂਚੋ.",
+      hi: "Separate a confession from the portion of a disclosure that distinctly relates to a fact discovered, and check custody status at the time.",
+    },
+  },
+  {
+    id: "term-burden-of-proof",
+    category: "evidence",
+    term: {
+      en: "Burden of Proof",
+      pa: "ਸਬੂਤ ਦਾ ਭਾਰ",
+      hi: "सबूत का भार",
+    },
+    transliteration: "Saboot da Bhaar",
+    definition: {
+      en: "The obligation to prove a fact; BSA s. 104 places it on the person who wants the court to give judgment on the basis of that fact, and BSA s. 105 explains on whom it lies.",
+      pa: "ਕਿਸੇ ਤੱਥ ਨੂੰ ਸਾਬਤ ਕਰਨ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ; BSA ਧਾਰਾ 104 ਇਹ ਉਸ ਵਿਅਕਤੀ ਉੱਤੇ ਪਾਉਂਦੀ ਹੈ ਜੋ ਉਸ ਤੱਥ ਦੇ ਆਧਾਰ ਉੱਤੇ ਅਦਾਲਤ ਤੋਂ ਨਿਰਣਾ ਚਾਹੁੰਦਾ ਹੈ, ਅਤੇ BSA ਧਾਰਾ 105 ਦੱਸਦੀ ਹੈ ਕਿ ਇਹ ਕਿਸ ਉੱਤੇ ਹੈ.",
+      hi: "The obligation to prove a fact; BSA s. 104 places it on the person who wants the court to give judgment on the basis of that fact, and BSA s. 105 explains on whom it lies.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "IEA ss. 101, 102",
+      newRef: "BSA ss. 104, 105",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "In prosecution, the burden generally remains on the prosecution; check statutory presumptions that may shift a limited burden.",
+      pa: "ਸਰਕਾਰੀ ਪੱਖ ਵਿੱਚ ਸਬੂਤ ਦਾ ਭਾਰ ਆਮ ਤੌਰ ਤੇ ਸਰਕਾਰ ਉੱਤੇ ਰਹਿੰਦਾ ਹੈ; ਉਹ ਕਾਨੂੰਨੀ ਧਾਰਨਾਵਾਂ ਜਾਂਚੋ ਜੋ ਸੀਮਤ ਭਾਰ ਬਦਲ ਸਕਦੀਆਂ ਹਨ.",
+      hi: "In prosecution, the burden generally remains on the prosecution; check statutory presumptions that may shift a limited burden.",
+    },
+  },
+  {
+    id: "term-examination-of-accused",
+    category: "criminal_procedure",
+    term: {
+      en: "Examination of Accused",
+      pa: "ਮੁਲਜ਼ਮ ਦੀ ਪੁੱਛਗਿੱਛ (ਬਿਆਨ)",
+      hi: "अभियुक्त का परीक्षण",
+    },
+    transliteration: "Mulzam da Bayaan",
+    definition: {
+      en: "Questioning of the accused by the court to enable explanation of circumstances appearing in evidence, under BNSS s. 351; the record is kept under BNSS s. 316.",
+      pa: "ਸਬੂਤ ਵਿੱਚ ਸਾਹਮਣੇ ਆਏ ਹਾਲਾਤ ਦੀ ਵਿਆਖਿਆ ਦਾ ਮੌਕਾ ਦੇਣ ਲਈ ਅਦਾਲਤ ਵੱਲੋਂ ਮੁਲਜ਼ਮ ਤੋਂ ਪੁੱਛਗਿੱਛ, BNSS ਧਾਰਾ 351 ਅਧੀਨ; ਰਿਕਾਰਡ BNSS ਧਾਰਾ 316 ਅਧੀਨ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ.",
+      hi: "Questioning of the accused by the court to enable explanation of circumstances appearing in evidence, under BNSS s. 351; the record is kept under BNSS s. 316.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "CrPC s. 313",
+      newRef: "BNSS s. 351",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Check that incriminating circumstances were put to the accused clearly and individually, and review the answers for explanations offered.",
+      pa: "ਜਾਂਚੋ ਕਿ ਦੋਸ਼ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਨ ਵਾਲੇ ਹਾਲਾਤ ਮੁਲਜ਼ਮ ਅੱਗੇ ਸਾਫ਼ ਅਤੇ ਵੱਖ-ਵੱਖ ਰੱਖੇ ਗਏ ਸਨ, ਅਤੇ ਦਿੱਤੀਆਂ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬ ਪੜ੍ਹੋ.",
+      hi: "Check that incriminating circumstances were put to the accused clearly and individually, and review the answers for explanations offered.",
+    },
+  },
+  {
+    id: "term-defence-evidence",
+    category: "criminal_procedure",
+    term: {
+      en: "Defence Evidence",
+      pa: "ਬਚਾਅ ਪੱਖ ਦੀ ਗਵਾਹੀ",
+      hi: "बचाव पक्ष का साक्ष्य",
+    },
+    transliteration: "Bachao Pakkh di Gawahi",
+    definition: {
+      en: "Evidence produced by the accused in defence, under BNSS s. 266 in sessions trials.",
+      pa: "ਮੁਲਜ਼ਮ ਵੱਲੋਂ ਬਚਾਅ ਵਿੱਚ ਪੇਸ਼ ਕੀਤਾ ਸਬੂਤ, ਸੈਸ਼ਨ ਟ੍ਰਾਇਲਾਂ ਵਿੱਚ BNSS ਧਾਰਾ 266 ਅਧੀਨ.",
+      hi: "Evidence produced by the accused in defence, under BNSS s. 266 in sessions trials.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "CrPC s. 233",
+      newRef: "BNSS s. 266",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Decide whether defence evidence helps, prepare the witness list, and consider applications to summon records or witnesses.",
+      pa: "ਤੈਅ ਕਰੋ ਕਿ ਬਚਾਅ ਪੱਖ ਦੀ ਗਵਾਹੀ ਮਦਦ ਕਰਦੀ ਹੈ ਜਾਂ ਨਹੀਂ, ਗਵਾਹਾਂ ਦੀ ਸੂਚੀ ਤਿਆਰ ਕਰੋ, ਅਤੇ ਰਿਕਾਰਡ ਜਾਂ ਗਵਾਹ ਤਲਬ ਕਰਨ ਦੀਆਂ ਅਰਜ਼ੀਆਂ ਬਾਰੇ ਵਿਚਾਰ ਕਰੋ.",
+      hi: "Decide whether defence evidence helps, prepare the witness list, and consider applications to summon records or witnesses.",
+    },
+  },
+  {
+    id: "term-plea-bargaining",
+    category: "criminal_procedure",
+    term: {
+      en: "Plea Bargaining",
+      pa: "ਪਲੀ ਬਾਰਗੇਨਿੰਗ (ਦੋਸ਼ ਸਵੀਕਾਰ ਸਮਝੌਤਾ)",
+      hi: "प्ली बारगेनिंग",
+    },
+    transliteration: "Plea Bargaining",
+    definition: {
+      en: "A voluntary application by the accused for plea bargaining, under BNSS s. 290 onwards, available only for eligible offences.",
+      pa: "ਮੁਲਜ਼ਮ ਵੱਲੋਂ ਪਲੀ ਬਾਰਗੇਨਿੰਗ ਲਈ ਮਰਜ਼ੀ ਨਾਲ ਦਿੱਤੀ ਅਰਜ਼ੀ, BNSS ਧਾਰਾ 290 ਤੋਂ ਅੱਗੇ ਅਧੀਨ, ਜੋ ਸਿਰਫ਼ ਯੋਗ ਅਪਰਾਧਾਂ ਲਈ ਉਪਲਬਧ ਹੈ.",
+      hi: "A voluntary application by the accused for plea bargaining, under BNSS s. 290 onwards, available only for eligible offences.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "CrPC s. 265B",
+      newRef: "BNSS s. 290",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Check eligibility of the offence, voluntariness, and the consequences before advising the client.",
+      pa: "ਕਲਾਇੰਟ ਨੂੰ ਸਲਾਹ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਅਪਰਾਧ ਦੀ ਯੋਗਤਾ, ਮਰਜ਼ੀ ਅਤੇ ਨਤੀਜੇ ਜਾਂਚੋ.",
+      hi: "Check eligibility of the offence, voluntariness, and the consequences before advising the client.",
+    },
+  },
+  {
+    id: "term-compounding",
+    category: "criminal_procedure",
+    term: {
+      en: "Compounding of Offences (Compromise)",
+      pa: "ਅਪਰਾਧਾਂ ਦਾ ਰਾਜ਼ੀਨਾਮਾ (ਸਮਝੌਤਾ)",
+      hi: "अपराधों का समझौता (राजीनामा)",
+    },
+    transliteration: "Razinama",
+    definition: {
+      en: "Settlement of specified offences by the person permitted under BNSS s. 359, which lists compoundable offences and those requiring court permission.",
+      pa: "BNSS ਧਾਰਾ 359 ਅਧੀਨ ਇਜਾਜ਼ਤ ਪ੍ਰਾਪਤ ਵਿਅਕਤੀ ਵੱਲੋਂ ਖ਼ਾਸ ਅਪਰਾਧਾਂ ਦਾ ਸਮਝੌਤਾ, ਜੋ ਸਮਝੌਤਾਯੋਗ ਅਪਰਾਧਾਂ ਅਤੇ ਅਦਾਲਤੀ ਇਜਾਜ਼ਤ ਮੰਗਣ ਵਾਲੇ ਅਪਰਾਧਾਂ ਦੀ ਸੂਚੀ ਦਿੰਦੀ ਹੈ.",
+      hi: "Settlement of specified offences by the person permitted under BNSS s. 359, which lists compoundable offences and those requiring court permission.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "CrPC s. 320",
+      newRef: "BNSS s. 359",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Check whether each section is compoundable and by whom, and keep the written razinama with signatures of the parties.",
+      pa: "ਜਾਂਚੋ ਕਿ ਹਰ ਧਾਰਾ ਸਮਝੌਤਾਯੋਗ ਹੈ ਜਾਂ ਨਹੀਂ ਅਤੇ ਕਿਸ ਵੱਲੋਂ, ਅਤੇ ਧਿਰਾਂ ਦੇ ਦਸਤਖ਼ਤਾਂ ਵਾਲਾ ਲਿਖਤੀ ਰਾਜ਼ੀਨਾਮਾ ਸੰਭਾਲੋ.",
+      hi: "Check whether each section is compoundable and by whom, and keep the written razinama with signatures of the parties.",
+    },
+  },
+  {
+    id: "term-appeal-conviction",
+    category: "criminal_procedure",
+    term: {
+      en: "Appeal against Conviction",
+      pa: "ਦੋਸ਼-ਸਿੱਧੀ ਵਿਰੁੱਧ ਅਪੀਲ",
+      hi: "दोषसिद्धि के विरुद्ध अपील",
+    },
+    transliteration: "Appeal",
+    definition: {
+      en: "A statutory appeal by a convicted person under BNSS s. 415, subject to the limits in BNSS s. 416 where the accused pleaded guilty.",
+      pa: "BNSS ਧਾਰਾ 415 ਅਧੀਨ ਦੋਸ਼ੀ ਠਹਿਰਾਏ ਵਿਅਕਤੀ ਵੱਲੋਂ ਕਾਨੂੰਨੀ ਅਪੀਲ, ਜੋ ਉਸ ਸਥਿਤੀ ਵਿੱਚ BNSS ਧਾਰਾ 416 ਦੀਆਂ ਸੀਮਾਵਾਂ ਦੇ ਅਧੀਨ ਹੈ ਜਿੱਥੇ ਮੁਲਜ਼ਮ ਨੇ ਦੋਸ਼ ਮੰਨਿਆ ਹੋਵੇ.",
+      hi: "A statutory appeal by a convicted person under BNSS s. 415, subject to the limits in BNSS s. 416 where the accused pleaded guilty.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "CrPC ss. 374, 375",
+      newRef: "BNSS ss. 415, 416",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Obtain certified copies of judgment and depositions, compute limitation, and consider suspension of sentence under BNSS s. 430.",
+      pa: "ਫ਼ੈਸਲੇ ਅਤੇ ਗਵਾਹੀਆਂ ਦੀਆਂ ਤਸਦੀਕਸ਼ੁਦਾ ਨਕਲਾਂ ਲਓ, ਮਿਆਦ ਗਿਣੋ, ਅਤੇ BNSS ਧਾਰਾ 430 ਅਧੀਨ ਸਜ਼ਾ ਮੁਲਤਵੀ ਕਰਨ ਬਾਰੇ ਵਿਚਾਰ ਕਰੋ.",
+      hi: "Obtain certified copies of judgment and depositions, compute limitation, and consider suspension of sentence under BNSS s. 430.",
+    },
+  },
+  {
+    id: "term-suspension-sentence",
+    category: "criminal_procedure",
+    term: {
+      en: "Suspension of Sentence pending Appeal",
+      pa: "ਅਪੀਲ ਦੌਰਾਨ ਸਜ਼ਾ ਮੁਲਤਵੀ ਕਰਨਾ",
+      hi: "अपील लंबित रहने तक सजा का निलंबन",
+    },
+    transliteration: "Saza Multavi",
+    definition: {
+      en: "Power of the appellate court to suspend the execution of sentence pending appeal and release the appellant on bail, under BNSS s. 430.",
+      pa: "ਅਪੀਲੀ ਅਦਾਲਤ ਦਾ ਅਧਿਕਾਰ ਕਿ ਅਪੀਲ ਦੌਰਾਨ ਸਜ਼ਾ ਉੱਤੇ ਅਮਲ ਮੁਲਤਵੀ ਕਰੇ ਅਤੇ ਅਪੀਲਕਰਤਾ ਨੂੰ ਜ਼ਮਾਨਤ ਉੱਤੇ ਰਿਹਾਅ ਕਰੇ, BNSS ਧਾਰਾ 430 ਅਧੀਨ.",
+      hi: "Power of the appellate court to suspend the execution of sentence pending appeal and release the appellant on bail, under BNSS s. 430.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "CrPC s. 389",
+      newRef: "BNSS s. 430",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Address the length of sentence, period already undergone, arguable grounds and readiness to furnish bail.",
+      pa: "ਸਜ਼ਾ ਦੀ ਮਿਆਦ, ਪਹਿਲਾਂ ਹੀ ਭੁਗਤੀ ਮਿਆਦ, ਬਹਿਸਯੋਗ ਆਧਾਰ ਅਤੇ ਜ਼ਮਾਨਤ ਦੇਣ ਦੀ ਤਿਆਰੀ ਬਾਰੇ ਦਲੀਲ ਦਿਓ.",
+      hi: "Address the length of sentence, period already undergone, arguable grounds and readiness to furnish bail.",
+    },
+  },
+  {
+    id: "term-revision",
+    category: "criminal_procedure",
+    term: {
+      en: "Criminal Revision",
+      pa: "ਫ਼ੌਜਦਾਰੀ ਨਿਗਰਾਨੀ (ਰਿਵੀਜ਼ਨ)",
+      hi: "आपराधिक पुनरीक्षण (रिवीजन)",
+    },
+    transliteration: "Nigrani",
+    definition: {
+      en: "Supervisory jurisdiction to examine correctness, legality or propriety of findings and orders, with records called for under BNSS s. 438 and powers under BNSS s. 442.",
+      pa: "ਨਤੀਜਿਆਂ ਅਤੇ ਹੁਕਮਾਂ ਦੀ ਸ਼ੁੱਧਤਾ, ਕਾਨੂੰਨੀਅਤ ਜਾਂ ਉਚਿਤਤਾ ਦੀ ਜਾਂਚ ਲਈ ਨਿਗਰਾਨੀ ਅਧਿਕਾਰ, ਜਿਸ ਵਿੱਚ BNSS ਧਾਰਾ 438 ਅਧੀਨ ਰਿਕਾਰਡ ਮੰਗਵਾਏ ਜਾਂਦੇ ਹਨ ਅਤੇ ਅਧਿਕਾਰ BNSS ਧਾਰਾ 442 ਅਧੀਨ ਹਨ.",
+      hi: "Supervisory jurisdiction to examine correctness, legality or propriety of findings and orders, with records called for under BNSS s. 438 and powers under BNSS s. 442.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "CrPC ss. 397, 401",
+      newRef: "BNSS ss. 438, 442",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Check that the impugned order is not interlocutory where revision is barred, and attach certified copies.",
+      pa: "ਜਾਂਚੋ ਕਿ ਚੁਣੌਤੀ ਦਿੱਤਾ ਹੁਕਮ ਵਿਚਕਾਰਲਾ ਹੁਕਮ ਤਾਂ ਨਹੀਂ ਜਿੱਥੇ ਨਿਗਰਾਨੀ ਵਰਜਿਤ ਹੈ, ਅਤੇ ਤਸਦੀਕਸ਼ੁਦਾ ਨਕਲਾਂ ਨੱਥੀ ਕਰੋ.",
+      hi: "Check that the impugned order is not interlocutory where revision is barred, and attach certified copies.",
+    },
+  },
+  {
+    id: "term-inherent-powers",
+    category: "criminal_procedure",
+    term: {
+      en: "Inherent Powers of High Court (Quashing)",
+      pa: "ਹਾਈ ਕੋਰਟ ਦੇ ਅੰਤਰਨਿਹਿਤ ਅਧਿਕਾਰ (ਰੱਦ ਕਰਨਾ)",
+      hi: "उच्च न्यायालय की अंतर्निहित शक्तियाँ",
+    },
+    transliteration: "Antarnihit Adhikar",
+    definition: {
+      en: "Saving of the inherent powers of the High Court to give effect to orders, prevent abuse of process or secure the ends of justice, under BNSS s. 528.",
+      pa: "ਹੁਕਮਾਂ ਨੂੰ ਲਾਗੂ ਕਰਨ, ਪ੍ਰਕਿਰਿਆ ਦੀ ਦੁਰਵਰਤੋਂ ਰੋਕਣ ਜਾਂ ਨਿਆਂ ਦੇ ਉਦੇਸ਼ ਪੂਰੇ ਕਰਨ ਲਈ ਹਾਈ ਕੋਰਟ ਦੇ ਅੰਤਰਨਿਹਿਤ ਅਧਿਕਾਰਾਂ ਦੀ ਸੁਰੱਖਿਆ, BNSS ਧਾਰਾ 528 ਅਧੀਨ.",
+      hi: "Saving of the inherent powers of the High Court to give effect to orders, prevent abuse of process or secure the ends of justice, under BNSS s. 528.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "CrPC s. 482",
+      newRef: "BNSS s. 528",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Use sparingly and only where no specific remedy applies; attach the FIR, translated copy and status of investigation or trial.",
+      pa: "ਘੱਟ ਵਰਤੋਂ ਕਰੋ ਅਤੇ ਸਿਰਫ਼ ਉੱਥੇ ਜਿੱਥੇ ਕੋਈ ਖ਼ਾਸ ਉਪਾਅ ਲਾਗੂ ਨਾ ਹੋਵੇ; ਐਫ.ਆਈ.ਆਰ., ਅਨੁਵਾਦਿਤ ਨਕਲ ਅਤੇ ਜਾਂਚ ਜਾਂ ਟ੍ਰਾਇਲ ਦੀ ਸਥਿਤੀ ਨੱਥੀ ਕਰੋ.",
+      hi: "Use sparingly and only where no specific remedy applies; attach the FIR, translated copy and status of investigation or trial.",
+    },
+  },
+  {
+    id: "term-pardon-accomplice",
+    category: "criminal_procedure",
+    term: {
+      en: "Tender of Pardon to Accomplice",
+      pa: "ਸਾਥੀ ਮੁਲਜ਼ਮ ਨੂੰ ਮੁਆਫ਼ੀ ਦੀ ਪੇਸ਼ਕਸ਼",
+      hi: "सह-अभियुक्त को क्षमादान",
+    },
+    transliteration: "Muafi di Peshkash",
+    definition: {
+      en: "Conditional pardon tendered to an accomplice to obtain evidence, under BNSS s. 343, with consequences for breach under BNSS s. 345.",
+      pa: "ਸਬੂਤ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਸਾਥੀ ਮੁਲਜ਼ਮ ਨੂੰ ਸ਼ਰਤਾਂ ਸਮੇਤ ਦਿੱਤੀ ਮੁਆਫ਼ੀ, BNSS ਧਾਰਾ 343 ਅਧੀਨ, ਅਤੇ ਸ਼ਰਤ ਤੋੜਨ ਦੇ ਨਤੀਜੇ BNSS ਧਾਰਾ 345 ਅਧੀਨ.",
+      hi: "Conditional pardon tendered to an accomplice to obtain evidence, under BNSS s. 343, with consequences for breach under BNSS s. 345.",
+    },
+    statutoryCrossRef: {
+      legacyRef: "CrPC ss. 306, 308",
+      newRef: "BNSS ss. 343, 345",
+      correspondence: "equivalent",
+    },
+    courtroomUsage: {
+      en: "Check the order granting pardon, compliance with conditions, and corroboration of approver testimony.",
+      pa: "ਮੁਆਫ਼ੀ ਦੇਣ ਵਾਲਾ ਹੁਕਮ, ਸ਼ਰਤਾਂ ਦੀ ਪਾਲਣਾ, ਅਤੇ ਮੁਆਫ਼ੀ ਪ੍ਰਾਪਤ ਗਵਾਹ ਦੀ ਗਵਾਹੀ ਦੀ ਪੁਸ਼ਟੀ ਜਾਂਚੋ.",
+      hi: "Check the order granting pardon, compliance with conditions, and corroboration of approver testimony.",
+    },
+  },
 ];
 
 export interface TerminologyLookupInput {

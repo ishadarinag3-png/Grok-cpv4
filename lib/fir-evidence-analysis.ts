@@ -318,6 +318,576 @@ export const PUNJABI_CRIMINAL_GLOSSARY: PunjabiGlossaryEntry[] = [
       hi: 'BSA 63(4) अनुसूची, हैश वैल्यू और DVR के नियंत्रक के हस्ताक्षर की जांच करें।',
     },
   },
+  {
+    id: "gloss-ruqa",
+    term: {
+      en: "Ruqa (Written Police Information / Memo)",
+      pa: "ਰੁੱਕਾ (ਪੁਲਿਸ ਵੱਲੋਂ ਭੇਜੀ ਲਿਖਤੀ ਸੂਚਨਾ)",
+      hi: "Ruqa (Written Police Information / Memo)",
+    },
+    transliteration: "Ruqa",
+    meaning: {
+      en: "A written note or memo sent by a police officer, commonly the written information sent from the spot to the police station on the basis of which an FIR is recorded.",
+      pa: "ਪੁਲਿਸ ਅਫ਼ਸਰ ਵੱਲੋਂ ਭੇਜੀ ਲਿਖਤੀ ਚਿੱਠੀ ਜਾਂ ਯਾਦਦਾਸ਼ਤ; ਆਮ ਤੌਰ ਤੇ ਮੌਕੇ ਤੋਂ ਥਾਣੇ ਭੇਜੀ ਲਿਖਤੀ ਸੂਚਨਾ ਜਿਸ ਦੇ ਆਧਾਰ ਉੱਤੇ ਐਫ.ਆਈ.ਆਰ. ਦਰਜ ਹੁੰਦੀ ਹੈ.",
+      hi: "A written note or memo sent by a police officer, commonly the written information sent from the spot to the police station on the basis of which an FIR is recorded.",
+    },
+    practiceTip: {
+      en: "Compare the time the ruqa was dispatched and received with the FIR registration time and the roznamcha entry.",
+      pa: "ਰੁੱਕਾ ਭੇਜਣ ਅਤੇ ਮਿਲਣ ਦੇ ਸਮੇਂ ਦੀ ਤੁਲਨਾ ਐਫ.ਆਈ.ਆਰ. ਦਰਜ ਹੋਣ ਦੇ ਸਮੇਂ ਅਤੇ ਰੋਜ਼ਨਾਮਚਾ ਐਂਟਰੀ ਨਾਲ ਕਰੋ.",
+      hi: "Compare the time the ruqa was dispatched and received with the FIR registration time and the roznamcha entry.",
+    },
+  },
+  {
+    id: "gloss-ddr",
+    term: {
+      en: "DDR (Daily Diary Report / Roznamcha Entry)",
+      pa: "ਡੀ.ਡੀ.ਆਰ. (ਰੋਜ਼ਨਾਮਚਾ ਰਿਪੋਰਟ)",
+      hi: "DDR (Daily Diary Report / Roznamcha Entry)",
+    },
+    transliteration: "DDR / Roznamcha Rapat",
+    meaning: {
+      en: "A numbered entry in the police station daily diary recording routine events, departures, arrivals and reports, including matters that are not registered as FIRs.",
+      pa: "ਥਾਣੇ ਦੇ ਰੋਜ਼ਨਾਮਚੇ ਵਿੱਚ ਨੰਬਰ ਵਾਲੀ ਐਂਟਰੀ ਜਿਸ ਵਿੱਚ ਰੋਜ਼ਮੱਰਾ ਦੀਆਂ ਘਟਨਾਵਾਂ, ਰਵਾਨਗੀ, ਆਮਦ ਅਤੇ ਰਿਪੋਰਟਾਂ ਦਰਜ ਹੁੰਦੀਆਂ ਹਨ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਉਹ ਮਾਮਲੇ ਵੀ ਹੁੰਦੇ ਹਨ ਜੋ ਐਫ.ਆਈ.ਆਰ. ਵਜੋਂ ਦਰਜ ਨਹੀਂ ਹੁੰਦੇ.",
+      hi: "A numbered entry in the police station daily diary recording routine events, departures, arrivals and reports, including matters that are not registered as FIRs.",
+    },
+    practiceTip: {
+      en: "Do not treat every DDR as an FIR; record the DDR number, date and subject, and seek certified copies through the proper route.",
+      pa: "ਹਰ ਡੀ.ਡੀ.ਆਰ. ਨੂੰ ਐਫ.ਆਈ.ਆਰ. ਨਾ ਸਮਝੋ; ਡੀ.ਡੀ.ਆਰ. ਨੰਬਰ, ਮਿਤੀ ਅਤੇ ਵਿਸ਼ਾ ਦਰਜ ਕਰੋ ਅਤੇ ਸਹੀ ਰਸਤੇ ਰਾਹੀਂ ਤਸਦੀਕਸ਼ੁਦਾ ਨਕਲਾਂ ਮੰਗੋ.",
+      hi: "Do not treat every DDR as an FIR; record the DDR number, date and subject, and seek certified copies through the proper route.",
+    },
+  },
+  {
+    id: "gloss-fir",
+    term: {
+      en: "FIR (First Information Report, BNSS s. 173)",
+      pa: "ਐਫ.ਆਈ.ਆਰ. / ਪਹਿਲੀ ਸੂਚਨਾ ਰਿਪੋਰਟ (BNSS ਧਾਰਾ 173)",
+      hi: "FIR (First Information Report, BNSS s. 173)",
+    },
+    transliteration: "Pehli Soochna Report",
+    meaning: {
+      en: "The record of information about a cognizable offence given to the police, registered under BNSS s. 173 (corresponding to CrPC s. 154), which sets the investigation in motion.",
+      pa: "ਪੁਲਿਸ ਨੂੰ ਦਿੱਤੀ ਸੰਗੀਨ ਅਪਰਾਧ ਬਾਰੇ ਸੂਚਨਾ ਦਾ ਰਿਕਾਰਡ, ਜੋ BNSS ਧਾਰਾ 173 (CrPC ਧਾਰਾ 154 ਦੇ ਬਰਾਬਰ) ਅਧੀਨ ਦਰਜ ਹੁੰਦਾ ਹੈ ਅਤੇ ਜਾਂਚ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ.",
+      hi: "The record of information about a cognizable offence given to the police, registered under BNSS s. 173 (corresponding to CrPC s. 154), which sets the investigation in motion.",
+    },
+    practiceTip: {
+      en: "Note the date and time of occurrence, information and registration, and check for unexplained delay between them.",
+      pa: "ਘਟਨਾ, ਸੂਚਨਾ ਅਤੇ ਦਰਜ ਹੋਣ ਦੀ ਮਿਤੀ ਅਤੇ ਸਮਾਂ ਨੋਟ ਕਰੋ, ਅਤੇ ਇਨ੍ਹਾਂ ਵਿਚਕਾਰ ਕਿਸੇ ਬਿਨਾਂ ਵਿਆਖਿਆ ਦੇਰੀ ਦੀ ਜਾਂਚ ਕਰੋ.",
+      hi: "Note the date and time of occurrence, information and registration, and check for unexplained delay between them.",
+    },
+  },
+  {
+    id: "gloss-zero-fir",
+    term: {
+      en: "Zero FIR",
+      pa: "ਜ਼ੀਰੋ ਐਫ.ਆਈ.ਆਰ.",
+      hi: "Zero FIR",
+    },
+    transliteration: "Zero FIR",
+    meaning: {
+      en: "An FIR registered without regard to the territorial police station, later transferred to the police station having jurisdiction. BNSS s. 173 addresses information irrespective of area.",
+      pa: "ਖੇਤਰੀ ਥਾਣੇ ਦੀ ਹੱਦ ਦੀ ਪਰਵਾਹ ਕੀਤੇ ਬਿਨਾਂ ਦਰਜ ਕੀਤੀ ਐਫ.ਆਈ.ਆਰ., ਜੋ ਬਾਅਦ ਵਿੱਚ ਅਧਿਕਾਰ ਖੇਤਰ ਵਾਲੇ ਥਾਣੇ ਭੇਜੀ ਜਾਂਦੀ ਹੈ. BNSS ਧਾਰਾ 173 ਖੇਤਰ ਦੀ ਪਰਵਾਹ ਕੀਤੇ ਬਿਨਾਂ ਸੂਚਨਾ ਬਾਰੇ ਹੈ.",
+      hi: "An FIR registered without regard to the territorial police station, later transferred to the police station having jurisdiction. BNSS s. 173 addresses information irrespective of area.",
+    },
+    practiceTip: {
+      en: "Trace the transfer: note the receiving station, the transfer entry and the number later given by the jurisdictional station.",
+      pa: "ਤਬਾਦਲੇ ਦਾ ਪਤਾ ਕਰੋ: ਸੂਚਨਾ ਲੈਣ ਵਾਲਾ ਥਾਣਾ, ਤਬਾਦਲੇ ਦੀ ਐਂਟਰੀ ਅਤੇ ਅਧਿਕਾਰ ਖੇਤਰ ਵਾਲੇ ਥਾਣੇ ਵੱਲੋਂ ਬਾਅਦ ਵਿੱਚ ਦਿੱਤਾ ਨੰਬਰ ਨੋਟ ਕਰੋ.",
+      hi: "Trace the transfer: note the receiving station, the transfer entry and the number later given by the jurisdictional station.",
+    },
+  },
+  {
+    id: "gloss-tatima-challan",
+    term: {
+      en: "Tatima Challan (Supplementary Police Report)",
+      pa: "ਤਤੀਮਾ ਚਲਾਨ (ਪੂਰਕ ਪੁਲਿਸ ਰਿਪੋਰਟ)",
+      hi: "Tatima Challan (Supplementary Police Report)",
+    },
+    transliteration: "Tatima Challan",
+    meaning: {
+      en: "Local name for a supplementary report filed after the main challan, for example after a forensic report or further investigation permitted under BNSS s. 193(9).",
+      pa: "ਮੁੱਖ ਚਲਾਨ ਤੋਂ ਬਾਅਦ ਦਾਖ਼ਲ ਕੀਤੀ ਪੂਰਕ ਰਿਪੋਰਟ ਦਾ ਸਥਾਨਕ ਨਾਂ, ਜਿਵੇਂ ਫੋਰੈਂਸਿਕ ਰਿਪੋਰਟ ਜਾਂ BNSS ਧਾਰਾ 193(9) ਅਧੀਨ ਹੋਰ ਜਾਂਚ ਤੋਂ ਬਾਅਦ.",
+      hi: "Local name for a supplementary report filed after the main challan, for example after a forensic report or further investigation permitted under BNSS s. 193(9).",
+    },
+    practiceTip: {
+      en: "Check whether newly added accused, sections or documents were supplied to the defence under BNSS s. 230.",
+      pa: "ਜਾਂਚੋ ਕਿ ਨਵੇਂ ਜੋੜੇ ਗਏ ਮੁਲਜ਼ਮ, ਧਾਰਾਵਾਂ ਜਾਂ ਦਸਤਾਵੇਜ਼ BNSS ਧਾਰਾ 230 ਅਧੀਨ ਬਚਾਅ ਪੱਖ ਨੂੰ ਦਿੱਤੇ ਗਏ ਹਨ ਜਾਂ ਨਹੀਂ.",
+      hi: "Check whether newly added accused, sections or documents were supplied to the defence under BNSS s. 230.",
+    },
+  },
+  {
+    id: "gloss-robkar",
+    term: {
+      en: "Robkar (Court Release Warrant / Official Court Communication)",
+      pa: "ਰੋਬਕਾਰ (ਰਿਹਾਈ ਵਾਰੰਟ / ਅਦਾਲਤੀ ਸਰਕਾਰੀ ਸੂਚਨਾ)",
+      hi: "Robkar (Court Release Warrant / Official Court Communication)",
+    },
+    transliteration: "Robkar",
+    meaning: {
+      en: "An official written communication issued by a court; in bail practice it commonly means the release warrant sent by the Ahlmad to the jail after bail bonds are accepted.",
+      pa: "ਅਦਾਲਤ ਵੱਲੋਂ ਜਾਰੀ ਸਰਕਾਰੀ ਲਿਖਤੀ ਸੂਚਨਾ; ਜ਼ਮਾਨਤ ਦੇ ਅਭਿਆਸ ਵਿੱਚ ਇਹ ਆਮ ਤੌਰ ਤੇ ਜ਼ਮਾਨਤੀ ਬਾਂਡ ਪ੍ਰਵਾਨ ਹੋਣ ਤੋਂ ਬਾਅਦ ਅਹਿਲਮਦ ਵੱਲੋਂ ਜੇਲ੍ਹ ਨੂੰ ਭੇਜਿਆ ਰਿਹਾਈ ਵਾਰੰਟ ਹੁੰਦਾ ਹੈ.",
+      hi: "An official written communication issued by a court; in bail practice it commonly means the release warrant sent by the Ahlmad to the jail after bail bonds are accepted.",
+    },
+    practiceTip: {
+      en: "A bail grant alone does not release the accused; confirm bond acceptance, robkar dispatch and jail receipt.",
+      pa: "ਸਿਰਫ਼ ਜ਼ਮਾਨਤ ਮਨਜ਼ੂਰ ਹੋਣ ਨਾਲ ਮੁਲਜ਼ਮ ਰਿਹਾਅ ਨਹੀਂ ਹੁੰਦਾ; ਬਾਂਡ ਦੀ ਪ੍ਰਵਾਨਗੀ, ਰੋਬਕਾਰ ਭੇਜਣ ਅਤੇ ਜੇਲ੍ਹ ਵਿੱਚ ਪ੍ਰਾਪਤੀ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ.",
+      hi: "A bail grant alone does not release the accused; confirm bond acceptance, robkar dispatch and jail receipt.",
+    },
+  },
+  {
+    id: "gloss-malkhana",
+    term: {
+      en: "Malkhana (Property Store / Register)",
+      pa: "ਮਾਲਖ਼ਾਨਾ (ਮਾਲ ਰੱਖਣ ਦੀ ਥਾਂ / ਰਜਿਸਟਰ)",
+      hi: "Malkhana (Property Store / Register)",
+    },
+    transliteration: "Malkhana",
+    meaning: {
+      en: "The store where seized case property is kept, at the police station or in the judicial malkhana of the court complex, with entries in the malkhana register.",
+      pa: "ਉਹ ਥਾਂ ਜਿੱਥੇ ਜ਼ਬਤ ਕੀਤਾ ਮਾਲ-ਮੁਕੱਦਮਾ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ, ਥਾਣੇ ਵਿੱਚ ਜਾਂ ਅਦਾਲਤੀ ਕੰਪਲੈਕਸ ਦੇ ਨਿਆਂਇਕ ਮਾਲਖ਼ਾਨੇ ਵਿੱਚ, ਜਿਸ ਦੀਆਂ ਐਂਟਰੀਆਂ ਮਾਲਖ਼ਾਨਾ ਰਜਿਸਟਰ ਵਿੱਚ ਹੁੰਦੀਆਂ ਹਨ.",
+      hi: "The store where seized case property is kept, at the police station or in the judicial malkhana of the court complex, with entries in the malkhana register.",
+    },
+    practiceTip: {
+      en: "Match deposit date, seal impression and later withdrawal for forensic dispatch or court production with the seizure memo.",
+      pa: "ਜਮ੍ਹਾਂ ਕਰਨ ਦੀ ਮਿਤੀ, ਮੋਹਰ ਅਤੇ ਫੋਰੈਂਸਿਕ ਜਾਂਚ ਜਾਂ ਅਦਾਲਤ ਵਿੱਚ ਪੇਸ਼ ਕਰਨ ਲਈ ਬਾਅਦ ਵਿੱਚ ਕੱਢਣ ਦਾ ਮਿਲਾਨ ਜ਼ਬਤੀ ਮੀਮੋ ਨਾਲ ਕਰੋ.",
+      hi: "Match deposit date, seal impression and later withdrawal for forensic dispatch or court production with the seizure memo.",
+    },
+  },
+  {
+    id: "gloss-munshi",
+    term: {
+      en: "Munshi (Advocate Clerk / Station Clerk)",
+      pa: "ਮੁਨਸ਼ੀ (ਵਕੀਲ ਦਾ ਕਲਰਕ / ਥਾਣੇ ਦਾ ਕਲਰਕ)",
+      hi: "Munshi (Advocate Clerk / Station Clerk)",
+    },
+    transliteration: "Munshi",
+    meaning: {
+      en: "Commonly the registered clerk of an advocate who tracks hearing dates, files routine papers and coordinates with court Ahlmads; in a police station the word may refer to a clerical official.",
+      pa: "ਆਮ ਤੌਰ ਤੇ ਵਕੀਲ ਦਾ ਕਲਰਕ ਜੋ ਪੇਸ਼ੀ ਦੀਆਂ ਤਾਰੀਖ਼ਾਂ ਦਾ ਧਿਆਨ ਰੱਖਦਾ ਹੈ, ਆਮ ਕਾਗ਼ਜ਼ ਦਾਖ਼ਲ ਕਰਦਾ ਹੈ ਅਤੇ ਅਦਾਲਤੀ ਅਹਿਲਮਦਾਂ ਨਾਲ ਤਾਲਮੇਲ ਕਰਦਾ ਹੈ; ਥਾਣੇ ਵਿੱਚ ਇਹ ਸ਼ਬਦ ਕਲਰਕੀ ਕਰਮਚਾਰੀ ਲਈ ਵੀ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ.",
+      hi: "Commonly the registered clerk of an advocate who tracks hearing dates, files routine papers and coordinates with court Ahlmads; in a police station the word may refer to a clerical official.",
+    },
+    practiceTip: {
+      en: "Confirm the role and authority of the person before relying on information about dates or handing over documents.",
+      pa: "ਤਾਰੀਖ਼ਾਂ ਬਾਰੇ ਜਾਣਕਾਰੀ ਉੱਤੇ ਭਰੋਸਾ ਕਰਨ ਜਾਂ ਦਸਤਾਵੇਜ਼ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਵਿਅਕਤੀ ਦੀ ਭੂਮਿਕਾ ਅਤੇ ਅਧਿਕਾਰ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ.",
+      hi: "Confirm the role and authority of the person before relying on information about dates or handing over documents.",
+    },
+  },
+  {
+    id: "gloss-naib-court",
+    term: {
+      en: "Naib Court (Police Official Attached to Court)",
+      pa: "ਨਾਇਬ ਕੋਰਟ (ਅਦਾਲਤ ਨਾਲ ਜੁੜਿਆ ਪੁਲਿਸ ਕਰਮਚਾਰੀ)",
+      hi: "Naib Court (Police Official Attached to Court)",
+    },
+    transliteration: "Naib Court",
+    meaning: {
+      en: "A police official attached to a criminal court who helps coordinate between the police and the court, such as producing accused persons and handling police papers. Duties at Sangrur and Sunam: PENDING LOCAL VERIFICATION.",
+      pa: "ਫ਼ੌਜਦਾਰੀ ਅਦਾਲਤ ਨਾਲ ਜੁੜਿਆ ਪੁਲਿਸ ਕਰਮਚਾਰੀ ਜੋ ਪੁਲਿਸ ਅਤੇ ਅਦਾਲਤ ਵਿਚਕਾਰ ਤਾਲਮੇਲ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ, ਜਿਵੇਂ ਮੁਲਜ਼ਮਾਂ ਨੂੰ ਪੇਸ਼ ਕਰਨਾ ਅਤੇ ਪੁਲਿਸ ਕਾਗ਼ਜ਼ ਸੰਭਾਲਣਾ. ਸੰਗਰੂਰ ਅਤੇ ਸੁਨਾਮ ਵਿੱਚ ਡਿਊਟੀਆਂ: PENDING LOCAL VERIFICATION.",
+      hi: "A police official attached to a criminal court who helps coordinate between the police and the court, such as producing accused persons and handling police papers. Duties at Sangrur and Sunam: PENDING LOCAL VERIFICATION.",
+    },
+    practiceTip: {
+      en: "Use the Naib Court for procedural coordination only; rely on the court order and official records for case status.",
+      pa: "ਨਾਇਬ ਕੋਰਟ ਨੂੰ ਸਿਰਫ਼ ਪ੍ਰਕਿਰਿਆਤਮਕ ਤਾਲਮੇਲ ਲਈ ਵਰਤੋ; ਕੇਸ ਦੀ ਸਥਿਤੀ ਲਈ ਅਦਾਲਤੀ ਹੁਕਮ ਅਤੇ ਅਧਿਕਾਰਤ ਰਿਕਾਰਡ ਉੱਤੇ ਭਰੋਸਾ ਕਰੋ.",
+      hi: "Use the Naib Court for procedural coordination only; rely on the court order and official records for case status.",
+    },
+  },
+  {
+    id: "gloss-ahlmad",
+    term: {
+      en: "Ahlmad (Court Record Clerk)",
+      pa: "ਅਹਿਲਮਦ (ਅਦਾਲਤੀ ਮਿਸਲ ਕਲਰਕ)",
+      hi: "Ahlmad (Court Record Clerk)",
+    },
+    transliteration: "Ahlmad",
+    meaning: {
+      en: "The court clerk who keeps pending case files, issues summons, warrants and robkars, and prepares decided files for consignment to the record room.",
+      pa: "ਅਦਾਲਤੀ ਕਲਰਕ ਜੋ ਚੱਲ ਰਹੀਆਂ ਮਿਸਲਾਂ ਸੰਭਾਲਦਾ ਹੈ, ਸੰਮਨ, ਵਾਰੰਟ ਅਤੇ ਰੋਬਕਾਰ ਜਾਰੀ ਕਰਦਾ ਹੈ, ਅਤੇ ਫ਼ੈਸਲਾ ਹੋਈਆਂ ਮਿਸਲਾਂ ਰਿਕਾਰਡ ਰੂਮ ਵਿੱਚ ਦਾਖ਼ਲ ਦਫ਼ਤਰ ਲਈ ਤਿਆਰ ਕਰਦਾ ਹੈ.",
+      hi: "The court clerk who keeps pending case files, issues summons, warrants and robkars, and prepares decided files for consignment to the record room.",
+    },
+    practiceTip: {
+      en: "Give the full case number and next date when asking the Ahlmad about a pending file, summons or robkar.",
+      pa: "ਚੱਲ ਰਹੀ ਮਿਸਲ, ਸੰਮਨ ਜਾਂ ਰੋਬਕਾਰ ਬਾਰੇ ਅਹਿਲਮਦ ਤੋਂ ਪੁੱਛਣ ਵੇਲੇ ਪੂਰਾ ਕੇਸ ਨੰਬਰ ਅਤੇ ਅਗਲੀ ਤਾਰੀਖ਼ ਦੱਸੋ.",
+      hi: "Give the full case number and next date when asking the Ahlmad about a pending file, summons or robkar.",
+    },
+  },
+  {
+    id: "gloss-supurdari",
+    term: {
+      en: "Supurdari (Interim Custody of Case Property)",
+      pa: "ਸਪੁਰਦਾਰੀ (ਮਾਲ-ਮੁਕੱਦਮਾ ਅੰਤਰਿਮ ਸੰਭਾਲ ਲਈ ਸੌਂਪਣਾ)",
+      hi: "Supurdari (Interim Custody of Case Property)",
+    },
+    transliteration: "Supurdari / Superdari",
+    meaning: {
+      en: "Entrusting case property, such as a vehicle, to a person on a bond (supurdnama) pending trial, under BNSS s. 497 on custody and disposal of property pending trial.",
+      pa: "ਮੁਕੱਦਮੇ ਦੌਰਾਨ ਮਾਲ-ਮੁਕੱਦਮਾ, ਜਿਵੇਂ ਗੱਡੀ, ਸਪੁਰਦਨਾਮੇ ਉੱਤੇ ਕਿਸੇ ਵਿਅਕਤੀ ਨੂੰ ਸੌਂਪਣਾ, ਜੋ ਮੁਕੱਦਮੇ ਦੌਰਾਨ ਜਾਇਦਾਦ ਦੀ ਸੰਭਾਲ ਅਤੇ ਨਿਪਟਾਰੇ ਬਾਰੇ BNSS ਧਾਰਾ 497 ਅਧੀਨ ਹੁੰਦਾ ਹੈ.",
+      hi: "Entrusting case property, such as a vehicle, to a person on a bond (supurdnama) pending trial, under BNSS s. 497 on custody and disposal of property pending trial.",
+    },
+    practiceTip: {
+      en: "Check proof of ownership, photographs, bond conditions and any special confiscation rule under a special statute.",
+      pa: "ਮਾਲਕੀ ਦਾ ਸਬੂਤ, ਫ਼ੋਟੋਆਂ, ਸਪੁਰਦਨਾਮੇ ਦੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਕਿਸੇ ਵਿਸ਼ੇਸ਼ ਕਾਨੂੰਨ ਅਧੀਨ ਜ਼ਬਤੀ ਦਾ ਨਿਯਮ ਜਾਂਚੋ.",
+      hi: "Check proof of ownership, photographs, bond conditions and any special confiscation rule under a special statute.",
+    },
+  },
+  {
+    id: "gloss-istagasa",
+    term: {
+      en: "Istagasa (Private Criminal Complaint)",
+      pa: "ਇਸਤਗਾਸਾ (ਨਿੱਜੀ ਫ਼ੌਜਦਾਰੀ ਸ਼ਿਕਾਇਤ)",
+      hi: "Istagasa (Private Criminal Complaint)",
+    },
+    transliteration: "Istagasa / Istighasa",
+    meaning: {
+      en: "A private criminal complaint filed directly before the Magistrate, as distinct from a challan filed by police after investigation.",
+      pa: "ਮੈਜਿਸਟ੍ਰੇਟ ਅੱਗੇ ਸਿੱਧੀ ਦਾਖ਼ਲ ਕੀਤੀ ਨਿੱਜੀ ਫ਼ੌਜਦਾਰੀ ਸ਼ਿਕਾਇਤ, ਜੋ ਜਾਂਚ ਤੋਂ ਬਾਅਦ ਪੁਲਿਸ ਵੱਲੋਂ ਦਾਖ਼ਲ ਚਲਾਨ ਤੋਂ ਵੱਖ ਹੈ.",
+      hi: "A private criminal complaint filed directly before the Magistrate, as distinct from a challan filed by police after investigation.",
+    },
+    practiceTip: {
+      en: "In a complaint case, check the examination of the complainant under BNSS s. 223 and the process order under BNSS s. 227.",
+      pa: "ਸ਼ਿਕਾਇਤ ਵਾਲੇ ਕੇਸ ਵਿੱਚ BNSS ਧਾਰਾ 223 ਅਧੀਨ ਸ਼ਿਕਾਇਤਕਰਤਾ ਦਾ ਬਿਆਨ ਅਤੇ BNSS ਧਾਰਾ 227 ਅਧੀਨ ਪ੍ਰੋਸੈਸ ਦਾ ਹੁਕਮ ਜਾਂਚੋ.",
+      hi: "In a complaint case, check the examination of the complainant under BNSS s. 223 and the process order under BNSS s. 227.",
+    },
+  },
+  {
+    id: "gloss-kalandra",
+    term: {
+      en: "Kalandra (Police Complaint / Report)",
+      pa: "ਕਲੰਡਰਾ (ਪੁਲਿਸ ਵੱਲੋਂ ਪੇਸ਼ ਸ਼ਿਕਾਇਤ / ਰਿਪੋਰਟ)",
+      hi: "Kalandra (Police Complaint / Report)",
+    },
+    transliteration: "Kalandra",
+    meaning: {
+      en: "A police complaint or report placed before a Magistrate, commonly used for preventive proceedings or minor matters rather than a challan after investigation of a cognizable offence. Exact local usage in Sangrur and Sunam: PENDING LOCAL VERIFICATION.",
+      pa: "ਮੈਜਿਸਟ੍ਰੇਟ ਅੱਗੇ ਪੇਸ਼ ਕੀਤੀ ਪੁਲਿਸ ਸ਼ਿਕਾਇਤ ਜਾਂ ਰਿਪੋਰਟ, ਜੋ ਆਮ ਤੌਰ ਤੇ ਸੰਗੀਨ ਅਪਰਾਧ ਦੀ ਜਾਂਚ ਤੋਂ ਬਾਅਦ ਚਲਾਨ ਦੀ ਥਾਂ ਰੋਕਥਾਮ ਕਾਰਵਾਈਆਂ ਜਾਂ ਛੋਟੇ ਮਾਮਲਿਆਂ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ. ਸੰਗਰੂਰ ਅਤੇ ਸੁਨਾਮ ਵਿੱਚ ਸਹੀ ਸਥਾਨਕ ਵਰਤੋਂ: PENDING LOCAL VERIFICATION.",
+      hi: "A police complaint or report placed before a Magistrate, commonly used for preventive proceedings or minor matters rather than a challan after investigation of a cognizable offence. Exact local usage in Sangrur and Sunam: PENDING LOCAL VERIFICATION.",
+    },
+    practiceTip: {
+      en: "Read the heading and the provision cited in the kalandra to identify the proceeding, and do not assume it is a challan.",
+      pa: "ਕਾਰਵਾਈ ਪਛਾਣਨ ਲਈ ਕਲੰਡਰੇ ਦਾ ਸਿਰਲੇਖ ਅਤੇ ਉਸ ਵਿੱਚ ਹਵਾਲਾ ਦਿੱਤੀ ਧਾਰਾ ਪੜ੍ਹੋ, ਅਤੇ ਇਸ ਨੂੰ ਚਲਾਨ ਨਾ ਮੰਨ ਲਓ.",
+      hi: "Read the heading and the provision cited in the kalandra to identify the proceeding, and do not assume it is a challan.",
+    },
+  },
+  {
+    id: "gloss-parwana",
+    term: {
+      en: "Parwana (Warrant / Written Court Order)",
+      pa: "ਪਰਵਾਨਾ (ਵਾਰੰਟ / ਅਦਾਲਤੀ ਲਿਖਤੀ ਹੁਕਮ)",
+      hi: "Parwana (Warrant / Written Court Order)",
+    },
+    transliteration: "Parwana",
+    meaning: {
+      en: "A written order or warrant issued by a court or authority, such as a warrant of arrest (giraftari parwana). BNSS s. 72 deals with the form of warrant of arrest and its duration.",
+      pa: "ਅਦਾਲਤ ਜਾਂ ਅਧਿਕਾਰੀ ਵੱਲੋਂ ਜਾਰੀ ਲਿਖਤੀ ਹੁਕਮ ਜਾਂ ਵਾਰੰਟ, ਜਿਵੇਂ ਗ੍ਰਿਫ਼ਤਾਰੀ ਪਰਵਾਨਾ. BNSS ਧਾਰਾ 72 ਗ੍ਰਿਫ਼ਤਾਰੀ ਵਾਰੰਟ ਦੇ ਰੂਪ ਅਤੇ ਮਿਆਦ ਬਾਰੇ ਹੈ.",
+      hi: "A written order or warrant issued by a court or authority, such as a warrant of arrest (giraftari parwana). BNSS s. 72 deals with the form of warrant of arrest and its duration.",
+    },
+    practiceTip: {
+      en: "Check the issuing court, date, person named and whether the warrant is bailable or non-bailable.",
+      pa: "ਜਾਰੀ ਕਰਨ ਵਾਲੀ ਅਦਾਲਤ, ਮਿਤੀ, ਨਾਮਜ਼ਦ ਵਿਅਕਤੀ ਅਤੇ ਇਹ ਜਾਂਚੋ ਕਿ ਵਾਰੰਟ ਜ਼ਮਾਨਤੀ ਹੈ ਜਾਂ ਗ਼ੈਰ-ਜ਼ਮਾਨਤੀ.",
+      hi: "Check the issuing court, date, person named and whether the warrant is bailable or non-bailable.",
+    },
+  },
+  {
+    id: "gloss-tazkira",
+    term: {
+      en: "Tazkira (Mention / Reference in Record)",
+      pa: "ਤਜ਼ਕਿਰਾ (ਰਿਕਾਰਡ ਵਿੱਚ ਜ਼ਿਕਰ / ਹਵਾਲਾ)",
+      hi: "Tazkira (Mention / Reference in Record)",
+    },
+    transliteration: "Tazkira",
+    meaning: {
+      en: "A mention or reference to a person, fact or earlier record in a police or court document. Usage differs by context: PENDING LOCAL VERIFICATION.",
+      pa: "ਪੁਲਿਸ ਜਾਂ ਅਦਾਲਤੀ ਦਸਤਾਵੇਜ਼ ਵਿੱਚ ਕਿਸੇ ਵਿਅਕਤੀ, ਤੱਥ ਜਾਂ ਪਹਿਲੇ ਰਿਕਾਰਡ ਦਾ ਜ਼ਿਕਰ ਜਾਂ ਹਵਾਲਾ. ਵਰਤੋਂ ਸੰਦਰਭ ਅਨੁਸਾਰ ਵੱਖਰੀ ਹੋ ਸਕਦੀ ਹੈ: PENDING LOCAL VERIFICATION.",
+      hi: "A mention or reference to a person, fact or earlier record in a police or court document. Usage differs by context: PENDING LOCAL VERIFICATION.",
+    },
+    practiceTip: {
+      en: "Read the sentence around the word and identify which earlier record or person is referred to.",
+      pa: "ਸ਼ਬਦ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਦਾ ਵਾਕ ਪੜ੍ਹੋ ਅਤੇ ਪਛਾਣੋ ਕਿ ਕਿਹੜੇ ਪਹਿਲੇ ਰਿਕਾਰਡ ਜਾਂ ਵਿਅਕਤੀ ਦਾ ਹਵਾਲਾ ਦਿੱਤਾ ਗਿਆ ਹੈ.",
+      hi: "Read the sentence around the word and identify which earlier record or person is referred to.",
+    },
+  },
+  {
+    id: "gloss-peshkar",
+    term: {
+      en: "Peshkar / Reader (Court Reader)",
+      pa: "ਪੇਸ਼ਕਾਰ / ਰੀਡਰ (ਅਦਾਲਤੀ ਰੀਡਰ)",
+      hi: "Peshkar / Reader (Court Reader)",
+    },
+    transliteration: "Peshkar",
+    meaning: {
+      en: "The court official who sits beside the Presiding Officer, calls cases from the cause list and records next hearing dates in the peshi register.",
+      pa: "ਅਦਾਲਤੀ ਅਧਿਕਾਰੀ ਜੋ ਜੱਜ ਸਾਹਿਬ ਦੇ ਨਾਲ ਬੈਠਦਾ ਹੈ, ਕਾਰਨ-ਸੂਚੀ ਵਿੱਚੋਂ ਮੁਕੱਦਮੇ ਪੁਕਾਰਦਾ ਹੈ ਅਤੇ ਪੇਸ਼ੀ ਰਜਿਸਟਰ ਵਿੱਚ ਅਗਲੀਆਂ ਤਾਰੀਖ਼ਾਂ ਦਰਜ ਕਰਦਾ ਹੈ.",
+      hi: "The court official who sits beside the Presiding Officer, calls cases from the cause list and records next hearing dates in the peshi register.",
+    },
+    practiceTip: {
+      en: "Confirm the next date and purpose from the signed zimni order rather than from an oral remark.",
+      pa: "ਅਗਲੀ ਤਾਰੀਖ਼ ਅਤੇ ਮਕਸਦ ਦੀ ਪੁਸ਼ਟੀ ਜ਼ਬਾਨੀ ਗੱਲ ਦੀ ਥਾਂ ਦਸਤਖ਼ਤਸ਼ੁਦਾ ਜ਼ਿਮਨੀ ਹੁਕਮ ਤੋਂ ਕਰੋ.",
+      hi: "Confirm the next date and purpose from the signed zimni order rather than from an oral remark.",
+    },
+  },
+  {
+    id: "gloss-fard-jamatalashi",
+    term: {
+      en: "Fard Jamatalashi (Personal Search Memo)",
+      pa: "ਫ਼ਰਦ ਜਾਮਾਤਲਾਸ਼ੀ (ਨਿੱਜੀ ਤਲਾਸ਼ੀ ਮੀਮੋ)",
+      hi: "Fard Jamatalashi (Personal Search Memo)",
+    },
+    transliteration: "Fard Jamatalashi",
+    meaning: {
+      en: "The memorandum recording the personal search of a person and the articles found on them. BNSS s. 49 deals with search of an arrested person.",
+      pa: "ਕਿਸੇ ਵਿਅਕਤੀ ਦੀ ਨਿੱਜੀ ਤਲਾਸ਼ੀ ਅਤੇ ਉਸ ਤੋਂ ਮਿਲੀਆਂ ਵਸਤੂਆਂ ਦਰਜ ਕਰਨ ਵਾਲੀ ਯਾਦਦਾਸ਼ਤ. BNSS ਧਾਰਾ 49 ਗ੍ਰਿਫ਼ਤਾਰ ਵਿਅਕਤੀ ਦੀ ਤਲਾਸ਼ੀ ਬਾਰੇ ਹੈ.",
+      hi: "The memorandum recording the personal search of a person and the articles found on them. BNSS s. 49 deals with search of an arrested person.",
+    },
+    practiceTip: {
+      en: "Compare the items listed with the arrest memo, malkhana entry and witness signatures.",
+      pa: "ਦਰਜ ਵਸਤੂਆਂ ਦਾ ਮਿਲਾਨ ਗ੍ਰਿਫ਼ਤਾਰੀ ਮੀਮੋ, ਮਾਲਖ਼ਾਨਾ ਐਂਟਰੀ ਅਤੇ ਗਵਾਹਾਂ ਦੇ ਦਸਤਖ਼ਤਾਂ ਨਾਲ ਕਰੋ.",
+      hi: "Compare the items listed with the arrest memo, malkhana entry and witness signatures.",
+    },
+  },
+  {
+    id: "gloss-giraftari-memo",
+    term: {
+      en: "Arrest Memo (Giraftari Memo)",
+      pa: "ਗ੍ਰਿਫ਼ਤਾਰੀ ਮੀਮੋ (Arrest Memo)",
+      hi: "Arrest Memo (Giraftari Memo)",
+    },
+    transliteration: "Giraftari Memo",
+    meaning: {
+      en: "The memorandum of arrest recording the date, time and place of arrest, and intimation to a relative or friend, prepared under BNSS s. 36.",
+      pa: "ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੀ ਮਿਤੀ, ਸਮਾਂ ਅਤੇ ਥਾਂ ਅਤੇ ਰਿਸ਼ਤੇਦਾਰ ਜਾਂ ਦੋਸਤ ਨੂੰ ਸੂਚਨਾ ਦਰਜ ਕਰਨ ਵਾਲੀ ਗ੍ਰਿਫ਼ਤਾਰੀ ਯਾਦਦਾਸ਼ਤ, ਜੋ BNSS ਧਾਰਾ 36 ਅਧੀਨ ਤਿਆਰ ਹੁੰਦੀ ਹੈ.",
+      hi: "The memorandum of arrest recording the date, time and place of arrest, and intimation to a relative or friend, prepared under BNSS s. 36.",
+    },
+    practiceTip: {
+      en: "Check grounds of arrest (BNSS s. 47), intimation (BNSS s. 48), and production before a Magistrate within twenty-four hours (BNSS s. 58).",
+      pa: "ਗ੍ਰਿਫ਼ਤਾਰੀ ਦੇ ਆਧਾਰ (BNSS ਧਾਰਾ 47), ਸੂਚਨਾ (BNSS ਧਾਰਾ 48), ਅਤੇ ਚੌਵੀ ਘੰਟਿਆਂ ਅੰਦਰ ਮੈਜਿਸਟ੍ਰੇਟ ਅੱਗੇ ਪੇਸ਼ੀ (BNSS ਧਾਰਾ 58) ਜਾਂਚੋ.",
+      hi: "Check grounds of arrest (BNSS s. 47), intimation (BNSS s. 48), and production before a Magistrate within twenty-four hours (BNSS s. 58).",
+    },
+  },
+  {
+    id: "gloss-zamanatnama",
+    term: {
+      en: "Zamanatnama (Surety Bond)",
+      pa: "ਜ਼ਮਾਨਤਨਾਮਾ (ਜ਼ਾਮਨੀ ਬਾਂਡ)",
+      hi: "Zamanatnama (Surety Bond)",
+    },
+    transliteration: "Zamanatnama",
+    meaning: {
+      en: "The bond executed by a surety for the appearance of the accused, governed by BNSS s. 485 on the bond of accused and sureties.",
+      pa: "ਮੁਲਜ਼ਮ ਦੀ ਪੇਸ਼ੀ ਲਈ ਜ਼ਾਮਨ ਵੱਲੋਂ ਭਰਿਆ ਜਾਣ ਵਾਲਾ ਬਾਂਡ, ਜੋ ਮੁਲਜ਼ਮ ਅਤੇ ਜ਼ਾਮਨਾਂ ਦੇ ਬਾਂਡ ਬਾਰੇ BNSS ਧਾਰਾ 485 ਅਧੀਨ ਹੈ.",
+      hi: "The bond executed by a surety for the appearance of the accused, governed by BNSS s. 485 on the bond of accused and sureties.",
+    },
+    practiceTip: {
+      en: "Check surety identity, supporting documents such as fard jamabandi, and acceptance by the court before expecting release.",
+      pa: "ਰਿਹਾਈ ਦੀ ਉਮੀਦ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਜ਼ਾਮਨ ਦੀ ਪਛਾਣ, ਫ਼ਰਦ ਜਮ੍ਹਾਂਬੰਦੀ ਵਰਗੇ ਸਹਾਇਕ ਦਸਤਾਵੇਜ਼ ਅਤੇ ਅਦਾਲਤ ਵੱਲੋਂ ਪ੍ਰਵਾਨਗੀ ਜਾਂਚੋ.",
+      hi: "Check surety identity, supporting documents such as fard jamabandi, and acceptance by the court before expecting release.",
+    },
+  },
+  {
+    id: "gloss-muchalka",
+    term: {
+      en: "Muchalka (Personal Bond)",
+      pa: "ਮੁਚਲਕਾ (ਨਿੱਜੀ ਬਾਂਡ)",
+      hi: "Muchalka (Personal Bond)",
+    },
+    transliteration: "Muchalka",
+    meaning: {
+      en: "A bond or personal undertaking, commonly the personal bond of the accused without surety, as distinct from the surety bond.",
+      pa: "ਬਾਂਡ ਜਾਂ ਨਿੱਜੀ ਵਚਨ, ਆਮ ਤੌਰ ਤੇ ਬਿਨਾਂ ਜ਼ਾਮਨ ਮੁਲਜ਼ਮ ਦਾ ਨਿੱਜੀ ਬਾਂਡ, ਜੋ ਜ਼ਾਮਨੀ ਬਾਂਡ ਤੋਂ ਵੱਖ ਹੈ.",
+      hi: "A bond or personal undertaking, commonly the personal bond of the accused without surety, as distinct from the surety bond.",
+    },
+    practiceTip: {
+      en: "Read the conditions of the bond, including appearance on each date, before the client signs.",
+      pa: "ਕਲਾਇੰਟ ਦੇ ਦਸਤਖ਼ਤ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਬਾਂਡ ਦੀਆਂ ਸ਼ਰਤਾਂ, ਜਿਵੇਂ ਹਰ ਪੇਸ਼ੀ ਉੱਤੇ ਹਾਜ਼ਰ ਹੋਣਾ, ਪੜ੍ਹੋ.",
+      hi: "Read the conditions of the bond, including appearance on each date, before the client signs.",
+    },
+  },
+  {
+    id: "gloss-saman",
+    term: {
+      en: "Saman (Summons)",
+      pa: "ਸੰਮਨ (Summons)",
+      hi: "Saman (Summons)",
+    },
+    transliteration: "Saman",
+    meaning: {
+      en: "A court order requiring a person to appear or produce a document. BNSS s. 63 deals with the form of summons and ss. 64 to 71 with service.",
+      pa: "ਅਦਾਲਤੀ ਹੁਕਮ ਜੋ ਕਿਸੇ ਵਿਅਕਤੀ ਨੂੰ ਪੇਸ਼ ਹੋਣ ਜਾਂ ਦਸਤਾਵੇਜ਼ ਪੇਸ਼ ਕਰਨ ਲਈ ਕਹਿੰਦਾ ਹੈ. BNSS ਧਾਰਾ 63 ਸੰਮਨ ਦੇ ਰੂਪ ਬਾਰੇ ਅਤੇ ਧਾਰਾਵਾਂ 64 ਤੋਂ 71 ਤਾਮੀਲ ਬਾਰੇ ਹਨ.",
+      hi: "A court order requiring a person to appear or produce a document. BNSS s. 63 deals with the form of summons and ss. 64 to 71 with service.",
+    },
+    practiceTip: {
+      en: "Check the service report: tameel ho gayi means served, adam tameel means returned unserved.",
+      pa: "ਤਾਮੀਲ ਰਿਪੋਰਟ ਜਾਂਚੋ: ਤਾਮੀਲ ਹੋ ਗਈ ਦਾ ਮਤਲਬ ਪਹੁੰਚਾ ਦਿੱਤਾ ਗਿਆ, ਅਦਮ-ਤਾਮੀਲ ਦਾ ਮਤਲਬ ਬਿਨਾਂ ਤਾਮੀਲ ਵਾਪਸ ਆਇਆ.",
+      hi: "Check the service report: tameel ho gayi means served, adam tameel means returned unserved.",
+    },
+  },
+  {
+    id: "gloss-zamanati-zamanat-ghair",
+    term: {
+      en: "Bailable / Non-Bailable Warrant",
+      pa: "ਜ਼ਮਾਨਤੀ / ਗ਼ੈਰ-ਜ਼ਮਾਨਤੀ ਵਾਰੰਟ",
+      hi: "Bailable / Non-Bailable Warrant",
+    },
+    transliteration: "Zamanati / Gair-Zamanati Warrant",
+    meaning: {
+      en: "A bailable warrant permits release on furnishing a bond, while a non-bailable warrant requires the person to be brought before the court. BNSS s. 73 allows a court to direct security to be taken.",
+      pa: "ਜ਼ਮਾਨਤੀ ਵਾਰੰਟ ਬਾਂਡ ਦੇਣ ਉੱਤੇ ਰਿਹਾਈ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ, ਜਦਕਿ ਗ਼ੈਰ-ਜ਼ਮਾਨਤੀ ਵਾਰੰਟ ਵਿੱਚ ਵਿਅਕਤੀ ਨੂੰ ਅਦਾਲਤ ਅੱਗੇ ਲਿਆਉਣਾ ਪੈਂਦਾ ਹੈ. BNSS ਧਾਰਾ 73 ਅਦਾਲਤ ਨੂੰ ਜ਼ਮਾਨਤ ਲੈਣ ਦਾ ਨਿਰਦੇਸ਼ ਦੇਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦੀ ਹੈ.",
+      hi: "A bailable warrant permits release on furnishing a bond, while a non-bailable warrant requires the person to be brought before the court. BNSS s. 73 allows a court to direct security to be taken.",
+    },
+    practiceTip: {
+      en: "Read the zimni order that issued the warrant and check whether cancellation or recall was sought and allowed.",
+      pa: "ਵਾਰੰਟ ਜਾਰੀ ਕਰਨ ਵਾਲਾ ਜ਼ਿਮਨੀ ਹੁਕਮ ਪੜ੍ਹੋ ਅਤੇ ਜਾਂਚੋ ਕਿ ਵਾਰੰਟ ਰੱਦ ਕਰਨ ਜਾਂ ਵਾਪਸ ਲੈਣ ਦੀ ਬੇਨਤੀ ਕੀਤੀ ਅਤੇ ਮੰਨੀ ਗਈ ਸੀ ਜਾਂ ਨਹੀਂ.",
+      hi: "Read the zimni order that issued the warrant and check whether cancellation or recall was sought and allowed.",
+    },
+  },
+  {
+    id: "gloss-bayanaat-180",
+    term: {
+      en: "Police Statement (BNSS s. 180 / CrPC s. 161)",
+      pa: "ਪੁਲਿਸ ਬਿਆਨ (BNSS ਧਾਰਾ 180 / CrPC ਧਾਰਾ 161)",
+      hi: "Police Statement (BNSS s. 180 / CrPC s. 161)",
+    },
+    transliteration: "Police Bayaan",
+    meaning: {
+      en: "A statement of a witness recorded by police during investigation under BNSS s. 180; BNSS s. 181 limits its use at trial.",
+      pa: "ਜਾਂਚ ਦੌਰਾਨ BNSS ਧਾਰਾ 180 ਅਧੀਨ ਪੁਲਿਸ ਵੱਲੋਂ ਦਰਜ ਕੀਤਾ ਗਵਾਹ ਦਾ ਬਿਆਨ; BNSS ਧਾਰਾ 181 ਟ੍ਰਾਇਲ ਵਿੱਚ ਇਸ ਦੀ ਵਰਤੋਂ ਸੀਮਤ ਕਰਦੀ ਹੈ.",
+      hi: "A statement of a witness recorded by police during investigation under BNSS s. 180; BNSS s. 181 limits its use at trial.",
+    },
+    practiceTip: {
+      en: "Compare it with the FIR and examination-in-chief, and confront the witness under BSA s. 148 before proving contradictions.",
+      pa: "ਇਸ ਦੀ ਤੁਲਨਾ ਐਫ.ਆਈ.ਆਰ. ਅਤੇ ਮੁੱਖ ਗਵਾਹੀ ਨਾਲ ਕਰੋ, ਅਤੇ ਵਿਰੋਧਾਭਾਸ ਸਾਬਤ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ BSA ਧਾਰਾ 148 ਅਧੀਨ ਗਵਾਹ ਦਾ ਸਾਹਮਣਾ ਕਰਵਾਓ.",
+      hi: "Compare it with the FIR and examination-in-chief, and confront the witness under BSA s. 148 before proving contradictions.",
+    },
+  },
+  {
+    id: "gloss-bayan-183",
+    term: {
+      en: "Magistrate-Recorded Statement or Confession (BNSS s. 183)",
+      pa: "ਮੈਜਿਸਟ੍ਰੇਟ ਵੱਲੋਂ ਦਰਜ ਬਿਆਨ ਜਾਂ ਇਕਬਾਲ (BNSS ਧਾਰਾ 183)",
+      hi: "Magistrate-Recorded Statement or Confession (BNSS s. 183)",
+    },
+    transliteration: "Magistrate Bayaan",
+    meaning: {
+      en: "A confession or statement recorded by a Magistrate under BNSS s. 183 (corresponding to CrPC s. 164), with safeguards for voluntariness.",
+      pa: "BNSS ਧਾਰਾ 183 (CrPC ਧਾਰਾ 164 ਦੇ ਬਰਾਬਰ) ਅਧੀਨ ਮੈਜਿਸਟ੍ਰੇਟ ਵੱਲੋਂ ਦਰਜ ਇਕਬਾਲ ਜਾਂ ਬਿਆਨ, ਜਿਸ ਵਿੱਚ ਮਰਜ਼ੀ ਨਾਲ ਦਿੱਤੇ ਜਾਣ ਦੀਆਂ ਸੁਰੱਖਿਆਵਾਂ ਹਨ.",
+      hi: "A confession or statement recorded by a Magistrate under BNSS s. 183 (corresponding to CrPC s. 164), with safeguards for voluntariness.",
+    },
+    practiceTip: {
+      en: "Check the warnings, time given for reflection and the certificate of the Magistrate.",
+      pa: "ਚਿਤਾਵਨੀਆਂ, ਸੋਚਣ ਲਈ ਦਿੱਤਾ ਸਮਾਂ ਅਤੇ ਮੈਜਿਸਟ੍ਰੇਟ ਦਾ ਸਰਟੀਫਿਕੇਟ ਜਾਂਚੋ.",
+      hi: "Check the warnings, time given for reflection and the certificate of the Magistrate.",
+    },
+  },
+  {
+    id: "gloss-murasla",
+    term: {
+      en: "Murasla (Police Communication)",
+      pa: "ਮੁਰਾਸਲਾ (ਪੁਲਿਸ ਸੰਚਾਰ / ਚਿੱਠੀ)",
+      hi: "Murasla (Police Communication)",
+    },
+    transliteration: "Murasla",
+    meaning: {
+      en: "A written communication sent by police, for example to a doctor for medical examination or to another office. Exact local usage: PENDING LOCAL VERIFICATION.",
+      pa: "ਪੁਲਿਸ ਵੱਲੋਂ ਭੇਜਿਆ ਲਿਖਤੀ ਸੰਚਾਰ, ਜਿਵੇਂ ਡਾਕਟਰੀ ਜਾਂਚ ਲਈ ਡਾਕਟਰ ਨੂੰ ਜਾਂ ਕਿਸੇ ਹੋਰ ਦਫ਼ਤਰ ਨੂੰ. ਸਹੀ ਸਥਾਨਕ ਵਰਤੋਂ: PENDING LOCAL VERIFICATION.",
+      hi: "A written communication sent by police, for example to a doctor for medical examination or to another office. Exact local usage: PENDING LOCAL VERIFICATION.",
+    },
+    practiceTip: {
+      en: "Note the date, sender, addressee and reference number, and match them with the record received in reply.",
+      pa: "ਮਿਤੀ, ਭੇਜਣ ਵਾਲਾ, ਪ੍ਰਾਪਤਕਰਤਾ ਅਤੇ ਹਵਾਲਾ ਨੰਬਰ ਨੋਟ ਕਰੋ, ਅਤੇ ਉਨ੍ਹਾਂ ਦਾ ਮਿਲਾਨ ਜਵਾਬ ਵਿੱਚ ਮਿਲੇ ਰਿਕਾਰਡ ਨਾਲ ਕਰੋ.",
+      hi: "Note the date, sender, addressee and reference number, and match them with the record received in reply.",
+    },
+  },
+  {
+    id: "gloss-naqsha-mauka-index",
+    term: {
+      en: "Index of Papers in Challan (Index / Fehrist)",
+      pa: "ਚਲਾਨ ਵਿੱਚ ਕਾਗ਼ਜ਼ਾਂ ਦੀ ਸੂਚੀ (ਫ਼ਿਹਰਿਸਤ)",
+      hi: "Index of Papers in Challan (Index / Fehrist)",
+    },
+    transliteration: "Fehrist",
+    meaning: {
+      en: "The list of documents and witnesses enclosed with the police report, used to check whether the defence has received everything relied upon.",
+      pa: "ਪੁਲਿਸ ਰਿਪੋਰਟ ਨਾਲ ਨੱਥੀ ਦਸਤਾਵੇਜ਼ਾਂ ਅਤੇ ਗਵਾਹਾਂ ਦੀ ਸੂਚੀ, ਜੋ ਇਹ ਜਾਂਚਣ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ ਕਿ ਬਚਾਅ ਪੱਖ ਨੂੰ ਭਰੋਸਾ ਕੀਤੀ ਹਰ ਚੀਜ਼ ਮਿਲੀ ਹੈ ਜਾਂ ਨਹੀਂ.",
+      hi: "The list of documents and witnesses enclosed with the police report, used to check whether the defence has received everything relied upon.",
+    },
+    practiceTip: {
+      en: "Tick each listed item against the copies supplied under BNSS s. 230 and ask for missing items in writing.",
+      pa: "BNSS ਧਾਰਾ 230 ਅਧੀਨ ਮਿਲੀਆਂ ਨਕਲਾਂ ਨਾਲ ਸੂਚੀ ਦੀ ਹਰ ਚੀਜ਼ ਦਾ ਮਿਲਾਨ ਕਰੋ ਅਤੇ ਗੁੰਮ ਚੀਜ਼ਾਂ ਲਿਖਤੀ ਰੂਪ ਵਿੱਚ ਮੰਗੋ.",
+      hi: "Tick each listed item against the copies supplied under BNSS s. 230 and ask for missing items in writing.",
+    },
+  },
+  {
+    id: "gloss-jamabandi",
+    term: {
+      en: "Fard Jamabandi (Record of Rights)",
+      pa: "ਫ਼ਰਦ ਜਮ੍ਹਾਂਬੰਦੀ (ਮਾਲ ਰਿਕਾਰਡ / ਹੱਕਾਂ ਦਾ ਰਿਕਾਰਡ)",
+      hi: "Fard Jamabandi (Record of Rights)",
+    },
+    transliteration: "Fard Jamabandi",
+    meaning: {
+      en: "The revenue record of rights showing land ownership, commonly produced by a surety in bail matters in Punjab.",
+      pa: "ਜ਼ਮੀਨ ਦੀ ਮਾਲਕੀ ਦੱਸਣ ਵਾਲਾ ਮਾਲ ਰਿਕਾਰਡ, ਜੋ ਪੰਜਾਬ ਵਿੱਚ ਜ਼ਮਾਨਤ ਦੇ ਮਾਮਲਿਆਂ ਵਿੱਚ ਜ਼ਾਮਨ ਵੱਲੋਂ ਆਮ ਤੌਰ ਤੇ ਪੇਸ਼ ਕੀਤਾ ਜਾਂਦਾ ਹੈ.",
+      hi: "The revenue record of rights showing land ownership, commonly produced by a surety in bail matters in Punjab.",
+    },
+    practiceTip: {
+      en: "Check the year of the jamabandi, the owner name and share; local surety verification practice: PENDING LOCAL VERIFICATION.",
+      pa: "ਜਮ੍ਹਾਂਬੰਦੀ ਦਾ ਸਾਲ, ਮਾਲਕ ਦਾ ਨਾਂ ਅਤੇ ਹਿੱਸਾ ਜਾਂਚੋ; ਜ਼ਾਮਨ ਦੀ ਤਸਦੀਕ ਦਾ ਸਥਾਨਕ ਤਰੀਕਾ: PENDING LOCAL VERIFICATION.",
+      hi: "Check the year of the jamabandi, the owner name and share; local surety verification practice: PENDING LOCAL VERIFICATION.",
+    },
+  },
+  {
+    id: "gloss-nakal-khana",
+    term: {
+      en: "Nakal Khana (Copying Agency)",
+      pa: "ਨਕਲਖਾਨਾ (ਨਕਲ ਸ਼ਾਖਾ)",
+      hi: "Nakal Khana (Copying Agency)",
+    },
+    transliteration: "Nakal Khana",
+    meaning: {
+      en: "The copying branch where litigants apply for and collect certified copies of orders, judgments and statements, as urgent or ordinary applications.",
+      pa: "ਨਕਲ ਸ਼ਾਖਾ ਜਿੱਥੇ ਧਿਰਾਂ ਹੁਕਮਾਂ, ਫ਼ੈਸਲਿਆਂ ਅਤੇ ਬਿਆਨਾਂ ਦੀਆਂ ਤਸਦੀਕਸ਼ੁਦਾ ਨਕਲਾਂ ਲਈ ਅਰਜੈਂਟ ਜਾਂ ਆਮ ਅਰਜ਼ੀ ਦਿੰਦੀਆਂ ਅਤੇ ਨਕਲਾਂ ਲੈਂਦੀਆਂ ਹਨ.",
+      hi: "The copying branch where litigants apply for and collect certified copies of orders, judgments and statements, as urgent or ordinary applications.",
+    },
+    practiceTip: {
+      en: "Keep the receipt; delivery time at Sangrur and Sunam: PENDING LOCAL VERIFICATION.",
+      pa: "ਰਸੀਦ ਸੰਭਾਲੋ; ਸੰਗਰੂਰ ਅਤੇ ਸੁਨਾਮ ਵਿੱਚ ਨਕਲ ਦੇਣ ਦਾ ਸਮਾਂ: PENDING LOCAL VERIFICATION.",
+      hi: "Keep the receipt; delivery time at Sangrur and Sunam: PENDING LOCAL VERIFICATION.",
+    },
+  },
+  {
+    id: "gloss-peshi",
+    term: {
+      en: "Peshi (Hearing Date)",
+      pa: "ਪੇਸ਼ੀ (ਸੁਣਵਾਈ ਦੀ ਤਾਰੀਖ਼)",
+      hi: "Peshi (Hearing Date)",
+    },
+    transliteration: "Peshi",
+    meaning: {
+      en: "The date on which a case is listed before the court; litigants say ajj meri peshi hai.",
+      pa: "ਉਹ ਤਾਰੀਖ਼ ਜਿਸ ਦਿਨ ਮੁਕੱਦਮਾ ਅਦਾਲਤ ਅੱਗੇ ਲੱਗਦਾ ਹੈ; ਲੋਕ ਕਹਿੰਦੇ ਹਨ ਅੱਜ ਮੇਰੀ ਪੇਸ਼ੀ ਹੈ.",
+      hi: "The date on which a case is listed before the court; litigants say ajj meri peshi hai.",
+    },
+    practiceTip: {
+      en: "Record the purpose fixed for the next peshi, such as prosecution evidence or arguments on charge.",
+      pa: "ਅਗਲੀ ਪੇਸ਼ੀ ਲਈ ਤੈਅ ਮਕਸਦ ਦਰਜ ਕਰੋ, ਜਿਵੇਂ ਸਰਕਾਰੀ ਗਵਾਹੀ ਜਾਂ ਦੋਸ਼ ਉੱਤੇ ਬਹਿਸ.",
+      hi: "Record the purpose fixed for the next peshi, such as prosecution evidence or arguments on charge.",
+    },
+  },
+  {
+    id: "gloss-hazri-muafi",
+    term: {
+      en: "Hazri Muafi (Exemption from Personal Appearance)",
+      pa: "ਹਾਜ਼ਰੀ ਮੁਆਫ਼ੀ (ਨਿੱਜੀ ਹਾਜ਼ਰੀ ਤੋਂ ਛੋਟ)",
+      hi: "Hazri Muafi (Exemption from Personal Appearance)",
+    },
+    transliteration: "Hazri Muafi",
+    meaning: {
+      en: "Exemption from personal attendance, which a Magistrate may grant under BNSS s. 228 (corresponding to CrPC s. 205).",
+      pa: "ਨਿੱਜੀ ਹਾਜ਼ਰੀ ਤੋਂ ਛੋਟ, ਜੋ ਮੈਜਿਸਟ੍ਰੇਟ BNSS ਧਾਰਾ 228 (CrPC ਧਾਰਾ 205 ਦੇ ਬਰਾਬਰ) ਅਧੀਨ ਦੇ ਸਕਦਾ ਹੈ.",
+      hi: "Exemption from personal attendance, which a Magistrate may grant under BNSS s. 228 (corresponding to CrPC s. 205).",
+    },
+    practiceTip: {
+      en: "A filed application is not an allowed application; confirm the order before the accused stays away.",
+      pa: "ਅਰਜ਼ੀ ਦਾਖ਼ਲ ਕਰਨਾ ਅਤੇ ਮਨਜ਼ੂਰ ਹੋਣਾ ਇੱਕ ਗੱਲ ਨਹੀਂ; ਮੁਲਜ਼ਮ ਦੇ ਗ਼ੈਰ-ਹਾਜ਼ਰ ਰਹਿਣ ਤੋਂ ਪਹਿਲਾਂ ਹੁਕਮ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ.",
+      hi: "A filed application is not an allowed application; confirm the order before the accused stays away.",
+    },
+  },
 ];
 
 export const FICTIONAL_CASE_DOSSIERS: FictionalCaseDossier[] = [
