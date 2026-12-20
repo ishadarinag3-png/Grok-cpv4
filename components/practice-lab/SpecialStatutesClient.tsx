@@ -20,6 +20,10 @@ import {
   type SpecialStatuteReviewFieldKey,
   type SpecialStatuteWorkspace,
 } from '@/lib/practice-lab/special-statutes';
+import {
+  getSpecialStatuteLesson,
+  SPECIAL_STATUTE_LESSON_STATUS_PA,
+} from '@/lib/practice-lab/special-statute-lessons';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 
@@ -75,6 +79,11 @@ export function SpecialStatutesClient() {
       filteredWorkspaces[0] ||
       workspaces[0],
     [workspaces, selectedSlug, filteredWorkspaces]
+  );
+
+  const selectedLesson = useMemo(
+    () => getSpecialStatuteLesson(selectedWorkspace.slug),
+    [selectedWorkspace.slug]
   );
 
   const handleSimulateSourceBump = () => {
@@ -271,6 +280,78 @@ export function SpecialStatutesClient() {
                 </Link>
               </div>
             )}
+
+            {/* Draft Lesson Body (Register S-04) */}
+            <div
+              className="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 sm:p-5 space-y-4"
+              aria-label="Draft lesson body for selected special statute"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
+                <h3 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
+                  Practitioner Lesson Body — Ten Commissioning Fields
+                </h3>
+                <span className="inline-flex items-center gap-1 border border-[var(--accent-burgundy)] px-2 py-1 text-[11px] font-semibold text-[var(--link-color)]">
+                  <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Draft — Legal Verification Pending</span>
+                  <span lang="pa" className="font-gurmukhi font-normal">
+                    · {selectedLesson?.statusLabelPa ?? SPECIAL_STATUTE_LESSON_STATUS_PA}
+                  </span>
+                </span>
+              </div>
+              {selectedLesson ? (
+                <>
+                  <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
+                    Educational draft only. Reading this lesson does not approve any of the ten review
+                    tasks below; every substantive field remains pending independent legal review.
+                  </p>
+                  <div className="space-y-3">
+                    {selectedLesson.sections.map((sec) => (
+                      <article
+                        key={sec.field}
+                        className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 space-y-1.5"
+                      >
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--link-color)]">
+                          {SPECIAL_STATUTE_REVIEW_FIELD_LABELS[sec.field]}
+                        </h4>
+                        <p className="text-sm text-[var(--ink-primary)] leading-relaxed">{sec.en}</p>
+                        <p lang="pa" className="font-gurmukhi text-sm text-[var(--ink-secondary)] leading-relaxed">
+                          {sec.pa}
+                        </p>
+                      </article>
+                    ))}
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {(
+                      [
+                        ['Defence Checkpoints', selectedLesson.defenceCheckpoints],
+                        ['Prosecution Compliance Checkpoints', selectedLesson.prosecutionCheckpoints],
+                      ] as const
+                    ).map(([heading, items]) => (
+                      <div
+                        key={heading}
+                        className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 space-y-2"
+                      >
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-primary)]">
+                          {heading}
+                        </h4>
+                        <ul className="space-y-2 list-disc pl-4 text-xs text-[var(--ink-secondary)]">
+                          {items.map((item) => (
+                            <li key={item.en} className="space-y-0.5">
+                              <p className="leading-relaxed">{item.en}</p>
+                              <p lang="pa" className="font-gurmukhi leading-relaxed">
+                                {item.pa}
+                              </p>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <p className="text-xs text-[var(--ink-muted)]">Draft lesson body not yet added for this subject.</p>
+              )}
+            </div>
 
             {/* Source-Change Invalidation Verifier (P06.17 / T06-07) */}
             <div className="border border-[var(--border-ornamental)] bg-[var(--bg-canvas)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
