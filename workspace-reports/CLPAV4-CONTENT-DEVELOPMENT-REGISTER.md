@@ -16,9 +16,9 @@ The register (Section 3) has **215 entries**: 15 canonical lessons + 110 advance
 
 | Directive status | Entries | Share of 215 |
 |---|---:|---:|
-| 1. `Empty` | **8** | 3.7% |
+| 1. `Empty` | **4** | 1.9% |
 | 2. `Partially developed` | **127** | 59.1% |
-| 3. `Draft content available` | **78** | 36.3% |
+| 3. `Draft content available` | **82** | 38.1% |
 | 4. `Legal verification pending` | **2** | 0.9% |
 | 5. `Verified and awaiting publication` | **0** | 0% |
 | 6. `Complete and published` | **0** | 0% |
@@ -277,10 +277,10 @@ Studio fixtures on the phase pages (`lib/advanced-practice/training.ts`): `STEPS
 | C-02 | Court procedure workflows (Phase 62) | `/court-workflows` | `PUNJAB_COURT_WORKFLOWS` | 5 checklists (anticipatory bail, regular bail/surety, zero FIR, NDPS scrutiny, P&H HC quashing); 4 citation-alert presets | Checklists, not lessons | `Draft content available` |
 | I-01 | Punjab Practice Lab | `/practice-lab` | `lib/practice-lab/matter-workflow.ts` | 8 workflow steps (7 private-mechanics fixture, 1 pending local verification), 3 synthetic attachments, 3 locality profiles | Simulation mechanics; legal review open | `Draft content available` |
 | I-02 | **Drafting template families (practice lab)** | `/practice-lab?tab=drafting` | `DRAFTING_TEMPLATE_FAMILIES` | 10 families: 6 short fixtures (16–41w), **4 literal "[Educational content pending …]" bodies** (witnesses, compounding, written arguments, appeal/revision) | 4 empty bodies | `Partially developed` (6 fixtures) — the 4 empty bodies are counted separately as I-03a–I-03d |
-| I-03a | Empty drafting body · Defence Witness List & Summoning Application (Sec. 94 / 266 BNSS) (`tpl-witnesses`) | `/practice-lab?tab=drafting` | `lib/practice-lab/matter-workflow.ts` line 657 | Placeholder "[Educational content pending — private mechanics placeholder referencing Annexure A.]" | Full specimen + paragraph explanations | `Empty` |
-| I-03b | Empty drafting body · Compounding Application (Sec. 359 BNSS / Sec. 320 CrPC) (`tpl-compounding`) | `/practice-lab?tab=drafting` | same, line 699 | Placeholder "[Educational content pending — requires statutory table review before publication.]" | Full specimen | `Empty` |
-| I-03c | Empty drafting body · Written Arguments / Brief Synopsis (Sec. 352 BNSS / 314 CrPC) (`tpl-submissions`) | `/practice-lab?tab=drafting` | same, line 741 | Placeholder "[Educational content pending — written arguments blueprint commissioned for review.]" | Full specimen | `Empty` |
-| I-03d | Empty drafting body · Criminal Appeal / Revision Memorandum (`tpl-appeals`) | `/practice-lab?tab=drafting` | same, line 786 | Placeholder "[Educational content pending — appellate memorandum commissioned for legal review.]" | Full specimen | `Empty` |
+| I-03a | Empty drafting body · Defence Witness List & Summoning Application (Sec. 94 / 266 BNSS) (`tpl-witnesses`) | `/practice-lab?tab=drafting` | `lib/practice-lab/matter-workflow.ts` line 657 | Placeholder "[Educational content pending — private mechanics placeholder referencing Annexure A.]" | Full specimen + paragraph explanations | `Draft content available` |
+| I-03b | Empty drafting body · Compounding Application (Sec. 359 BNSS / Sec. 320 CrPC) (`tpl-compounding`) | `/practice-lab?tab=drafting` | same, line 699 | Placeholder "[Educational content pending — requires statutory table review before publication.]" | Full specimen | `Draft content available` |
+| I-03c | Empty drafting body · Written Arguments / Brief Synopsis (Sec. 352 BNSS / 314 CrPC) (`tpl-submissions`) | `/practice-lab?tab=drafting` | same, line 741 | Placeholder "[Educational content pending — written arguments blueprint commissioned for review.]" | Full specimen | `Draft content available` |
+| I-03d | Empty drafting body · Criminal Appeal / Revision Memorandum (`tpl-appeals`) | `/practice-lab?tab=drafting` | same, line 786 | Placeholder "[Educational content pending — appellate memorandum commissioned for legal review.]" | Full specimen | `Draft content available` |
 | I-04 | Homepage drafting lab | `/#drafting-lab` | `DRAFTING_TEMPLATES` | 3 templates (Regular Bail; Supurdari; 175(3) BNSS direction) | Short specimens | `Partially developed` |
 | I-05 | Drafting Studio (Phase 56) | `/drafting-studio` | `DRAFTING_TEMPLATES_PHASE56`, `COURT_FORUM_PROFILES` | 3 templates (`draft`/`unverified`), 3 forums | Owner legal sign-off pending | `Draft content available` |
 | I-06 | Evidence workbench | `/evidence-workbench` | `EVIDENCE_WORKBENCH_FIXTURES` | 4 fictional fixtures (CCTV, recovery memo, witness statement, FSL report) | Fixtures, not lessons | `Draft content available` |
