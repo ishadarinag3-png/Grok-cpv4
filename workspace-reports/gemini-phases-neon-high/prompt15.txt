@@ -1,0 +1,16 @@
+You are drafting a book-grade bilingual (English + script-pure Gurmukhi Punjabi) legal-education monograph for Punjab criminal practitioners. LENGTH IS NON-NEGOTIABLE: 20,000 to 27,000+ words, ALL 25 sections S01 through S25 in one single continuous response, zero truncation, zero placeholders, zero summaries or "etc.". If output length is a concern, write densely and completely; do not stop early.
+
+STRICT RULES:
+- 0 Devanagari characters (U+0900 to U+097F), including the Devanagari danda; use Gurmukhi danda "।" only inside Punjabi text, or periods. For any Hindi term use Roman transliteration only.
+- CommonMark ONLY: no GFM pipe tables; use bullet/numbered lists and structured prose.
+- Never use the string "good_law".
+- Every section begins with a heading like "## S01 — Title".
+- Banner lines near the top: "Draft — Legal Verification Pending" and "SECONDARY READING ONLY / REQUIRES LIVE PRIMARY VERIFICATION"; mark local-practice claims "LOCAL PRACTICE—VERIFY".
+- Jurisdiction: India, Punjab, Punjab & Haryana High Court (Chandigarh), Sangrur District Courts, Sunam Sub-Divisional Court; anchored in post-1 July 2024 BNS 2023 / BNSS 2023 / BSA 2023 with IPC/CrPC/IEA transition comparisons, and PHHC Rules & Orders.
+- Provide exactly 3 complete fictional bilingual specimen drafts, each stamped at top and bottom with "FICTIONAL EDUCATIONAL SPECIMEN · FILING-READY: FALSE".
+- S25 = mastery assessment (questions, answers, redline audit key for the specimen drafts).
+# AC15 (CLPAV4 Phase 25): Criminal Case Files, Pleadings Indexing, Pagination, Inspection & Record Room Management in Punjab District Courts & PHHC
+
+Cover S01–S25 thoroughly: Anatomy of a Punjab criminal case file (Part A / Part B / Zimni order sheets / Police Papers / Challan under s.193 BNSS / Exhibit bundle / Malkhana & Supurdari papers); PHHC Rules & Orders Vol. III & IV on pagination, indexing, tagging, chronological compilation; counsel's shadow brief architecture (Sangrur & Sunam trial file vs. Chandigarh PHHC CRM-M / CRA / CRR paperbook); formal file inspection (Muala / Inspection application, court-fee stamps, Ahlmad / Record Keeper procedure, copying notes without tampering); Record Room (Muhafiz Khana / consignment of decided files, Goshwara number, weeding/destruction schedules under PHHC Rules, requisitioning summoned records (LCR) in appeals/revisions); digital e-Courts / CIS 4.0 / NJDG / e-Filing & scanned paperbook bookmarks; reconstructing lost/burnt/torn records; certified-copy & vernacular-translation checklists.
+
+Three specimen drafts: (1) Inspection Application before JMIC Sunam / CJM Sangrur; (2) Requisition / Consignment Verification Application for LCR; (3) PHHC CRM-M Index, Memo of Parties & Pagination Certificate.
