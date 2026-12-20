@@ -182,10 +182,14 @@ describe('Academic Content AC08 (Phase 18) & AC09 (Phase 19) additive Neon High 
 
   it('registers AC08 and AC09 in the shared Academic Phases registry and links real lesson slugs', () => {
     assert.ok(ACADEMIC_STUDY_PHASES.length >= 8);
-    assert.deepEqual(
-      ACADEMIC_STUDY_PHASES.map((p) => p.academicPhase),
-      ['AC02', 'AC03', 'AC04', 'AC05', 'AC06', 'AC07', 'AC08', 'AC09', 'AC11']
-    );
+    // Presence + natural order check, tolerant of future additive phases.
+    const ids = ACADEMIC_STUDY_PHASES.map((p) => p.academicPhase);
+    const expectedIds = ['AC02', 'AC03', 'AC04', 'AC05', 'AC06', 'AC07', 'AC08', 'AC09', 'AC10', 'AC11'];
+    for (const id of expectedIds) assert.ok(ids.includes(id), id + ' must be registered');
+    const positions = expectedIds.map((id) => ids.indexOf(id));
+    for (let i = 1; i < positions.length; i++) {
+      assert.ok(positions[i] > positions[i - 1], expectedIds[i] + ' must follow ' + expectedIds[i - 1] + ' in natural order');
+    }
     assert.equal(getAcademicStudyPhase('AC02'), AC02_STUDY_PHASE);
     assert.equal(getAcademicStudyPhase('AC03'), AC03_STUDY_PHASE);
     assert.equal(getAcademicStudyPhase('AC04'), AC04_STUDY_PHASE);
