@@ -11,6 +11,8 @@ import { AC02_STUDY_PHASE } from './ac02-phase12';
 import { AC03_STUDY_PHASE } from './ac03-phase13';
 import { AC04_STUDY_PHASE } from './ac04-phase14';
 import { AC05_STUDY_PHASE } from './ac05-phase15';
+import { AC06_STUDY_PHASE } from './ac06-phase16';
+import { AC07_STUDY_PHASE } from './ac07-phase17';
 
 export type { AcademicPhaseLessonLink, AcademicPhaseSection, AcademicStudyPhase } from './types';
 
@@ -19,6 +21,8 @@ export const ACADEMIC_STUDY_PHASES: AcademicStudyPhase[] = [
   AC03_STUDY_PHASE,
   AC04_STUDY_PHASE,
   AC05_STUDY_PHASE,
+  AC06_STUDY_PHASE,
+  AC07_STUDY_PHASE,
 ];
 
 export function getAcademicStudyPhases(): AcademicStudyPhase[] {
