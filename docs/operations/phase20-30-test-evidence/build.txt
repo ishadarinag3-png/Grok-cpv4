@@ -1,0 +1,62 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ai-studio-applet@0.1.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 8.4s
+   Skipping linting
+   Checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/28) ...
+   Generating static pages (7/28) 
+   Generating static pages (14/28) 
+   Generating static pages (21/28) 
+ ✓ Generating static pages (28/28)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                  Size  First Load JS
+┌ ○ /                                     37.5 kB         464 kB
+├ ○ /_not-found                             155 B         103 kB
+├ ○ /admin                                54.9 kB         443 kB
+├ ○ /advanced-practice                    4.18 kB         110 kB
+├ ƒ /advanced-practice/[phase]            21.4 kB         127 kB
+├ ƒ /advanced-practice/[phase]/[chapter]  3.71 kB         110 kB
+├ ƒ /api/ai/analyze-doc                     155 B         103 kB
+├ ƒ /api/ai/deep-research                   155 B         103 kB
+├ ƒ /api/ai/diagram-layers                  155 B         103 kB
+├ ƒ /api/ai/semantic-search                 155 B         103 kB
+├ ƒ /api/ai/tutor                           155 B         103 kB
+├ ƒ /api/daily-judgments/intake             155 B         103 kB
+├ ƒ /api/owner-plan                         155 B         103 kB
+├ ƒ /api/practice/evaluate                  155 B         103 kB
+├ ƒ /api/practice/upload                    155 B         103 kB
+├ ○ /courses                              6.12 kB         378 kB
+├ ƒ /courses/[courseSlug]                 5.36 kB         378 kB
+├ ƒ /courses/[courseSlug]/[lessonSlug]    3.69 kB         415 kB
+├ ○ /daily-judgments                      6.18 kB         379 kB
+├ ○ /design-system                        1.63 kB         337 kB
+├ ○ /evidence-workbench                   4.35 kB         122 kB
+├ ƒ /explore/[slug]                       5.82 kB         337 kB
+├ ○ /icon.svg                                 0 B            0 B
+├ ƒ /judgments                            14.3 kB         401 kB
+├ ƒ /judgments/[slug]                     4.66 kB         387 kB
+├ ○ /law-comparison                       4.75 kB         122 kB
+├ ○ /legal/notices                        3.27 kB         109 kB
+├ ○ /notebook                             5.97 kB         388 kB
+├ ƒ /practice-lab                         33.4 kB         356 kB
+├ ○ /precedents                           11.2 kB         347 kB
+├ ○ /settings                             5.39 kB         328 kB
+└ ○ /special-statutes                     6.09 kB         117 kB
++ First Load JS shared by all              102 kB
+  ├ chunks/1255-a42597ac1b33e941.js       46.3 kB
+  ├ chunks/4bd1b696-f6bedae49f0827a5.js   54.2 kB
+  └ other shared chunks (total)           1.94 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

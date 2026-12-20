@@ -1,0 +1,612 @@
+{
+  "roadmap": [
+    {
+      "number": 1,
+      "title": "Academy preservation and baseline",
+      "pa": "ਅਕੈਡਮੀ ਦੀ ਬੁਨਿਆਦ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 2,
+      "title": "Roman homepage and navigation",
+      "pa": "ਰੋਮਨ ਹੋਮਪੇਜ ਅਤੇ ਨੈਵੀਗੇਸ਼ਨ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 3,
+      "title": "Directories, languages and roadmap",
+      "pa": "ਡਾਇਰੈਕਟਰੀ ਅਤੇ ਭਾਸ਼ਾਵਾਂ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 4,
+      "title": "Owner administration and editorial review",
+      "pa": "ਮਾਲਕ ਪ੍ਰਬੰਧ ਅਤੇ ਸਮੀਖਿਆ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 5,
+      "title": "Learner progress, casebook and terminology",
+      "pa": "ਸਿੱਖਣ ਦੀ ਪ੍ਰਗਤੀ ਅਤੇ ਸ਼ਬਦਾਵਲੀ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 6,
+      "title": "Punjab practice and evidence lab",
+      "pa": "ਪੰਜਾਬ ਪ੍ਰੈਕਟਿਸ ਅਤੇ ਸਬੂਤ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 7,
+      "title": "Precedents, citation and corrections",
+      "pa": "ਨਜ਼ੀਰ ਅਤੇ ਹਵਾਲੇ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 8,
+      "title": "Official courts and daily judgments",
+      "pa": "ਅਧਿਕਾਰਤ ਅਦਾਲਤਾਂ ਅਤੇ ਫ਼ੈਸਲੇ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 9,
+      "title": "Platform, offline learning and tutor",
+      "pa": "ਪਲੇਟਫਾਰਮ ਅਤੇ ਔਫਲਾਈਨ ਅਧਿਐਨ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 10,
+      "title": "Independent acceptance and handover",
+      "pa": "ਸੁਤੰਤਰ ਜਾਂਚ ਅਤੇ ਹਵਾਲਗੀ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 11,
+      "title": "Complaint to police report",
+      "pa": "ਸ਼ਿਕਾਇਤ ਤੋਂ ਪੁਲਿਸ ਰਿਪੋਰਟ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 12,
+      "title": "Custody, bail, superdari and court offices",
+      "pa": "ਹਿਰਾਸਤ, ਜ਼ਮਾਨਤ ਅਤੇ ਸਪੁਰਦਾਰੀ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 13,
+      "title": "Medical legal records and forensic chain",
+      "pa": "ਮੈਡੀਕਲ ਰਿਕਾਰਡ ਅਤੇ ਫੋਰੈਂਸਿਕ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 14,
+      "title": "Evidence, exhibits and electronic records",
+      "pa": "ਸਬੂਤ ਅਤੇ ਇਲੈਕਟ੍ਰਾਨਿਕ ਰਿਕਾਰਡ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 15,
+      "title": "Trial advocacy and witness examination",
+      "pa": "ਮੁਕੱਦਮਾ ਅਤੇ ਗਵਾਹਾਂ ਦੀ ਜਾਂਚ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 16,
+      "title": "Vigilance, NDPS and Arms Act",
+      "pa": "ਵਿਜੀਲੈਂਸ, ਐਨਡੀਪੀਐਸ ਅਤੇ ਅਸਲਾ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 17,
+      "title": "Matrimonial and protective remedies",
+      "pa": "ਵਿਆਹ ਸੰਬੰਧੀ ਅਤੇ ਸੁਰੱਖਿਆ ਉਪਚਾਰ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 18,
+      "title": "Motor accidents and MACT",
+      "pa": "ਮੋਟਰ ਹਾਦਸੇ ਅਤੇ ਐਮਏਸੀਟੀ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 19,
+      "title": "Punjab special statutes, cyber and financial files",
+      "pa": "ਪੰਜਾਬ ਵਿਸ਼ੇਸ਼ ਕਾਨੂੰਨ ਅਤੇ ਸਾਇਬਰ",
+      "description": "Original acceptance still requires separate evidence.",
+      "status": "Prior scope · acceptance open"
+    },
+    {
+      "number": 20,
+      "title": "Appeals and bilingual trial pilot",
+      "pa": "ਅਪੀਲ ਅਤੇ ਦੋਭਾਸ਼ੀ ਮੁਕੱਦਮਾ",
+      "description": "Working bilingual draft workspace and engineering acceptance open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 21,
+      "title": "Architecture audit and district court orientation",
+      "pa": "ਆਰਕੀਟੈਕਚਰ ਅਤੇ ਜ਼ਿਲ੍ਹਾ ਅਦਾਲਤ",
+      "description": "Working bilingual draft workspace and engineering acceptance open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 22,
+      "title": "Code quality and ministerial procedure",
+      "pa": "ਕੋਡ ਗੁਣਵੱਤਾ ਅਤੇ ਦਫ਼ਤਰੀ ਕਾਰਵਾਈ",
+      "description": "Working bilingual draft workspace and engineering acceptance open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 23,
+      "title": "Cybersecurity and Punjabi legal terminology",
+      "pa": "ਸਾਇਬਰ ਸੁਰੱਖਿਆ ਅਤੇ ਪੰਜਾਬੀ ਸ਼ਬਦਾਵਲੀ",
+      "description": "Working bilingual draft workspace and engineering acceptance open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 24,
+      "title": "Owner administration and legal English",
+      "pa": "ਮਾਲਕ ਪ੍ਰਬੰਧ ਅਤੇ ਲੀਗਲ ਇੰਗਲਿਸ਼",
+      "description": "Working bilingual draft workspace and engineering acceptance open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 25,
+      "title": "Database integrity and case files",
+      "pa": "ਡਾਟਾਬੇਸ ਅਤੇ ਕੇਸ ਫਾਈਲ",
+      "description": "Working bilingual draft workspace and engineering acceptance open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 26,
+      "title": "Testing and application drafting",
+      "pa": "ਟੈਸਟਿੰਗ ਅਤੇ ਅਰਜ਼ੀਆਂ",
+      "description": "Working bilingual draft workspace and engineering acceptance open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 27,
+      "title": "Interface and process practice",
+      "pa": "ਇੰਟਰਫੇਸ ਅਤੇ ਪ੍ਰਕਿਰਿਆ",
+      "description": "Working bilingual draft workspace and engineering acceptance open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 28,
+      "title": "Performance and bail practice",
+      "pa": "ਕਾਰਗੁਜ਼ਾਰੀ ਅਤੇ ਜ਼ਮਾਨਤ",
+      "description": "Working bilingual draft workspace and engineering acceptance open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 29,
+      "title": "Legal verification and evidence",
+      "pa": "ਕਾਨੂੰਨੀ ਜਾਂਚ ਅਤੇ ਸਬੂਤ",
+      "description": "Working bilingual draft workspace and engineering acceptance open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 30,
+      "title": "Record-grounded retrieval and witness practice",
+      "pa": "ਰਿਕਾਰਡ ਖੋਜ ਅਤੇ ਗਵਾਹ ਅਭਿਆਸ",
+      "description": "Working bilingual draft workspace and engineering acceptance open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 31,
+      "title": "Search engine optimization",
+      "pa": "ਖੋਜ ਇੰਜਣ ਸੁਧਾਰ",
+      "description": "Demonstration mechanics; production acceptance remains open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 32,
+      "title": "Accessibility, mobile and offline learning",
+      "pa": "ਪਹੁੰਚਯੋਗਤਾ ਅਤੇ ਔਫਲਾਈਨ ਸਿੱਖਿਆ",
+      "description": "Demonstration mechanics; production acceptance remains open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 33,
+      "title": "Commercial and payment sandbox",
+      "pa": "ਭੁਗਤਾਨ ਸੈਂਡਬਾਕਸ",
+      "description": "Demonstration mechanics; production acceptance remains open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 34,
+      "title": "DevOps and deployment infrastructure",
+      "pa": "ਡਿਪਲੋਇਮੈਂਟ ਅਤੇ ਸੰਚਾਲਨ",
+      "description": "Demonstration mechanics; production acceptance remains open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 35,
+      "title": "Independent production acceptance",
+      "pa": "ਸੁਤੰਤਰ ਅੰਤਿਮ ਜਾਂਚ",
+      "description": "Demonstration mechanics; production acceptance remains open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 36,
+      "title": "Advanced curriculum commissioning",
+      "pa": "ਉੱਨਤ ਪਾਠਕ੍ਰਮ ਦੀ ਤਿਆਰੀ",
+      "description": "Demonstration mechanics; production acceptance remains open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 37,
+      "title": "Courtroom simulation and assessment",
+      "pa": "ਅਦਾਲਤੀ ਅਭਿਆਸ ਅਤੇ ਮੁਲਾਂਕਣ",
+      "description": "Demonstration mechanics; production acceptance remains open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 38,
+      "title": "Learner support and analytics",
+      "pa": "ਵਿਦਿਆਰਥੀ ਸਹਾਇਤਾ ਅਤੇ ਵਿਸ਼ਲੇਸ਼ਣ",
+      "description": "Demonstration mechanics; production acceptance remains open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 39,
+      "title": "Continuous maintenance and governance",
+      "pa": "ਲਗਾਤਾਰ ਰੱਖ-ਰਖਾਅ ਅਤੇ ਨਿਗਰਾਨੀ",
+      "description": "Demonstration mechanics; production acceptance remains open.",
+      "status": "Draft / demonstration"
+    },
+    {
+      "number": 40,
+      "title": "Operational handover and launch readiness",
+      "pa": "ਅੰਤਿਮ ਹਵਾਲਗੀ ਅਤੇ ਲਾਂਚ ਤਿਆਰੀ",
+      "description": "Demonstration mechanics; production acceptance remains open.",
+      "status": "Draft / demonstration"
+    }
+  ],
+  "requirements": [
+    {
+      "phase": 30,
+      "items": [
+        {
+          "id": "X30.01",
+          "text": "Use only approved licensed corpus."
+        },
+        {
+          "id": "X30.02",
+          "text": "separate public knowledge from private notes."
+        },
+        {
+          "id": "X30.03",
+          "text": "version ingestion, text spans and source IDs."
+        },
+        {
+          "id": "X30.04",
+          "text": "benchmark exact citation and Punjabi/English semantic retrieval."
+        },
+        {
+          "id": "X30.05",
+          "text": "require answer citations and abstention."
+        },
+        {
+          "id": "X30.06",
+          "text": "test contradictory dates, withdrawn material and malicious source instructions."
+        },
+        {
+          "id": "X30.07",
+          "text": "budget and log model calls without sensitive payloads."
+        }
+      ],
+      "gate": "1. XA30.01 — No unsupported definitive legal answer. 2. XA30.02 — restricted or withdrawn material excluded. 3. XA30.03 — citations resolve to supporting passages. 4. XA30.04 — no provider receives private records without approval."
+    },
+    {
+      "phase": 31,
+      "items": [
+        {
+          "id": "X31.01",
+          "text": "Inventory indexable routes and canonical URLs."
+        },
+        {
+          "id": "X31.02",
+          "text": "implement language alternates, sitemap and metadata for approved public pages."
+        },
+        {
+          "id": "X31.03",
+          "text": "avoid indexing drafts, account and admin routes."
+        },
+        {
+          "id": "X31.04",
+          "text": "validate redirects and structured data."
+        },
+        {
+          "id": "X31.05",
+          "text": "use descriptive accessible text and real content, not keyword stuffing."
+        },
+        {
+          "id": "X31.06",
+          "text": "monitor errors using approved tools."
+        }
+      ],
+      "gate": "1. XA31.01 — Only approved public pages discoverable. 2. XA31.02 — canonical/hreflang relations consistent. 3. XA31.03 — no fake ratings or accreditation. 4. XA31.04 — private pages remain inaccessible independently of robots directives."
+    },
+    {
+      "phase": 32,
+      "items": [
+        {
+          "id": "X32.01",
+          "text": "Audit keyboard focus, headings, labels, contrast, screen reader announcements and reduced motion."
+        },
+        {
+          "id": "X32.02",
+          "text": "test Gurmukhi and Devanagari text shaping."
+        },
+        {
+          "id": "X32.03",
+          "text": "use explicit language tags."
+        },
+        {
+          "id": "X32.04",
+          "text": "design responsive tables and printable worksheets."
+        },
+        {
+          "id": "X32.05",
+          "text": "cache public lessons only, with version expiry and logout safeguards."
+        },
+        {
+          "id": "X32.06",
+          "text": "explain offline limits."
+        }
+      ],
+      "gate": "1. XA32.01 — Critical tasks usable without mouse. 2. XA32.02 — no clipping on narrow phones. 3. XA32.03 — stale lesson flagged and refreshed. 4. XA32.04 — private draft and notebook data not exposed offline."
+    },
+    {
+      "phase": 33,
+      "items": [
+        {
+          "id": "X33.01",
+          "text": "Keep commerce disabled until explicit owner decision."
+        },
+        {
+          "id": "X33.02",
+          "text": "verify professional-conduct, privacy, licensing, tax and consumer obligations with qualified review."
+        },
+        {
+          "id": "X33.03",
+          "text": "design sandbox entitlement states and signed webhook verification."
+        },
+        {
+          "id": "X33.04",
+          "text": "model cancellation, duplicate event, refund and reconciliation."
+        },
+        {
+          "id": "X33.05",
+          "text": "keep personal study data separate."
+        },
+        {
+          "id": "X33.06",
+          "text": "do not infer professional permission to operate a business."
+        }
+      ],
+      "gate": "1. XA33.01 — No real charges. 2. XA33.02 — replayed events do not duplicate access. 3. XA33.03 — failed payment never grants entitlement. 4. XA33.04 — no solicitation or false accreditation. 5. XA33.05 — live activation requires separate approval."
+    },
+    {
+      "phase": 34,
+      "items": [
+        {
+          "id": "X34.01",
+          "text": "Document environments and approved hosting."
+        },
+        {
+          "id": "X34.02",
+          "text": "pin dependencies and CI workflows."
+        },
+        {
+          "id": "X34.03",
+          "text": "require branch-only changes, protected main and reproducible build."
+        },
+        {
+          "id": "X34.04",
+          "text": "deploy preview/staging only when authorized."
+        },
+        {
+          "id": "X34.05",
+          "text": "configure redacted monitoring, backups, rollback and incident roles."
+        },
+        {
+          "id": "X34.06",
+          "text": "rehearse failure with synthetic data."
+        }
+      ],
+      "gate": "1. XA34.01 — Fresh CI passes at exact commit. 2. XA34.02 — rollback tested in staging. 3. XA34.03 — secrets absent from artifacts. 4. XA34.04 — no main merge or production deploy without owner approval."
+    },
+    {
+      "phase": 35,
+      "items": [
+        {
+          "id": "X35.01",
+          "text": "Reconcile every original requirement and extension against tests, screenshots, source records and human decisions."
+        },
+        {
+          "id": "X35.02",
+          "text": "independently exercise public, learner, owner and error flows."
+        },
+        {
+          "id": "X35.03",
+          "text": "verify security, accessibility, legal review, recovery and operational readiness."
+        },
+        {
+          "id": "X35.04",
+          "text": "list open defects and accepted exceptions."
+        },
+        {
+          "id": "X35.05",
+          "text": "issue release recommendation with actual evidence, not inferred completion."
+        }
+      ],
+      "gate": "1. XA35.01 — No critical acceptance missing. 2. XA35.02 — source and code versions match. 3. XA35.03 — independent verifier signs own findings. 4. XA35.04 — production launch remains separate explicit decision."
+    },
+    {
+      "phase": 36,
+      "items": [
+        {
+          "id": "X36.01",
+          "text": "Create a coverage map of T01–T25, existing P/A IDs, directories and procedural stages."
+        },
+        {
+          "id": "X36.02",
+          "text": "commission missing lessons using S01–S25."
+        },
+        {
+          "id": "X36.03",
+          "text": "prioritize practical Punjab court needs."
+        },
+        {
+          "id": "X36.04",
+          "text": "assign legal, scientific and language review."
+        },
+        {
+          "id": "X36.05",
+          "text": "use staged batches, provenance and corrections."
+        },
+        {
+          "id": "X36.06",
+          "text": "link rather than duplicate overlapping content."
+        }
+      ],
+      "gate": "1. XA36.01 — Every published lesson has stable IDs, verified primary support and owner approval. 2. XA36.02 — gaps remain visible rather than fabricated. 3. XA36.03 — no overwrite of approved versions."
+    },
+    {
+      "phase": 37,
+      "items": [
+        {
+          "id": "X37.01",
+          "text": "Build separate synthetic cases for complaint, bail, evidence, trial, special statutes and appeals."
+        },
+        {
+          "id": "X37.02",
+          "text": "maintain deterministic fact versions and branching choices."
+        },
+        {
+          "id": "X37.03",
+          "text": "create objective scoring for sources, reasoning, fairness and next action."
+        },
+        {
+          "id": "X37.04",
+          "text": "test alternative outcomes and missing facts."
+        },
+        {
+          "id": "X37.05",
+          "text": "avoid real client data and witness coaching."
+        }
+      ],
+      "gate": "1. XA37.01 — Role/language changes preserve case facts and progress. 2. XA37.02 — scoring rewards reasoned alternatives. 3. XA37.03 — missing evidence triggers uncertainty. 4. XA37.04 — independent legal reviewer approves cases."
+    },
+    {
+      "phase": 38,
+      "items": [
+        {
+          "id": "X38.01",
+          "text": "Define consent-based learning metrics and denominator rules."
+        },
+        {
+          "id": "X38.02",
+          "text": "minimize stored event data."
+        },
+        {
+          "id": "X38.03",
+          "text": "measure task success and revision performance rather than only visits."
+        },
+        {
+          "id": "X38.04",
+          "text": "support learner access/export/deletion."
+        },
+        {
+          "id": "X38.05",
+          "text": "collect accessibility feedback and prioritize fixes."
+        },
+        {
+          "id": "X38.06",
+          "text": "report small samples and uncertainty."
+        }
+      ],
+      "gate": "1. XA38.01 — No fabricated usage. 2. XA38.02 — synthetic and real events separate. 3. XA38.03 — deletion and access tests pass. 4. XA38.04 — improvements compare like-for-like tasks. 5. XA38.05 — support workload recorded."
+    },
+    {
+      "phase": 39,
+      "items": [
+        {
+          "id": "X39.01",
+          "text": "Configure bounded agent runs against a single authorized branch."
+        },
+        {
+          "id": "X39.02",
+          "text": "use current specifications, one testable task, explicit time/cost caps and concurrency locks."
+        },
+        {
+          "id": "X39.03",
+          "text": "require test-driven fixes and fresh CI."
+        },
+        {
+          "id": "X39.04",
+          "text": "store checkpoint, logs and blockers."
+        },
+        {
+          "id": "X39.05",
+          "text": "stop on missing authority, repeated failures or exhausted budget."
+        },
+        {
+          "id": "X39.06",
+          "text": "prohibit auto-publish, main merge and live deployment."
+        }
+      ],
+      "gate": "1. XA39.01 — Duplicate jobs do not race. 2. XA39.02 — failed run preserves last verified state. 3. XA39.03 — agent cannot escalate permissions. 4. XA39.04 — quota exhaustion pauses without losing task state. 5. XA39.05 — owner can stop loop."
+    },
+    {
+      "phase": 40,
+      "items": [
+        {
+          "id": "X40.01",
+          "text": "Re-audit Phases 01–39 against source versions and current branch."
+        },
+        {
+          "id": "X40.02",
+          "text": "verify operational recovery, owner access and legal review."
+        },
+        {
+          "id": "X40.03",
+          "text": "review outstanding risks, costs and provider limits."
+        },
+        {
+          "id": "X40.04",
+          "text": "prepare release notes, rollback and maintenance calendar."
+        },
+        {
+          "id": "X40.05",
+          "text": "distinguish pilot, staging and production."
+        },
+        {
+          "id": "X40.06",
+          "text": "obtain explicit owner decisions for actual activation."
+        }
+      ],
+      "gate": "1. XA40.01 — Every phase has evidence or explicit blocker. 2. XA40.02 — no unverified legal content or unresolved critical defect treated as ready. 3. XA40.03 — launch decision documented separately. 4. XA40.04 — ongoing monitoring assigned."
+    }
+  ]
+}

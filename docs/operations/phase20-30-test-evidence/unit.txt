@@ -1,0 +1,168 @@
+bun test v1.4.5 (a7733435c)
+
+tests/unit/phase04-governance-and-audit.test.ts:
+(pass) P04.01–P04.06 — Owner Admin Governance, Immutable Audit Trail & Revision Rules > enforces immutable append-only /auditEvents and governed /contentRevisions in firestore.rules [1.65ms]
+(pass) P04.01–P04.06 — Owner Admin Governance, Immutable Audit Trail & Revision Rules > keeps firebase-blueprint.json synchronized with AuditEvent and ContentRevision schemas [0.69ms]
+(pass) P04.01–P04.06 — Owner Admin Governance, Immutable Audit Trail & Revision Rules > blocks unsafe URL schemes and validates audit, revision, and lesson payloads [0.82ms]
+
+tests/unit/phase02-design-and-navigation.test.ts:
+(pass) P02.01–P02.05 — Roman Design System, WCAG 2.2 AA Contrast & Typography > enforces all 9 exact canonical Roman colour tokens [0.09ms]
+(pass) P02.01–P02.05 — Roman Design System, WCAG 2.2 AA Contrast & Typography > meets WCAG 2.2 AA (>= 4.5:1) foreground/background text contrast across all 3 display modes [0.24ms]
+(pass) P02.01–P02.05 — Roman Design System, WCAG 2.2 AA Contrast & Typography > configures globals.css with 3 persistent themes, reduced-motion, focus-visible, and Gurmukhi/Devanagari script safety [0.17ms]
+(pass) P02.01–P02.05 — Roman Design System, WCAG 2.2 AA Contrast & Typography > provides UTF-8 valid Punjabi Gurmukhi and Hindi Devanagari UI strings [0.51ms]
+(pass) P02.09–P02.15 — Artwork Provenance & Media Asset Registry > verifies every registered media asset exists on disk and Julius Caesar carries imagined-historical disclosure [0.34ms]
+(pass) P02.16–P02.21 & A02.02 — Homepage Catalogue, Official Portals & Zero Dead Links > registers complete homepage collections without duplicate pending routes or payment activation [0.31ms]
+
+tests/unit/phase05-punjab-laws-and-precedent.test.ts:
+(pass) P05.01–P05.06 — Punjab Criminal Laws Directory, Police Registers & Precedent Inspector > provides 6 canonical trilingual Punjab criminal laws with valid UTF-8 Gurmukhi/Devanagari, checklists & HTTPS sources [0.39ms]
+(pass) P05.01–P05.06 — Punjab Criminal Laws Directory, Police Registers & Precedent Inspector > includes essential Punjab Police Rules (1934) registers (I, II, XIX & Road Certificate 21) [0.10ms]
+(pass) P05.01–P05.06 — Punjab Criminal Laws Directory, Police Registers & Precedent Inspector > validates Indian Neutral & Reporter citation formats accurately without fabricating case names [0.32ms]
+(pass) P05.01–P05.06 — Punjab Criminal Laws Directory, Police Registers & Precedent Inspector > provides a complete 6-step Courtroom Precedent Inspection Protocol with Punjabi Gurmukhi parity [0.29ms]
+(pass) P05.01–P05.06 — Punjab Criminal Laws Directory, Police Registers & Precedent Inspector > preserves active /explore/punjab-criminal-laws and confirms Phase 06 simulation tools activated cleanly [0.18ms]
+
+tests/unit/phase07-comparison.test.ts:
+(pass) P07.08: issue comparison with exact revision eligibility > aligns eligible records in a fixed field order, without inferring missing values [0.44ms]
+(pass) P07.08: issue comparison with exact revision eligibility > withholds a restricted, withdrawn or unreviewed counterpart while keeping eligible side readable [0.13ms]
+(pass) P07.08: issue comparison with exact revision eligibility > never substitutes a different document or editorial revision [0.18ms]
+(pass) P07.08: issue comparison with exact revision eligibility > does not compare a different issue even on the same decision revision [0.06ms]
+(pass) P07.08: issue comparison with exact revision eligibility > fails closed for ambiguous duplicates instead of choosing a record arbitrarily [0.04ms]
+(pass) P07.08: issue comparison with exact revision eligibility > does not compare a decision to itself [0.05ms]
+(pass) keeps the right side readable when the left side is unavailable [0.06ms]
+(pass) projects only the explicit comparison fields, excluding additional private data [0.07ms]
+
+tests/unit/isolation-and-env.test.ts:
+(pass) P01.05 & E01.07 — Project Isolation, Environment Validation & Secret Hygiene > validates the isolated Criminal Law Practice Academy Firebase binding [3.14ms]
+(pass) P01.05 & E01.07 — Project Isolation, Environment Validation & Secret Hygiene > blocks accidental connection to any Civil Law Practice Academy identifier [0.51ms]
+(pass) P01.05 & E01.07 — Project Isolation, Environment Validation & Secret Hygiene > rejects client-exposed NEXT_PUBLIC_GEMINI_API_KEY configuration [0.11ms]
+(pass) P01.05 & E01.07 — Project Isolation, Environment Validation & Secret Hygiene > ensures no client-side components or pages reference server-only GEMINI_API_KEY [7.20ms]
+
+tests/unit/phase07-source-health.test.ts:
+(pass) P07.01–P07.04 / T07-01: source health history (synthetic only) > records a failed check without replacing the last successful check or mutating the source [0.64ms]
+(pass) P07.01–P07.04 / T07-01: source health history (synthetic only) > records a successful retry without changing review or revision metadata [0.14ms]
+(pass) P07.01–P07.04 / T07-01: source health history (synthetic only) > rejects an invalid or older check instead of overwriting evidence [0.13ms]
+(pass) does not let a success at the same instant erase a failed check [0.20ms]
+(pass) allows a same-instant failure to block a previously successful check [0.10ms]
+(pass) rejects malformed stored health dates rather than overwriting the evidence [0.07ms]
+(pass) accepts a first health check when both history dates are null [0.18ms]
+
+tests/unit/judgments-search.test.ts:
+(pass) Daily Judgments Multi-Field Search & Date Range Filter Engine > tokenizes multi-word queries and preserves quoted exact phrases [0.27ms]
+(pass) Daily Judgments Multi-Field Search & Date Range Filter Engine > strictly validates ISO calendar dates and normalizes Indian DD-MM-YYYY / DD/MM/YYYY formats [0.25ms]
+(pass) Daily Judgments Multi-Field Search & Date Range Filter Engine > resolves Indian criminal law statutory era and relative date presets accurately [10.51ms]
+(pass) Daily Judgments Multi-Field Search & Date Range Filter Engine > filters by multi-field legal criteria (title, citation, bench, statute free-text, and EN/PA/HI headnotes) [0.97ms]
+(pass) Daily Judgments Multi-Field Search & Date Range Filter Engine > evaluates inclusive decision date bounds and statutory era presets across ISO and DD-MM-YYYY records [0.65ms]
+(pass) Daily Judgments Multi-Field Search & Date Range Filter Engine > rejects inverted or invalid calendar date ranges with a descriptive error [0.10ms]
+(pass) Daily Judgments Multi-Field Search & Date Range Filter Engine > supports verification status, PDF-only filtering, and deterministic sort modes [0.28ms]
+(pass) Daily Judgments Multi-Field Search & Date Range Filter Engine > tracks active filter descriptors, advanced filter count, and URL query parameter round-trips [0.43ms]
+
+tests/unit/phase08-daily-judgments.test.ts:
+(pass) Phase 08 — Official Court Connectors & Daily Judgments Governance (P08.01–P08.27, A08.01–A08.03) > P08.01–P08.06: enforces link_manual & disabled automation defaults across all 6 adapters plus direct official search links [0.34ms]
+(pass) Phase 08 — Official Court Connectors & Daily Judgments Governance (P08.01–P08.27, A08.01–A08.03) > P08.07–P08.11: SSRF guard blocks HTTP, private/loopback/metadata IPs, non-443 ports, and non-allowlisted domains [0.55ms]
+(pass) Phase 08 — Official Court Connectors & Daily Judgments Governance (P08.01–P08.27, A08.01–A08.03) > P08.12–P08.16: computes safe IST lookback windows across midnight, exponential backoff, locks, and public status cards [0.48ms]
+(pass) Phase 08 — Official Court Connectors & Daily Judgments Governance (P08.01–P08.27, A08.01–A08.03) > P08.17–P08.23 & A08.01: FIPS 180-4 SHA-256 deduplicates exact repeats, queues material updates as rev 2, and stages synthetic dry-runs safely [5.66ms]
+(pass) Phase 08 — Official Court Connectors & Daily Judgments Governance (P08.01–P08.27, A08.01–A08.03) > P08.24–P08.27 & A08.02–A08.03: filters judgments by courtTab, docClassFilter, caseNumberQuery, enforces opt-in alerts, and hardens firestore.rules [1.01ms]
+
+tests/unit/error-handling.test.ts:
+(pass) E01.07 & E01.10 — Secure Error Handling & Firestore Rules Baseline > maps Gemini authorization, quota, not-found, and generic errors cleanly [0.34ms]
+(pass) E01.07 & E01.10 — Secure Error Handling & Firestore Rules Baseline > verifies firestore.rules enforces Pillar 0 default-deny and verified Sole-Owner gate [0.42ms]
+
+tests/unit/phase03-curriculum-and-roadmap.test.ts:
+(pass) P03.01–P03.08 — Canonical 11-Module Curriculum, Trilingual Parity & Zero Broken Links > registers all 11 sequential canonical modules (Modules 00–10) and 15 lessons with unique IDs and slugs [3.00ms]
+(pass) P03.01–P03.08 — Canonical 11-Module Curriculum, Trilingual Parity & Zero Broken Links > guarantees zero broken internal /courses/... links across all homepage directories, questions, spotlight & tools [0.44ms]
+(pass) P03.01–P03.08 — Canonical 11-Module Curriculum, Trilingual Parity & Zero Broken Links > activates Phase 03 directories while keeping Phase 05–06 items honestly pending and paid tiers non-active [0.19ms]
+
+tests/unit/phase07-decision-identity.test.ts:
+(pass) P07.05–P07.07 / T07-02: private decision identity > allows another decision in the same proceeding [0.41ms]
+(pass) P07.05–P07.07 / T07-02: private decision identity > recognizes the stable decision across document revisions and connected matters [0.08ms]
+(pass) P07.05–P07.07 / T07-02: private decision identity > flags neutral and reported citation collisions across distinct decision IDs [0.13ms]
+(pass) P07.05–P07.07 / T07-02: private decision identity > keeps citation classes distinct [0.07ms]
+(pass) P07.05–P07.07 / T07-02: private decision identity > flags inconsistent court identity and repeated stored IDs [0.07ms]
+(pass) P07.05–P07.07 / T07-02: private decision identity > rejects missing stable identifiers instead of guessing [0.11ms]
+
+tests/unit/phase07-document-revisions.test.ts:
+(pass) P07.05–P07.06: private official document revision history > appends a new revision without modifying the previous record [0.25ms]
+(pass) P07.05–P07.06: private official document revision history > accepts an exact replay without duplicating the revision [0.15ms]
+(pass) P07.05–P07.06: private official document revision history > rejects changed provenance for an existing revision ID [0.10ms]
+(pass) P07.05–P07.06: private official document revision history > rejects stale predecessors and decisions from another matter identity [0.20ms]
+(pass) P07.05–P07.06: private official document revision history > requires nonblank source and revision identifiers and a root predecessor of null [0.18ms]
+(pass) P07.05–P07.06: private official document revision history > rejects an invalid stored chain before accepting another revision [0.09ms]
+
+tests/unit/phase06-practice-lab.test.ts:
+(pass) Phase 06 (P06.01–P06.17, T06-01 to T06-07) — Punjab Practice Lab & Evidence Workbench > T06-01: runs the full Section 01 learner journey (missing Attachment A objection -> rev-2 cure -> courtroom order -> hearing tasks) without losing rev-1 history or fabricating dates [1.90ms]
+(pass) Phase 06 (P06.01–P06.17, T06-01 to T06-07) — Punjab Practice Lab & Evidence Workbench > T06-02: supports alternative referral/rejection endings without silently advancing to an order, plus replay history [0.19ms]
+(pass) Phase 06 (P06.01–P06.17, T06-01 to T06-07) — Punjab Practice Lab & Evidence Workbench > T06-03: keeps Sangrur, Sunam, and P&H High Court profiles separate, leaves unverified counters pending, and allows single-fact Owner withdrawal without disabling other facts [0.35ms]
+(pass) Phase 06 (P06.01–P06.17, T06-01 to T06-07) — Punjab Practice Lab & Evidence Workbench > T06-04: registers all 10 drafting template families, catches placeholders/missing annexures/stale numbering/broken cross-refs, deduplicates operationId, and flags stale expectedVersion [0.25ms]
+(pass) Phase 06 (P06.01–P06.17, T06-01 to T06-07) — Punjab Practice Lab & Evidence Workbench > T06-05: rejects real client file uploads (P06.13), keeps courtroom answer keys off client payloads, and enforces strict learner/admin Firestore rules [0.57ms]
+(pass) Phase 06 (P06.01–P06.17, T06-01 to T06-07) — Punjab Practice Lab & Evidence Workbench > T06-06: separates the 3 CCTV proof questions, covers all 3 law comparison workbenches (distinguishing no-equivalent vs unmapped), and runs independent 3-axis transitional analysis [0.44ms]
+(pass) Phase 06 (P06.01–P06.17, T06-01 to T06-07) — Punjab Practice Lab & Evidence Workbench > T06-07: registers all 18 special-statute subjects (Prison Law & Temporary Release separate), tracks 10 independent review fields each, and invalidates approvals when source changes [0.41ms]
+
+tests/unit/advanced-practice.test.ts:
+(pass) Approved academic extension ADV20–ADV30 > preserves 11 phases, 110 distinct draft chapter IDs and real source registry links [1.68ms]
+(pass) Approved academic extension ADV20–ADV30 > finds exact IDs and Punjabi and English practice tasks [2.80ms]
+(pass) Approved academic extension ADV20–ADV30 > supports multilingual vocabulary, lexical sources and bounded categories [0.81ms]
+(pass) Approved academic extension ADV20–ADV30 > accepts each correct decision and rejects every distractor or invalid input [0.22ms]
+(pass) Approved academic extension ADV20–ADV30 > keeps the shared case fictional and never invents unsupported witness facts [0.27ms]
+(pass) Approved academic extension ADV20–ADV30 > offers ten distinct drafting families and filters invalid and duplicate saved IDs [0.19ms]
+(pass) records only distinct in-range time buckets and rolls over in IST [0.33ms]
+(pass) preserves original 25 teaching section IDs without claiming review [0.16ms]
+(pass) archive completeness and owner safeguards use bounded server reads and honest failure states [0.16ms]
+
+tests/unit/owner-plan-repairs.test.ts:
+(pass) retains all paragraphs and original Word bytes [0.87ms]
+(pass) distinct matters receive separate addresses [4.62ms]
+(pass) material edits require fresh review [5.79ms]
+(pass) rejects invalid dates and respects midnight IST [2.82ms]
+
+tests/unit/owner-document.test.ts:
+(pass) retains all paragraphs and original Word bytes [0.63ms]
+
+tests/unit/phase07-citation-inspector.test.ts:
+(pass) P07.10 — Citation Inspector review-state safeguards > clears previous citation results and manual checks when input changes [0.13ms]
+(pass) P07.10 — Citation Inspector review-state safeguards > does not present manual checks as verified legal authority [0.05ms]
+(pass) P07.10 — Citation Inspector review-state safeguards > disables checklist toggles until a citation format is recognized [0.07ms]
+
+tests/unit/phase02-back-navigation.test.ts:
+(pass) P02.20: Back distinguishes same-origin history from total history > uses the parent on a direct lesson entry despite extra browser history [0.10ms]
+(pass) P02.20: Back distinguishes same-origin history from total history > uses actual Back for an internal navigation [0.03ms]
+(pass) P02.20: Back distinguishes same-origin history from total history > uses the parent on older browsers rather than guessing from history length [0.04ms]
+
+tests/unit/audit-remediation.test.ts:
+(pass) Audit Remediation Regression Suite (Findings #1–#14) > Finding #1: verifies RS256 Firebase ID tokens strictly and rejects unverified, expired, or wrong-project tokens [74.28ms]
+(pass) Audit Remediation Regression Suite (Findings #1–#14) > Finding #1: enforces per-UID sliding-window rate limits and active concurrency caps [0.29ms]
+(pass) Audit Remediation Regression Suite (Findings #1–#14) > Finding #2: firestore.rules restricts /admins grants and admin profile roles exclusively to the sole owner and binds /admins email [0.16ms]
+(pass) Audit Remediation Regression Suite (Findings #1–#14) > Finding #3: HMAC research poll tokens bind interactionId to caller UID and reject cross-user or tampered polling [0.60ms]
+(pass) Audit Remediation Regression Suite (Findings #1–#14) > Finding #4: readBoundedRequestBytes aborts oversized streams with HTTP 413 even when Content-Length is omitted [0.56ms]
+(pass) Audit Remediation Regression Suite (Findings #1–#14) > Findings #5 & #12: all admin write panels commit domain mutations atomically with auditEvents via commitAtomicAdminWrite [0.62ms]
+(pass) Audit Remediation Regression Suite (Findings #1–#14) > Finding #7: isValidIsoCalendarDate and analyzeTransitionalApplicability reject impossible dates like 2024-99-99 and 2023-02-29 [0.09ms]
+(pass) Audit Remediation Regression Suite (Findings #1–#14) > Findings #8 & #9: AccessibleDialog and MobileNavigation both wire useModalFocusTrap [0.05ms]
+(pass) Audit Remediation Regression Suite (Findings #1–#14) > Finding #10: dynamic course and lesson routes invoke Next.js notFound() and include noindex metadata [0.08ms]
+(pass) Audit Remediation Regression Suite (Findings #1–#14) > Finding #13: summarizeSpecialStatuteReviewCounts reflects real verified, pending, and invalidated task counts dynamically [0.08ms]
+
+tests/unit/i18n-and-domain.test.ts:
+(pass) E01.09 & P01.06 — Internationalisation & Domain Integrity > configures English (en), Punjabi Gurmukhi (pa), and Hindi Devanagari (hi) with UTF-8 fidelity [0.11ms]
+(pass) E01.09 & P01.06 — Internationalisation & Domain Integrity > maintains 18 sequential Criminal Case Roadmap stages (00-17) with stable IDs [0.21ms]
+(pass) E01.09 & P01.06 — Internationalisation & Domain Integrity > maintains stable module/lesson identifiers and Gurmukhi/Devanagari glossary coverage [0.14ms]
+(pass) E01.09 & P01.06 — Internationalisation & Domain Integrity > enforces Zero-Fabrication labelling on all preview sample judgments [0.08ms]
+
+tests/unit/phase07-precedent-and-citations.test.ts:
+(pass) Phase 07 — Official Source Registry, Versioned Precedents, Citation Inspector & Corrections (P07.01–P07.17, A07.01–A07.02) > P07.01–P07.04: registers 12 primary official sources and 5 non-primary discovery indexes while rejecting discovery indexes as primary citations [0.29ms]
+(pass) Phase 07 — Official Source Registry, Versioned Precedents, Citation Inspector & Corrections (P07.01–P07.17, A07.01–A07.02) > P07.05–P07.06: enforces zero-fabrication labels, ratio/obiter separation, unavailable fields, and redaction safeguards on seeded fixtures [0.10ms]
+(pass) Phase 07 — Official Source Registry, Versioned Precedents, Citation Inspector & Corrections (P07.01–P07.17, A07.01–A07.02) > P07.07: organizes collections across Supreme Court Landmark, Constitution Bench, P&H High Court, and Subject Collections [0.05ms]
+(pass) Phase 07 — Official Source Registry, Versioned Precedents, Citation Inspector & Corrections (P07.01–P07.17, A07.01–A07.02) > P07.08 & A07.02: blocks draft and in_review precedents and non-approved study notices from public learner views [0.13ms]
+(pass) Phase 07 — Official Source Registry, Versioned Precedents, Citation Inspector & Corrections (P07.01–P07.17, A07.01–A07.02) > P07.09: side-by-side comparison computes shared statutes, diverging statutes, distinguishing points, and warnings [0.19ms]
+(pass) Phase 07 — Official Source Registry, Versioned Precedents, Citation Inspector & Corrections (P07.01–P07.17, A07.01–A07.02) > P07.10–P07.11: Sentence-to-Source Citation Inspector distinguishes court reasoning from counsel submissions and classifies content honestly [0.14ms]
+(pass) Phase 07 — Official Source Registry, Versioned Precedents, Citation Inspector & Corrections (P07.01–P07.17, A07.01–A07.02) > P07.12–P07.13 & P07.16–P07.17 & A07.01: propagates pinpoint corrections and urgent withdrawals to learner research cards and blocks unsafe export [0.43ms]
+(pass) Phase 07 — Official Source Registry, Versioned Precedents, Citation Inspector & Corrections (P07.01–P07.17, A07.01–A07.02) > Security & Governance Audit: enforces firestore.rules Phase 07 paths, governance enums, and atomic admin writes [0.48ms]
+
+tests/unit/phase07-source-registry.test.ts:
+(pass) P07.01–P07.04 — Source registry primary-reference gate (synthetic fixtures) > permits only eligibility for human review, not automatic legal verification [0.11ms]
+(pass) P07.01–P07.04 — Source registry primary-reference gate (synthetic fixtures) > rejects discovery-only, retired, unreviewed and unreachable sources [0.19ms]
+(pass) P07.01–P07.04 — Source registry primary-reference gate (synthetic fixtures) > rejects missing or stale document evidence [0.10ms]
+(pass) P07.01–P07.04 — Source registry primary-reference gate (synthetic fixtures) > rejects unapproved origins, unsafe protocols and credential-bearing URLs [0.10ms]
+(pass) P07.01–P07.04 — Source registry primary-reference gate (synthetic fixtures) > does not confuse an old success or absent review metadata with current evidence [0.07ms]
+(pass) P07.01–P07.04 — Source registry primary-reference gate (synthetic fixtures) > rejects invalid review and health dates even when check fields agree [0.05ms]
+(pass) P07.01–P07.04 — Source registry primary-reference gate (synthetic fixtures) > accepts valid ISO timestamps as well as existing calendar dates [0.02ms]
+
+ 119 pass
+ 0 fail
+Ran 119 tests across 22 files. [337.00ms]

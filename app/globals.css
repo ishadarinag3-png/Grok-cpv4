@@ -1,0 +1,475 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Criminal Law Practice Academy (CLPA) — Roman Design System (P02.01–P02.05)
+   Official Colour Architecture:
+   Imperial Burgundy #782C3C | Marble Ivory #F8F4EA | Biscuit #EFE0C9
+   Travertine #DAD1C1        | Roman Charcoal #241B20 | Imperial Navy #17263D
+   Antique Gold #D6B477      | Dark Ink #202124      | White #FFFFFF
+   ========================================================================== */
+
+:root {
+  /* Core Roman Surface & Border Tokens — Mode 1: Classical Light */
+  --bg-canvas: #F8F4EA;           /* Marble Ivory */
+  --bg-surface: #FFFFFF;          /* Pure White elevated cards */
+  --bg-subtle: #EFE0C9;           /* Biscuit secondary surface */
+  --border-hairline: #DAD1C1;     /* Travertine architectural divider */
+  --border-ornamental: #D6B477;   /* Antique Gold ornamental border */
+
+  /* Typography Ink Tokens (WCAG 2.2 AA+ Verified) */
+  --ink-primary: #202124;         /* Dark Ink (14.5:1 on Marble Ivory, 16:1 on White) */
+  --ink-secondary: #3D3539;       /* Warm Slate Charcoal (10.5:1 on Marble Ivory) */
+  --ink-muted: #5C5257;           /* Muted Ink (6.8:1 on White, 6.1:1 on Marble Ivory) */
+  --link-color: #782C3C;          /* Imperial Burgundy (7.9:1 on Marble Ivory) */
+  --link-hover: #5A1E2B;
+
+  /* Institutional Accent & Interactive Tokens */
+  --accent-burgundy: #782C3C;     /* Imperial Burgundy */
+  --accent-burgundy-hover: #5E212E;
+  --accent-burgundy-active: #4B1924;
+  --accent-navy: #17263D;         /* Imperial Navy */
+  --accent-navy-hover: #0F1B2D;
+  --accent-gold: #D6B477;         /* Antique Gold (Borders / Ornaments only on light!) */
+  --accent-gold-ink: #6D4E1D;     /* High-contrast bronze ink on light surfaces (6.3:1) */
+  --focus-ring: #17263D;
+
+  /* Disabled State */
+  --state-disabled-bg: #E7DFD2;
+  --state-disabled-text: #6E6560;
+
+  /* Semantic Status Tokens (Always paired with Icon + Text — Never Colour Alone) */
+  --status-success-fg: #1A5233;
+  --status-success-bg: #EAF4EE;
+  --status-success-border: #B9D8C5;
+
+  --status-warning-fg: #7A4B0C;
+  --status-warning-bg: #FBF3E4;
+  --status-warning-border: #E5C896;
+
+  --status-error-fg: #8E1E2B;
+  --status-error-bg: #FCEEEF;
+  --status-error-border: #E6B5BC;
+
+  --status-info-fg: #17263D;
+  --status-info-bg: #EBF0F7;
+  --status-info-border: #BDCBE0;
+
+  --status-progress-fg: #782C3C;
+  --status-progress-bg: #F7EAEB;
+  --status-progress-border: #DFBCC2;
+
+  --status-verified-fg: #1A5233;
+  --status-verified-bg: #EAF4EE;
+  --status-verified-border: #B9D8C5;
+
+  --status-unverified-fg: #6B4423;
+  --status-unverified-bg: #F8EFE6;
+  --status-unverified-border: #DEC4AA;
+
+  --status-superseded-fg: #5A4B4F;
+  --status-superseded-bg: #EFEAE6;
+  --status-superseded-border: #D0C6C1;
+
+  --status-pending-fg: #4B3A42;
+  --status-pending-bg: #EFE0C9;
+  --status-pending-border: #D6B477;
+
+  /* Reading Ergonomics */
+  --reading-measure: 70ch;
+  --reading-font-size: 1rem;
+  --shadow-elevated: 0 2px 10px rgba(36, 27, 32, 0.06);
+}
+
+/* Mode 2: Imperial Dark (Imperial Navy & Roman Charcoal + Restrained Antique Gold) */
+.dark {
+  --bg-canvas: #17263D;           /* Imperial Navy canvas */
+  --bg-surface: #241B20;          /* Roman Charcoal elevated surface */
+  --bg-subtle: #1D2E48;           /* Deep Navy subtle surface */
+  --border-hairline: #394861;     /* Restrained architectural border */
+  --border-ornamental: #D6B477;   /* Antique Gold accent border */
+
+  --ink-primary: #F8F4EA;         /* Marble Ivory text (13.8:1 on Navy, 15.2:1 on Charcoal) */
+  --ink-secondary: #EFE0C9;       /* Biscuit readable prose (11.5:1) */
+  --ink-muted: #C7BEB3;           /* Accessible muted metadata (7.5:1) */
+  --link-color: #E8C98F;          /* Warm light gold link on dark (10.2:1) */
+  --link-hover: #F8F4EA;
+
+  --accent-burgundy: #9E3E52;     /* Brightened Imperial Burgundy for dark AA contrast */
+  --accent-burgundy-hover: #B44B61;
+  --accent-burgundy-active: #782C3C;
+  --accent-navy: #2D466E;
+  --accent-navy-hover: #3B598A;
+  --accent-gold: #D6B477;         /* Antique Gold (8.9:1 on Roman Charcoal) */
+  --accent-gold-ink: #E5C88F;
+  --focus-ring: #D6B477;
+
+  --state-disabled-bg: #2B364A;
+  --state-disabled-text: #9BA5B5;
+
+  --status-success-fg: #9DE0B8;
+  --status-success-bg: #173527;
+  --status-success-border: #2C5E44;
+
+  --status-warning-fg: #F0CB85;
+  --status-warning-bg: #3B2B14;
+  --status-warning-border: #6B4D21;
+
+  --status-error-fg: #F5A3AE;
+  --status-error-bg: #451B22;
+  --status-error-border: #7A2F3B;
+
+  --status-info-fg: #BDD3F2;
+  --status-info-bg: #1E3250;
+  --status-info-border: #3B5986;
+
+  --status-progress-fg: #F0B6C1;
+  --status-progress-bg: #3D1F27;
+  --status-progress-border: #6F3545;
+
+  --status-verified-fg: #9DE0B8;
+  --status-verified-bg: #173527;
+  --status-verified-border: #2C5E44;
+
+  --status-unverified-fg: #EBC9A6;
+  --status-unverified-bg: #3B2A1B;
+  --status-unverified-border: #6C4D31;
+
+  --status-superseded-fg: #D5C8CC;
+  --status-superseded-bg: #33292D;
+  --status-superseded-border: #59494F;
+
+  --status-pending-fg: #E8C98F;
+  --status-pending-bg: #2E241C;
+  --status-pending-border: #6B5636;
+
+  --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Mode 3: Focused Reading (Minimal Distractions, Warm Paper, Adjustable Measure & Size) */
+.reading-mode {
+  --bg-canvas: #F8F4EA;
+  --bg-surface: #FDFBF6;
+  --bg-subtle: #F2E8D8;
+  --border-hairline: #DAD1C1;
+  --border-ornamental: #DAD1C1;   /* Reduced ornamental contrast in Focused Reading */
+
+  --ink-primary: #202124;
+  --ink-secondary: #343133;
+  --ink-muted: #585155;
+  --link-color: #782C3C;
+  --link-hover: #5A1E2B;
+
+  --accent-burgundy: #782C3C;
+  --accent-burgundy-hover: #5E212E;
+  --accent-navy: #17263D;
+  --accent-gold: #C8B491;
+  --accent-gold-ink: #6A4E22;
+  --focus-ring: #782C3C;
+  --shadow-elevated: none;
+}
+
+/* Reading width & font-size adjustments in Focused Reading mode */
+[data-reading-width="narrow"] {
+  --reading-measure: 58ch;
+}
+[data-reading-width="standard"] {
+  --reading-measure: 70ch;
+}
+[data-reading-width="wide"] {
+  --reading-measure: 84ch;
+}
+
+[data-reading-size="normal"] {
+  --reading-font-size: 1rem;
+}
+[data-reading-size="large"] {
+  --reading-font-size: 1.125rem;
+}
+[data-reading-size="xlarge"] {
+  --reading-font-size: 1.25rem;
+}
+
+/* Ornamental details cleanly subdued in Focused Reading */
+.reading-mode .ornamental-accent {
+  opacity: 0.35;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), var(--font-gurmukhi), var(--font-devanagari), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Accessible visible keyboard focus across all interactive elements (P02.03) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Multilingual & Legal Typography Classes (P02.04)
+   Zero excessive letter-spacing on Gurmukhi and Devanagari scripts.
+   ========================================================================== */
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-editorial {
+  font-family: var(--font-serif), var(--font-gurmukhi), var(--font-devanagari), Georgia, serif;
+}
+
+.font-mono-legal {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-gurmukhi,
+:lang(pa) {
+  font-family: var(--font-gurmukhi), var(--font-sans), sans-serif;
+  letter-spacing: 0 !important;
+  line-height: 1.75;
+}
+
+.font-devanagari,
+:lang(hi) {
+  font-family: var(--font-devanagari), var(--font-sans), sans-serif;
+  letter-spacing: 0 !important;
+  line-height: 1.75;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dedicated Legal Content Typography Styles (P02.04) */
+.type-chapter-heading {
+  font-family: var(--font-display), Georgia, serif;
+  color: var(--ink-primary);
+  font-weight: 600;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.type-statute {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: var(--reading-font-size);
+  line-height: 1.75;
+  color: var(--ink-primary);
+  padding: 0.875rem 1.125rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.type-judicial-quote {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: calc(var(--reading-font-size) * 1.06);
+  line-height: 1.72;
+  color: var(--ink-primary);
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border-ornamental);
+  border-bottom: 1px solid var(--border-ornamental);
+}
+
+.type-citation {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+
+.type-punjabi-term {
+  font-family: var(--font-gurmukhi), sans-serif;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: var(--link-color);
+  line-height: 1.65;
+}
+
+.type-hindi-term {
+  font-family: var(--font-devanagari), sans-serif;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--ink-primary);
+  line-height: 1.65;
+}
+
+.type-definition {
+  font-family: var(--font-serif), var(--font-gurmukhi), Georgia, serif;
+  font-size: var(--reading-font-size);
+  line-height: 1.7;
+  color: var(--ink-primary);
+}
+
+.type-explanation {
+  font-family: var(--font-serif), var(--font-gurmukhi), var(--font-devanagari), Georgia, serif;
+  max-width: var(--reading-measure);
+  font-size: var(--reading-font-size);
+  line-height: 1.78;
+  color: var(--ink-secondary);
+}
+
+.type-reading-note {
+  font-family: var(--font-sans), var(--font-gurmukhi), sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  padding: 0.75rem 1rem;
+}
+
+/* Long-Form Legal Reading Prose */
+.legal-prose {
+  font-family: var(--font-serif), var(--font-gurmukhi), var(--font-devanagari), Georgia, serif;
+  max-width: var(--reading-measure);
+  font-size: var(--reading-font-size);
+  line-height: 1.78;
+}
+
+.legal-prose h1,
+.legal-prose h2,
+.legal-prose h3 {
+  font-family: var(--font-display), Georgia, serif;
+  color: var(--ink-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.65rem;
+  font-weight: 600;
+}
+
+.legal-prose p {
+  margin-bottom: 1rem;
+  color: var(--ink-secondary);
+}
+
+.legal-prose ul,
+.legal-prose ol {
+  margin-bottom: 1rem;
+  padding-left: 1.35rem;
+  color: var(--ink-secondary);
+}
+
+.legal-prose ul {
+  list-style-type: disc;
+}
+
+.legal-prose ol {
+  list-style-type: decimal;
+}
+
+.legal-prose li {
+  margin-bottom: 0.35rem;
+}
+
+.legal-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.legal-prose th,
+.legal-prose td {
+  border-bottom: 1px solid var(--border-hairline);
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+}
+
+.legal-prose th {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Animated Scales of Justice (P02.10 & P02.11)
+   Lightweight compositor-only CSS transform on the bronze beam & hanging pans.
+   Zero layout shift, zero full-page motion, strict reduced-motion compliance.
+   ========================================================================== */
+
+@keyframes clpa-scales-beam {
+  0% {
+    transform: rotate(-4.5deg);
+  }
+  50% {
+    transform: rotate(4.5deg);
+  }
+  100% {
+    transform: rotate(-4.5deg);
+  }
+}
+
+@keyframes clpa-scales-pan-counter {
+  0% {
+    transform: rotate(4.5deg);
+  }
+  50% {
+    transform: rotate(-4.5deg);
+  }
+  100% {
+    transform: rotate(4.5deg);
+  }
+}
+
+.scales-beam-animated {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: clpa-scales-beam 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.scales-pan-counter-animated {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: clpa-scales-pan-counter 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.scales-motion-paused .scales-beam-animated,
+.scales-motion-paused .scales-pan-counter-animated {
+  animation: none !important;
+  transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scales-beam-animated,
+  .scales-pan-counter-animated {
+    animation: none !important;
+    transform: rotate(0deg);
+  }
+}
+
+/* Safe-area bottom padding for mobile bottom navigation bar (P02.19) */
+.pb-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pb-mobile-nav {
+  padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  .pb-mobile-nav {
+    padding-bottom: 0;
+  }
+}

@@ -1,0 +1,297 @@
+name: clpav4 quality gates
+on:
+  push:
+    branches: [clpav4]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: clpav4-quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  baseline:
+    # Playwright 1.56.1 supports Ubuntu 24.04; ubuntu-latest moved to 26.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Phase 01 full tracked-source archive restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch=$(mktemp -d "$RUNNER_TEMP/clpa-restore.XXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          mkdir "$scratch/restored"
+          git archive --format=tar HEAD > "$scratch/source.tar"
+          tar -xf "$scratch/source.tar" -C "$scratch/restored"
+          count=0
+          while IFS= read -r -d '' entry; do
+            meta=${entry%%$'\t'*}
+            file=${entry#*$'\t'}
+            mode=${meta%% *}
+            case "$mode" in
+              100644|100755)
+                test -f "$scratch/restored/$file"
+                test ! -L "$scratch/restored/$file"
+                cmp -- "$file" "$scratch/restored/$file"
+                if [ "$mode" = 100755 ]; then
+                  test -x "$scratch/restored/$file"
+                else
+                  test ! -x "$scratch/restored/$file"
+                fi
+                ;;
+              120000)
+                test -L "$scratch/restored/$file"
+                test "$(readlink -- "$file")" = "$(readlink -- "$scratch/restored/$file")"
+                ;;
+              *) echo "Unsupported tracked entry mode: $mode"; exit 1 ;;
+            esac
+            count=$((count+1))
+          done < <(git ls-tree -rz HEAD)
+          test "$count" -gt 0
+          actual=$(find "$scratch/restored" \( -type f -o -type l \) -printf '.' | wc -c)
+          test "$actual" -eq "$count"
+          sha256sum "$scratch/source.tar"
+          printf 'PASS P01.10: %s tracked entries restored at %s\n' "$count" "$(git rev-parse HEAD)"
+          echo "P01.10: $count tracked entries restored with content and executable-mode checks. Temporary archive only; no live data or durable backup verified." >> "$GITHUB_STEP_SUMMARY"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.0'
+      - name: Frozen dependency install
+        run: bun install --frozen-lockfile
+      - name: Phase 01 Firestore synthetic backup and restore
+        shell: bash
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          scratch=$(mktemp -d "$RUNNER_TEMP/clpa-firestore.XXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          java -version
+          cat > "$scratch/firebase.json" <<'JSON'
+          {"firestore":{"rules":"synthetic.rules"},"emulators":{"firestore":{"host":"127.0.0.1","port":8189},"ui":{"enabled":false}}}
+          JSON
+          cat > "$scratch/synthetic.rules" <<'RULES'
+          rules_version = '2';
+          service cloud.firestore {
+            match /databases/{database}/documents {
+              match /recoveryCourses/{id} { allow read, write: if true; }
+              match /recoveryLessons/{id} { allow read, write: if true; }
+            }
+          }
+          RULES
+          cat > "$scratch/check.mjs" <<'JS'
+          import assert from 'node:assert/strict';
+          const root = 'http://127.0.0.1:8189/v1/projects/demo-clpa-recovery/databases/(default)/documents';
+          const course = { fields: { title: { stringValue: 'Synthetic course' } } };
+          const lesson = { fields: { courseId: { stringValue: 'c1' }, title: { stringValue: 'ਪਾਠ' }, revision: { integerValue: '2' } } };
+          async function request(path, method = 'GET', body) {
+            const response = await fetch(root + '/' + path, {
+              method, redirect: 'error', signal: AbortSignal.timeout(10000),
+              ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),
+            });
+            assert.ok(response.ok, method + ' ' + path + ': ' + response.status + ' ' + await response.clone().text());
+            return response.json();
+          }
+          async function verify(collection, id, expected) {
+            const listed = await request(collection);
+            assert.equal(listed.documents?.length, 1);
+            assert.ok(listed.documents[0].name.endsWith('/' + collection + '/' + id));
+            const restored = await request(collection + '/' + id);
+            assert.deepEqual(restored.fields, expected.fields);
+          }
+          if (process.argv[2] === 'seed') {
+            await request('recoveryCourses/c1', 'PATCH', course);
+            await request('recoveryLessons/l1', 'PATCH', lesson);
+          } else {
+            assert.equal(process.argv[2], 'restore');
+          }
+          await verify('recoveryCourses', 'c1', course);
+          await verify('recoveryLessons', 'l1', lesson);
+          console.log('Synthetic Firestore ' + process.argv[2] + ': 2 documents, IDs, Punjabi text, revision and relationship verified');
+          JS
+          # Demo project + loopback only. Rules and data are temporary and never deployed.
+          firebase_cli="$PWD/node_modules/.bin/firebase"
+          "$firebase_cli" emulators:exec --project demo-clpa-recovery --config "$scratch/firebase.json" --only firestore --export-on-exit="$scratch/export" --non-interactive "node '$scratch/check.mjs' seed"
+          test -s "$scratch/export/firebase-export-metadata.json"
+          "$firebase_cli" emulators:exec --project demo-clpa-recovery --config "$scratch/firebase.json" --only firestore --import="$scratch/export" --non-interactive "node '$scratch/check.mjs' restore"
+          echo 'P01.10: synthetic Firestore export/import, document counts, IDs and relationship verified. No real database, production rules, uploaded media or identities tested.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Phase 01 synthetic Authentication recovery
+        shell: bash
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          scratch=$(mktemp -d "$RUNNER_TEMP/clpa-auth.XXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          cat > "$scratch/firebase.json" <<'JSON'
+          {"emulators":{"auth":{"host":"127.0.0.1","port":9199},"ui":{"enabled":false}}}
+          JSON
+          cat > "$scratch/auth.mjs" <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFile, writeFile } from 'node:fs/promises';
+          import { join } from 'node:path';
+          const root = 'http://127.0.0.1:9199/identitytoolkit.googleapis.com/v1/accounts:';
+          const email = 'recovery-fixture@example.invalid';
+          const password = 'Synthetic-test-only-42!';
+          const mode = process.argv[2];
+          const uidPath = join(process.argv[3], 'uid.txt');
+          async function auth(action, payload) {
+            return fetch(root + action + '?key=fake-api-key', {
+              method: 'POST', redirect: 'error', signal: AbortSignal.timeout(10000),
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+          }
+          if (mode === 'seed') {
+            const signup = await auth('signUp', { email, password, returnSecureToken: true });
+            assert.equal(signup.ok, true, 'Synthetic sign-up failed: ' + signup.status);
+            const record = await signup.json();
+            assert.ok(record.localId);
+            await writeFile(uidPath, record.localId, { mode: 0o600 });
+          } else {
+            assert.equal(mode, 'restore');
+          }
+          const login = await auth('signInWithPassword', { email, password, returnSecureToken: true });
+          assert.equal(login.ok, true, 'Synthetic login failed: ' + login.status);
+          const record = await login.json();
+          assert.equal(record.localId, await readFile(uidPath, 'utf8'));
+          assert.equal(record.email, email);
+          assert.ok(record.idToken);
+          const rejected = await auth('signInWithPassword', { email, password: 'deliberately-wrong-password', returnSecureToken: true });
+          assert.equal(rejected.status, 400, 'Wrong password must not authenticate');
+          const error = await rejected.json();
+          assert.ok(['INVALID_PASSWORD', 'INVALID_LOGIN_CREDENTIALS'].includes(error.error?.message), 'Unexpected rejection reason');
+          console.log('Synthetic Auth ' + mode + ': stable UID, valid sign-in and wrong-password rejection verified');
+          JS
+          firebase_cli="$PWD/node_modules/.bin/firebase"
+          "$firebase_cli" emulators:exec --project demo-clpa-auth-recovery --config "$scratch/firebase.json" --only auth --export-on-exit="$scratch/export" --non-interactive "node '$scratch/auth.mjs' seed '$scratch'"
+          test -s "$scratch/export/firebase-export-metadata.json"
+          "$firebase_cli" emulators:exec --project demo-clpa-auth-recovery --config "$scratch/firebase.json" --only auth --import="$scratch/export" --non-interactive "node '$scratch/auth.mjs' restore '$scratch'"
+          echo 'P01.09/P01.10: synthetic email/password identity export/import; same UID and sign-in verified. No production users, Google OAuth credentials, MFA or sessions tested.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Generate Next.js types
+        run: bunx --no-install next typegen
+      - name: Type checking
+        run: bun run typecheck
+      - name: Lint
+        run: bun run lint
+      - name: Firestore rules lint
+        run: bunx --no-install eslint firestore.rules
+      - name: Unit tests
+        run: bun run test
+      - name: Production compilation (no deploy)
+        run: bun run build
+      - name: Install isolated browser test runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/clpav4-browser" --no-audit --no-fund --ignore-scripts playwright@1.56.1
+          "$RUNNER_TEMP/clpav4-browser/node_modules/.bin/playwright" install chromium
+      - name: Local standalone HTTP and private browser integration tests
+        shell: bash
+        env:
+          SMOKE_BASE_URL: http://127.0.0.1:3100
+          HOSTNAME: 127.0.0.1
+          PORT: '3100'
+          GEMINI_API_KEY: ''
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          set -euo pipefail
+          if [ -d public ]; then
+            cp -r public .next/standalone/
+          fi
+          cp -r .next/static .next/standalone/.next/
+          node .next/standalone/server.js > "$RUNNER_TEMP/clpav4-smoke.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in $(seq 1 30); do
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              break
+            fi
+            if curl --fail --silent --max-time 2 "$SMOKE_BASE_URL/" >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != 1 ]; then
+            echo "Local standalone server did not become ready."
+            exit 1
+          fi
+          bun run test:smoke
+          # Independent Phase 02 acceptance: guest-only keyboard motion controls.
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { pathToFileURL } from 'node:url';
+          const base = process.env.SMOKE_BASE_URL;
+          assert.equal(base, 'http://127.0.0.1:3100');
+          const { chromium } = await import(pathToFileURL(process.env.RUNNER_TEMP + '/clpav4-browser/node_modules/playwright/index.mjs').href);
+          const browser = await chromium.launch({ headless: true });
+          try {
+            const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference', serviceWorkers: 'block' });
+            await context.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+            await context.routeWebSocket('**/*', socket => socket.close());
+            const page = await context.newPage();
+            page.setDefaultTimeout(15000);
+            const pause = page.getByRole('button', { name: 'Pause scales motion', exact: true });
+            const resume = page.getByRole('button', { name: 'Resume scales motion', exact: true });
+            await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+            await pause.waitFor();
+            await pause.focus();
+            await page.keyboard.press('Enter');
+            await resume.waitFor();
+            await page.waitForFunction(() => localStorage.getItem('clpa_scales_motion') === 'paused');
+            await page.reload({ waitUntil: 'domcontentloaded' });
+            await resume.waitFor();
+            assert.equal(await resume.getAttribute('aria-pressed'), 'true');
+            await resume.focus();
+            await page.keyboard.press('Space');
+            await pause.waitFor();
+            await page.waitForFunction(() => localStorage.getItem('clpa_scales_motion') === 'running');
+            await page.reload({ waitUntil: 'domcontentloaded' });
+            await pause.waitFor();
+            assert.equal(await pause.getAttribute('aria-pressed'), 'false');
+            await page.emulateMedia({ reducedMotion: 'reduce' });
+            await resume.waitFor();
+            await page.waitForFunction(() => document.querySelector('button[aria-label="Resume scales motion"]')?.disabled === true);
+            assert.equal(await resume.isDisabled(), true);
+            await page.reload({ waitUntil: 'domcontentloaded' });
+            await page.waitForFunction(() => document.querySelector('button[aria-label="Resume scales motion"]')?.disabled === true);
+            console.log('PASS A02.01 partial: keyboard pause/resume, persistence and reduced-motion at narrow viewport.');
+            // P02.05 / A02.01: test the actual display mode controls and hydrated root state.
+            await page.goto(base + '/settings', { waitUntil: 'domcontentloaded' });
+            const modes = page.getByRole('group', { name: 'Display mode selector' }).filter({ has: page.getByRole('button', { name: 'Classical Light', exact: true }) }).first();
+            for (const [mode, label, dark, reading] of [
+              ['imperial', 'Imperial Dark', true, false],
+              ['reading', 'Focused Reading', false, true],
+              ['classical', 'Classical Light', false, false],
+            ]) {
+              const button = modes.getByRole('button', { name: label, exact: true });
+              await button.click();
+              const expected = { mode, dark, reading };
+              const verify = () => page.waitForFunction(({ mode, dark, reading }) => {
+                const root = document.documentElement;
+                return localStorage.getItem('clpa_theme') === mode &&
+                  root.dataset.theme === mode &&
+                  root.classList.contains('dark') === dark &&
+                  root.classList.contains('reading-mode') === reading;
+              }, expected);
+              await verify();
+              await page.reload({ waitUntil: 'domcontentloaded' });
+              await verify();
+              await modes.getByRole('button', { name: label, exact: true, pressed: true }).waitFor();
+            }
+            console.log('PASS A02.01 partial: all three display modes persist across reload with correct root classes and selected state.');
+            await context.close();
+          } finally {
+            await browser.close();
+          }
+          JS
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/clpav4-browser/node_modules/playwright/index.mjs" node tests/browser/phase06-private-mechanics.mjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/clpav4-browser/node_modules/playwright/index.mjs" node tests/browser/roman-roadmap.mjs
+      - name: Record acceptance limitations
+        if: always()
+        run: echo 'CI covers compilation, unit tests, source archive recovery, synthetic Firestore/Auth recovery, local HTTP smoke tests and private browser regressions. Actual cloud backup/restore, live Firebase authorization, full browser/device acceptance, legal review and production acceptance remain separate.' >> "$GITHUB_STEP_SUMMARY"

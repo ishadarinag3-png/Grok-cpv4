@@ -1,0 +1,6 @@
+{
+  "name": "Criminal Law Practice Academy",
+  "description": "Indian Criminal Law Practice Academy and Daily Judgments Portal by Shergill — Learn the Law. Understand the Courts. Practise Independently. Focusing on Punjab, Sangrur District Courts, Sunam Court Complex, and the Punjab & Haryana High Court.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

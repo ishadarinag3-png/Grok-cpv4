@@ -1,0 +1,11 @@
+PASS directory bilingual search, deep link, Punjabi reader, explicit local progress and reset
+PASS timer opt-in and deletion; time arithmetic unit-tested
+PASS capstone role, file selection, review and synthetic portfolio
+PASS dictionary Punjabi and Latin search and no-results state
+PASS legal English model reveal
+PASS six branching trainers, distractor handling and completion
+PASS drafting family switch clears stale checklist
+PASS record-grounded witness replies, missing record abstention, witness switching
+PASS responsive widths on 26 route/viewport combinations
+AXE new content violations: []
+PAGE ERRORS: []

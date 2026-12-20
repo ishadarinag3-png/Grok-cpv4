@@ -1,0 +1,8 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+const path=new URL('../../public/demo/data.mjs',import.meta.url);
+const data=async()=>{assert.ok(existsSync(path),'demo catalogue missing');return (await import(path.href)).DATA};
+test('40 numbered phases, 110 existing chapters and no falsely accepted lesson',async()=>{const d=await data();assert.deepEqual(d.roadmap.map((p:any)=>p.number),Array.from({length:40},(_,i)=>i+1));assert.equal(d.chapters.length,110);assert.equal(new Set(d.chapters.map((x:any)=>x.id)).size,110);assert.ok(d.chapters.every((x:any)=>x.status==='draft'&&x.sources.every((s:string)=>d.sources[s])));assert.ok(d.roadmap.every((x:any)=>x.status!=='accepted'));assert.equal(d.terms.length,75)});
+test('every original X30–X40 group and six fictional cases are represented',async()=>{const d=await data();assert.deepEqual(d.requirements.map((x:any)=>x.phase),Array.from({length:11},(_,i)=>30+i));assert.ok(d.requirements.every((r:any)=>r.items.every((x:any)=>x.id.startsWith('X'+r.phase+'.'))));assert.equal(d.cases.length,6);for(const c of d.cases){assert.ok(c.missing&&c.fact&&c.options.length>=3);assert.equal(Math.max(...c.options.map((x:any)=>x.score)),100)}});
+test('safe catalogue has no external provider credentials or user emails; records explicitly fictional',async()=>{const d=await data();assert.ok(d.records.every((x:any)=>x.text.startsWith('Fictional')&&x.public===true&&x.approved===true&&x.withdrawn===false));assert.ok(!/GEMINI_API_KEY|firebase-admin|@gmail\.com|BEGIN PRIVATE KEY/.test(JSON.stringify(d)));assert.ok(d.sources.bnss.url.startsWith('https://'));assert.ok(d.sources.lawlens531.url.startsWith('https://lawlens.in/'))});

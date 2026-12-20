@@ -1,0 +1,13 @@
+# Roman academy continuation — owner-approved development iteration
+
+## Blueprint and scope
+Owner agreed to resume development of the original Roman-themed Next.js academy, rather than treat the separate static demonstration as the finished application. Preserve all six original JPEG assets, the animated Lady Justice panel, Roman design tokens, the existing homepage sections, all routes, original 40-phase/academic identifiers and previous open gates. This is private development on `clpav4`; no main merge, production data writes, paid or external AI activation or legal acceptance. The previously authorized isolated demonstration may display existing fictional illustrations without activating backend features.
+
+1. Preserve and regress-test original artwork bytes; use existing `LadyJusticeArtwork` and `ReadingToolbar` rather than a replacement UI.
+2. Add a native `/development-roadmap` route in the existing AppShell, with 01–19 foundational/open status, direct links to ADV20–30, and distinct engineering X30–X40/XA requirements, preserving all identifiers. Add desktop, mobile, homepage, advanced-directory and search entry points.
+3. Add native fictional record, offline eligibility, mock payment, case assessment, session metrics, bounded maintenance and release rehearsal workbenches using shared pure demo functions. The native metrics are deliberately session-only; no persistence, secrets or live data.
+4. Fix the out-of-order mock refund and misleading source-search placeholder; restore six locally hosted optimized WebP derivatives of the original paintings to the isolated public demo. No generated replacement artwork; original JPEG checksums are unchanged. The original Roman application still uses the original images, themes and motion settings. The standalone demo is not the original application.
+5. Add regressions checking artwork integrity, native route/navigation, original requirements, refund-before-payment, safe asset references and HTTP integration. Review exact remote CI before declaring technical acceptance.
+
+## Acceptance limits
+Phase-level closure and legal review remain open; phases 9–19 still lack sufficient completion evidence, complete verified Punjabi/Hindi study material remains outstanding, and no genuine offline cache, live commercial integration, owner authentication acceptance, production backup/restore or independent device verification is claimed. The static demonstration is isolated; do not publish the full original application with its backend before separate production acceptance. Original art preservation is a permanent regression requirement.
