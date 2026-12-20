@@ -281,7 +281,7 @@ describe('AC24/AC25 registry ordering and additive preservation', () => {
     assert.equal(ids[i23 + 1], 'AC24', 'AC24 must be registered right after AC23');
     assert.equal(ids[i23 + 2], 'AC25', 'AC25 must be registered right after AC24');
     assert.equal(ids[i23 - 1], 'AC22', 'AC22 must remain right before AC23');
-    assert.equal(ids.length, 24, 'AC02–AC25 registered');
+    assert.ok(ids.length >= 24, 'AC02–AC25 registered (subset/presence so AC26+ do not break this)');
     assert.deepEqual(ids.slice(0, 8), ['AC02', 'AC03', 'AC04', 'AC05', 'AC06', 'AC07', 'AC08', 'AC09']);
     assert.equal(
       getAcademicStudyPhasesForLesson(
