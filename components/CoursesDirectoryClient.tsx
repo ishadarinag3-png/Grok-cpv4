@@ -16,6 +16,8 @@ import { Phase14ExhibitsElectronicEvidencePanel } from '@/components/courses/Pha
 import { Phase15TrialAdvocacyPanel } from '@/components/courses/Phase15TrialAdvocacyPanel';
 import { Phase16VigilanceNdpsArmsPanel } from '@/components/courses/Phase16VigilanceNdpsArmsPanel';
 import { Phase17MatrimonialProtectiveRemediesPanel } from '@/components/courses/Phase17MatrimonialProtectiveRemediesPanel';
+import { Phase18MotorAccidentsMactPanel } from '@/components/courses/Phase18MotorAccidentsMactPanel';
+import { Phase19PunjabSpecialCyberFinancialPanel } from '@/components/courses/Phase19PunjabSpecialCyberFinancialPanel';
 
 type TrackFilter = 'all' | 'pre-trial' | 'special-property' | 'trial-evidence' | 'appellate-remedies';
 
@@ -199,6 +201,18 @@ export function CoursesDirectoryClient() {
           className="px-3 py-1.5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--link-color)] hover:underline"
         >
           Phase 17 · Matrimonial &amp; Protective Remedies
+        </a>
+        <a
+          href="#phase18-motor-accidents-mact"
+          className="px-3 py-1.5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--link-color)] hover:underline"
+        >
+          Phase 18 · Motor Accidents &amp; MACT
+        </a>
+        <a
+          href="#phase19-punjab-special-cyber-financial"
+          className="px-3 py-1.5 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--link-color)] hover:underline"
+        >
+          Phase 19 · Punjab Special, Cyber &amp; Financial
         </a>
       </nav>
 
@@ -397,6 +411,12 @@ export function CoursesDirectoryClient() {
 
       {/* Phase 17 — Matrimonial & Protective Remedies Bilingual Subject Module */}
       <Phase17MatrimonialProtectiveRemediesPanel />
+
+      {/* Phase 18 — Motor Accidents, Rash & Negligent Driving & MACT Coordination Subject Module */}
+      <Phase18MotorAccidentsMactPanel />
+
+      {/* Phase 19 — Punjab Special Statutes, Cyber & Financial Crime Files Subject Module */}
+      <Phase19PunjabSpecialCyberFinancialPanel />
 
       {/* Owner-Published Custom Firestore Modules (if any) */}
       {ownerCourses.length > 0 && (

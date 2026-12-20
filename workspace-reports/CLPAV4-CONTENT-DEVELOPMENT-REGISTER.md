@@ -16,9 +16,9 @@ The register (Section 3) has **215 entries**: 15 canonical lessons + 110 advance
 
 | Directive status | Entries | Share of 215 |
 |---|---:|---:|
-| 1. `Empty` | **4** | 1.9% |
+| 1. `Empty` | **2** | 0.9% |
 | 2. `Partially developed` | **127** | 59.1% |
-| 3. `Draft content available` | **82** | 38.1% |
+| 3. `Draft content available` | **84** | 39.1% |
 | 4. `Legal verification pending` | **2** | 0.9% |
 | 5. `Verified and awaiting publication` | **0** | 0% |
 | 6. `Complete and published` | **0** | 0% |
@@ -225,8 +225,8 @@ All stages carry EN/PA/HI title, summary, practical-record note and checklist, a
 | P17-S5 | Mediation, Settlement & Its Limits | same | same | 52w / 22w / 3 | `Draft content available` |
 | P17-S6 | Arrest Safeguards, Anticipatory Bail & Quashing Considerations | same | same | 55w / 21w / 3 | `Draft content available` |
 | P17-S7 | Evidence in Matrimonial Cases — Proof Questions, Presumptions & Attribution | same | same | 49w / 22w / 4 | `Draft content available` |
-| P18 | **Subject Phase 18 — Motor accidents & MACT** (`T19`) | none | none (only `lib/final-phase-plan.json` roadmap entry) | No lib file, API, panel or route | `Empty` |
-| P19 | **Subject Phase 19 — Punjab special statutes, cyber & financial files** (`T20`–`T22`) | none | none (only roadmap entry) | No lib file, API, panel or route | `Empty` |
+| P18 | **Subject Phase 18 — Motor accidents & MACT** (`T19`) | none | none (only `lib/final-phase-plan.json` roadmap entry) | No lib file, API, panel or route | `Draft content available` |
+| P19 | **Subject Phase 19 — Punjab special statutes, cyber & financial files** (`T20`–`T22`) | none | none (only roadmap entry) | No lib file, API, panel or route | `Draft content available` |
 
 Phase-level supporting content (not separate register entries): P11 crosswalk 5 rows, assessment 5 questions; P12 court-office directory 5 (Ahlmad, Nazir, Malkhana, Copying Agency, Surety & Bail Bond Desk; `localityCounterDetailsVerified: false`), crosswalk 7, assessment 5, default-bail timeline calculator; P13 crosswalk 4, assessment 5, legal-review register 7, chain inspector; P14 exhibit register 4, crosswalk 5, assessment 5, hash checker, custody-gap analyser; P15 synthetic trial record, crosswalk 8, assessment 5, cross-examination planner; P16 3 tracks, crosswalk 8, checklist 7, assessment 6, NDPS quantity-band classifier; P17 3 synthetic records, 4 relief tracks, crosswalk 9, assessment 5.
 
