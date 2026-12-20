@@ -27,6 +27,8 @@ import { AC18_STUDY_PHASE } from './ac18-phase28';
 import { AC19_STUDY_PHASE } from './ac19-phase29';
 import { AC20_STUDY_PHASE } from './ac20-phase30';
 import { AC21_STUDY_PHASE } from './ac21-phase02';
+import { AC22_STUDY_PHASE } from './ac22-phase03';
+import { AC23_STUDY_PHASE } from './ac23-phase04';
 
 export type { AcademicPhaseLessonLink, AcademicPhaseSection, AcademicStudyPhase } from './types';
 
@@ -51,6 +53,8 @@ export const ACADEMIC_STUDY_PHASES: AcademicStudyPhase[] = [
   AC19_STUDY_PHASE,
   AC20_STUDY_PHASE,
   AC21_STUDY_PHASE,
+  AC22_STUDY_PHASE,
+  AC23_STUDY_PHASE,
 ];
 
 export function getAcademicStudyPhases(): AcademicStudyPhase[] {
