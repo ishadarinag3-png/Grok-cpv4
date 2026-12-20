@@ -1,0 +1,28 @@
+commit c06a82bb3c470bcf96e1d780b2707622d6f959fa
+Author: Glow (CLPAV4 Dev) <glow-dev@clpa.local>
+Date:   Sat Dec 19 21:37:09 2026 +0000
+
+    feat(phase55-65): build 10-point Release Readiness Gate, 16-route regression audit & repo-wide Semgrep 0-finding hardening
+
+diff --git a/.github/workflows/clpav4-quality.yml b/.github/workflows/clpav4-quality.yml
+index d8051fb..243ccf4 100644
+--- a/.github/workflows/clpav4-quality.yml
++++ b/.github/workflows/clpav4-quality.yml
+@@ -14,7 +14,7 @@ jobs:
+     runs-on: ubuntu-24.04
+     timeout-minutes: 20
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+         with:
+           persist-credentials: false
+       - name: Phase 01 full tracked-source archive restore
+@@ -56,7 +56,7 @@ jobs:
+           sha256sum "$scratch/source.tar"
+           printf 'PASS P01.10: %s tracked entries restored at %s\n' "$count" "$(git rev-parse HEAD)"
+           echo "P01.10: $count tracked entries restored with content and executable-mode checks. Temporary archive only; no live data or durable backup verified." >> "$GITHUB_STEP_SUMMARY"
+-      - uses: oven-sh/setup-bun@v2
++      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+         with:
+           bun-version: '1.4.0'
+       - name: Frozen dependency install

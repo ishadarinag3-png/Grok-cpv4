@@ -11,6 +11,10 @@ import { WAVE2_FOUNDATIONS_ORIENTATION_BODIES } from './lesson-bodies/wave2-foun
 import { WAVE2_BAIL_CUSTODY_BODIES } from './lesson-bodies/wave2-bail-custody';
 import { WAVE2_FORENSICS_EVIDENCE_BODIES } from './lesson-bodies/wave2-forensics-evidence';
 import { WAVE2_TRIAL_ADVOCACY_BODIES } from './lesson-bodies/wave2-trial-advocacy';
+import { WAVE3_APPEALS_FILES_BODIES } from './lesson-bodies/wave3-appeals-files';
+import { WAVE3_PUNJABI_ENGLISH_LAW_BODIES } from './lesson-bodies/wave3-punjabi-english-law';
+import { WAVE3_DRAFTING_PROCESSES_BODIES } from './lesson-bodies/wave3-drafting-processes';
+import { WAVE3_BAIL_EVIDENCE_TRIAL_BODIES } from './lesson-bodies/wave3-bail-evidence-trial';
 
 export interface AdvancedLessonBody {
   contentEn: string;
@@ -96,4 +100,8 @@ export const ADVANCED_LESSON_BODIES: Record<string, AdvancedLessonBody> = {
   ...WAVE2_BAIL_CUSTODY_BODIES,
   ...WAVE2_FORENSICS_EVIDENCE_BODIES,
   ...WAVE2_TRIAL_ADVOCACY_BODIES,
+  ...WAVE3_APPEALS_FILES_BODIES,
+  ...WAVE3_PUNJABI_ENGLISH_LAW_BODIES,
+  ...WAVE3_DRAFTING_PROCESSES_BODIES,
+  ...WAVE3_BAIL_EVIDENCE_TRIAL_BODIES,
 };
