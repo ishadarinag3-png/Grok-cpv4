@@ -20,6 +20,8 @@ import { Phase18MotorAccidentsMactPanel } from '@/components/courses/Phase18Moto
 import { Phase19PunjabSpecialCyberFinancialPanel } from '@/components/courses/Phase19PunjabSpecialCyberFinancialPanel';
 import { Phase18PracticeSupplement } from '@/components/courses/Phase18PracticeSupplement';
 import { EssentialLawBooksReference } from '@/components/courses/EssentialLawBooksReference';
+import { AcademicPhase01CompanionPanel } from '@/components/AcademicPhase01CompanionPanel';
+import { AcademicPhasesCompanionPanel } from '@/components/AcademicPhasesCompanionPanel';
 
 type TrackFilter = 'all' | 'pre-trial' | 'special-property' | 'trial-evidence' | 'appellate-remedies';
 
@@ -392,6 +394,12 @@ export function CoursesDirectoryClient() {
           </div>
         )}
       </section>
+
+      {/* Academic Content Phase 01 (AC01) — Additive Deep Study Companion */}
+      <AcademicPhase01CompanionPanel />
+
+      {/* Academic Content Phases AC02 (Phase 12) & AC03 (Phase 13) — Additive Deep Study Companions (Neon High) */}
+      <AcademicPhasesCompanionPanel />
 
       {/* Phase 11 — Complaint to Police Report Bilingual Subject Module */}
       <Phase11ComplaintJourneyPanel />

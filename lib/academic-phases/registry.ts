@@ -1,0 +1,48 @@
+/**
+ * Academic Phases Deep Study Companion — shared registry (AC02, AC03, and upcoming AC04–AC09).
+ *
+ * To add a future Neon High academic phase, create ./acNN-phaseMM.ts exporting an
+ * AcademicStudyPhase and append it to ACADEMIC_STUDY_PHASES below. AC01 keeps its
+ * own original panel and exports untouched.
+ */
+
+import type { AcademicStudyPhase } from './types';
+import { AC02_STUDY_PHASE } from './ac02-phase12';
+import { AC03_STUDY_PHASE } from './ac03-phase13';
+import { AC04_STUDY_PHASE } from './ac04-phase14';
+import { AC05_STUDY_PHASE } from './ac05-phase15';
+
+export type { AcademicPhaseLessonLink, AcademicPhaseSection, AcademicStudyPhase } from './types';
+
+export const ACADEMIC_STUDY_PHASES: AcademicStudyPhase[] = [
+  AC02_STUDY_PHASE,
+  AC03_STUDY_PHASE,
+  AC04_STUDY_PHASE,
+  AC05_STUDY_PHASE,
+];
+
+export function getAcademicStudyPhases(): AcademicStudyPhase[] {
+  return ACADEMIC_STUDY_PHASES;
+}
+
+export function getAcademicStudyPhase(academicPhase: string): AcademicStudyPhase | undefined {
+  return ACADEMIC_STUDY_PHASES.find((p) => p.academicPhase === academicPhase);
+}
+
+export function getAcademicStudyPhasesForLesson(
+  courseSlug: string,
+  lessonSlug: string
+): AcademicStudyPhase[] {
+  return ACADEMIC_STUDY_PHASES.filter((p) =>
+    p.lessonLinks.some((l) => l.courseSlug === courseSlug && l.lessonSlug === lessonSlug)
+  );
+}
+
+export function countAcademicPhaseWords(phase: AcademicStudyPhase): number {
+  let total = 0;
+  for (const s of phase.sections) {
+    total += s.title.split(/\s+/).filter(Boolean).length;
+    total += s.content.split(/\s+/).filter(Boolean).length;
+  }
+  return total;
+}
