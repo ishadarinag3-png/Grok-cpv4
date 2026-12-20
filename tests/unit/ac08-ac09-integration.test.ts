@@ -184,7 +184,7 @@ describe('Academic Content AC08 (Phase 18) & AC09 (Phase 19) additive Neon High 
     assert.ok(ACADEMIC_STUDY_PHASES.length >= 8);
     assert.deepEqual(
       ACADEMIC_STUDY_PHASES.map((p) => p.academicPhase),
-      ['AC02', 'AC03', 'AC04', 'AC05', 'AC06', 'AC07', 'AC08', 'AC09']
+      ['AC02', 'AC03', 'AC04', 'AC05', 'AC06', 'AC07', 'AC08', 'AC09', 'AC11']
     );
     assert.equal(getAcademicStudyPhase('AC02'), AC02_STUDY_PHASE);
     assert.equal(getAcademicStudyPhase('AC03'), AC03_STUDY_PHASE);
