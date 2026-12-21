@@ -235,7 +235,7 @@ export const ACADEMY_COURSE_CATALOG: CourseCatalogEntry[] = [
         "checklistCount": 8,
         "contentEnLength": 107249,
         "contentPaLength": 56882,
-        "contentHiLength": 246
+        "contentHiLength": 59712
       }
     ]
   },
@@ -271,7 +271,7 @@ export const ACADEMY_COURSE_CATALOG: CourseCatalogEntry[] = [
         "checklistCount": 8,
         "contentEnLength": 53417,
         "contentPaLength": 29701,
-        "contentHiLength": 231
+        "contentHiLength": 31351
       },
       {
         "id": "m06-l02",
@@ -293,7 +293,7 @@ export const ACADEMY_COURSE_CATALOG: CourseCatalogEntry[] = [
         "checklistCount": 8,
         "contentEnLength": 71594,
         "contentPaLength": 43475,
-        "contentHiLength": 221
+        "contentHiLength": 46436
       }
     ]
   },
@@ -329,7 +329,7 @@ export const ACADEMY_COURSE_CATALOG: CourseCatalogEntry[] = [
         "checklistCount": 8,
         "contentEnLength": 78431,
         "contentPaLength": 51746,
-        "contentHiLength": 208
+        "contentHiLength": 53411
       },
       {
         "id": "m07-l02",
@@ -351,7 +351,7 @@ export const ACADEMY_COURSE_CATALOG: CourseCatalogEntry[] = [
         "checklistCount": 8,
         "contentEnLength": 82278,
         "contentPaLength": 46572,
-        "contentHiLength": 234
+        "contentHiLength": 48554
       }
     ]
   },
@@ -387,7 +387,7 @@ export const ACADEMY_COURSE_CATALOG: CourseCatalogEntry[] = [
         "checklistCount": 8,
         "contentEnLength": 57884,
         "contentPaLength": 34151,
-        "contentHiLength": 213
+        "contentHiLength": 35723
       },
       {
         "id": "m08-l02",
@@ -409,7 +409,7 @@ export const ACADEMY_COURSE_CATALOG: CourseCatalogEntry[] = [
         "checklistCount": 8,
         "contentEnLength": 84094,
         "contentPaLength": 47860,
-        "contentHiLength": 219
+        "contentHiLength": 49571
       }
     ]
   },
@@ -445,7 +445,7 @@ export const ACADEMY_COURSE_CATALOG: CourseCatalogEntry[] = [
         "checklistCount": 8,
         "contentEnLength": 95222,
         "contentPaLength": 45694,
-        "contentHiLength": 245
+        "contentHiLength": 48057
       }
     ]
   },
@@ -481,7 +481,7 @@ export const ACADEMY_COURSE_CATALOG: CourseCatalogEntry[] = [
         "checklistCount": 8,
         "contentEnLength": 88736,
         "contentPaLength": 39111,
-        "contentHiLength": 245
+        "contentHiLength": 40772
       }
     ]
   }
