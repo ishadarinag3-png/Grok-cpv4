@@ -6,11 +6,8 @@ import { CheckCircle2, BookmarkPlus, Check, RotateCcw, AlertTriangle } from 'luc
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '@/lib/firebase';
 import { useAcademy } from '@/components/AcademyProvider';
-import {
-  ACADEMY_COURSES,
-  type AcademyCourse,
-  type PracticalLesson,
-} from '@/lib/legal-data';
+import { ACADEMY_COURSE_CATALOG as ACADEMY_COURSES } from '@/lib/course-catalog';
+import type { AcademyCourse, CourseCatalogEntry, PracticalLesson } from '@/lib/legal-data-types';
 import { evaluateLessonAssessment, type AssessmentEvaluation } from '@/lib/learner-progress';
 import { PROGRESS_MESSAGES } from '@/lib/progress-sync';
 import {
@@ -22,9 +19,8 @@ import {
 } from '@/lib/mcq-engine';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ReportErrorPanel } from '@/components/phase07/ReportErrorPanel';
-import { getAc01ChaptersForLesson } from '@/lib/academic-phases/ac01-phase01';
+import { hasAc01ForLesson, getAcademicStudyPhasesForLesson } from '@/lib/academic-phases/catalog-meta';
 import { AcademicPhase01CompanionPanel } from '@/components/AcademicPhase01CompanionPanel';
-import { getAcademicStudyPhasesForLesson } from '@/lib/academic-phases/registry';
 import { AcademicPhasesCompanionPanel } from '@/components/AcademicPhasesCompanionPanel';
 
 interface PersistenceNotice {
@@ -37,7 +33,7 @@ export function LessonDetailClient({
   course,
   lesson,
 }: {
-  course: AcademyCourse;
+  course: AcademyCourse | CourseCatalogEntry;
   lesson: PracticalLesson;
 }) {
   const {
@@ -408,14 +404,55 @@ export function LessonDetailClient({
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-burgundy)] mb-3">
                 ਪੰਜਾਬੀ ਅਮਲੀ ਵਿਆਖਿਆ (Punjabi Gurmukhi)
               </p>
-              <div className="legal-prose text-sm">
+              <div lang="pa" className="legal-prose font-gurmukhi text-sm">
                 <Markdown>{lesson.contentPa}</Markdown>
               </div>
             </div>
           </div>
         ) : (
-          <div className="p-6 sm:p-8 border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-            <div className="legal-prose text-sm sm:text-base">
+          <div className="p-6 sm:p-8 border border-[var(--border-hairline)] bg-[var(--bg-surface)] space-y-4">
+            {language === 'hi' &&
+              lesson.contentHi.trim().length < 1500 &&
+              lesson.contentEn.trim().length > 5000 && (
+                <div
+                  role="note"
+                  aria-label="Hindi summary stub notice"
+                  className="p-4 border border-[var(--accent-burgundy)] bg-[var(--bg-canvas)] text-xs space-y-2"
+                >
+                  <p className="font-semibold text-[var(--accent-burgundy)]">
+                    Hindi Summary Stub — Full Translation &amp; Legal Verification Pending
+                  </p>
+                  <p lang="hi" className="font-devanagari text-[var(--ink-secondary)] leading-relaxed">
+                    यह हिन्दी पाठ वर्तमान में केवल एक संक्षिप्त सारांश प्रारूप है ({lesson.contentHi.trim().length} अक्षर)। पूर्ण और विस्तृत अध्ययन के लिए कृपया अंग्रेज़ी या पंजाबी (गुरमुखी) संस्करण देखें।
+                  </p>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setLanguage('en')}
+                      className="px-3 py-1 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] font-semibold hover:bg-[var(--bg-canvas)]"
+                    >
+                      Read Full English Lesson
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLanguage('pa')}
+                      className="px-3 py-1 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] font-semibold hover:bg-[var(--bg-canvas)]"
+                    >
+                      Read Full Punjabi (Gurmukhi) Lesson
+                    </button>
+                  </div>
+                </div>
+              )}
+            <div
+              lang={language === 'pa' ? 'pa' : language === 'hi' ? 'hi' : 'en'}
+              className={
+                language === 'pa'
+                  ? 'legal-prose font-gurmukhi text-sm sm:text-base'
+                  : language === 'hi'
+                    ? 'legal-prose font-devanagari text-sm sm:text-base'
+                    : 'legal-prose text-sm sm:text-base'
+              }
+            >
               <Markdown>
                 {language === 'pa'
                   ? lesson.contentPa
@@ -700,7 +737,7 @@ export function LessonDetailClient({
       </section>
 
       {/* Academic Content Phase 01 (AC01) — Additive Deep Study Companion for linked parent lesson */}
-      {getAc01ChaptersForLesson(course.slug, lesson.slug).length > 0 && (
+      {hasAc01ForLesson(course.slug, lesson.slug) && (
         <AcademicPhase01CompanionPanel compactHeader />
       )}
 
@@ -708,9 +745,7 @@ export function LessonDetailClient({
       {getAcademicStudyPhasesForLesson(course.slug, lesson.slug).length > 0 && (
         <AcademicPhasesCompanionPanel
           compactHeader
-          onlyPhaseIds={getAcademicStudyPhasesForLesson(course.slug, lesson.slug).map(
-            (phase) => phase.academicPhase
-          )}
+          onlyPhaseIds={getAcademicStudyPhasesForLesson(course.slug, lesson.slug).map((p) => p.academicPhase)}
         />
       )}
 

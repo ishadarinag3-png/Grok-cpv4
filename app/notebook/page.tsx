@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { db, handleFirestoreError, OperationType } from '@/lib/firebase';
 import { useAcademy } from '@/components/AcademyProvider';
-import { ACADEMY_COURSES } from '@/lib/legal-data';
+import { ACADEMY_COURSE_CATALOG as ACADEMY_COURSES } from '@/lib/course-catalog';
 import {
   CONTENT_CLASSIFICATION_LABELS,
   SAMPLE_PRECEDENT_RECORDS,

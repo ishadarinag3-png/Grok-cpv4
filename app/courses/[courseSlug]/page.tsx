@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { ACADEMY_COURSES } from '@/lib/legal-data';
+import { ACADEMY_COURSE_CATALOG as ACADEMY_COURSES } from '@/lib/course-catalog';
 import { CourseOverviewClient } from '@/components/CourseOverviewClient';
 
 export async function generateMetadata({

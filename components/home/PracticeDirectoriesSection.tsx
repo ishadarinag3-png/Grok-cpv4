@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, BookOpen, CheckCircle2 } from 'lucide-react';
 import { useAcademy } from '@/components/AcademyProvider';
-import { ACADEMY_COURSES } from '@/lib/legal-data';
+import { ACADEMY_COURSE_CATALOG as ACADEMY_COURSES } from '@/lib/course-catalog';
 import { PRACTICE_DIRECTORIES } from '@/lib/navigation/catalogue';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 

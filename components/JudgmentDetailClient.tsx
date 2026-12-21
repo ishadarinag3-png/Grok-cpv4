@@ -22,7 +22,9 @@ import {
 } from 'lucide-react';
 import { db, handleFirestoreError, OperationType } from '@/lib/firebase';
 import { useAcademy } from '@/components/AcademyProvider';
-import { ACADEMY_COURSES, SAMPLE_JUDGMENTS, type JudgmentDocumentClass, type JudgmentRecord } from '@/lib/legal-data';
+import { ACADEMY_COURSE_CATALOG as ACADEMY_COURSES } from '@/lib/course-catalog';
+import { SAMPLE_JUDGMENTS } from '@/lib/legal-reference-data';
+import type { JudgmentDocumentClass, JudgmentRecord } from '@/lib/legal-data-types';
 import { findArchiveJudgmentBySlug, isDraftVerificationPending } from '@/lib/judgments-archive';
 import { DOCUMENT_CLASS_LABELS } from '@/lib/phase08/daily-judgments-adapters';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';

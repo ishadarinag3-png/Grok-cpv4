@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { STATUTE_TRANSITION_TABLE } from '@/lib/legal-data';
+import { STATUTE_TRANSITION_TABLE } from '@/lib/legal-reference-data';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 
 export function StatuteTransitionSection() {

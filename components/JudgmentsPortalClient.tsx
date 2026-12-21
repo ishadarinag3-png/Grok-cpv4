@@ -32,12 +32,8 @@ import {
 } from 'lucide-react';
 import { db, handleFirestoreError, OperationType } from '@/lib/firebase';
 import { useAcademy } from '@/components/AcademyProvider';
-import {
-  OFFICIAL_AUTHORITATIVE_SOURCES,
-  SAMPLE_JUDGMENTS,
-  type JudgmentDocumentClass,
-  type JudgmentRecord,
-} from '@/lib/legal-data';
+import { OFFICIAL_AUTHORITATIVE_SOURCES, SAMPLE_JUDGMENTS } from '@/lib/legal-reference-data';
+import type { JudgmentDocumentClass, JudgmentRecord } from '@/lib/legal-data-types';
 import { J01_ARCHIVE_JUDGMENTS, isDraftVerificationPending } from '@/lib/judgments-archive';
 import {
   BNS_CUTOFF_ISO_DATE,

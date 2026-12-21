@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { ReadingToolbar } from '@/components/ui/ReadingToolbar';
 import { HeroSection } from '@/components/home/HeroSection';
@@ -13,9 +14,9 @@ import { JudgmentsHomeSection } from '@/components/home/JudgmentsHomeSection';
 import { TerminologyOfDaySection } from '@/components/home/TerminologyOfDaySection';
 import { DashboardAndToolsSection } from '@/components/home/DashboardAndToolsSection';
 import { StatuteTransitionSection } from '@/components/home/StatuteTransitionSection';
-import { AiChamberSection } from '@/components/AiChamberSection';
-import { EditableDiagramStudio } from '@/components/EditableDiagramStudio';
-import { DraftingLabSection } from '@/components/DraftingLabSection';
+const AiChamberSection = dynamic(() => import('@/components/AiChamberSection').then((m) => m.AiChamberSection), { ssr: true });
+const EditableDiagramStudio = dynamic(() => import('@/components/EditableDiagramStudio').then((m) => m.EditableDiagramStudio), { ssr: true });
+const DraftingLabSection = dynamic(() => import('@/components/DraftingLabSection').then((m) => m.DraftingLabSection), { ssr: true });
 
 /**
  * Modular Phase 02 Homepage Orchestrator (P02.16, E02.01)

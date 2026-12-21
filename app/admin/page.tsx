@@ -1,8 +1,9 @@
 'use client';
-import {OwnerPlan} from '@/components/admin/OwnerPlan';
-import {AdvancedReview} from '@/components/admin/AdvancedReview';
+const OwnerPlan = dynamic(() => import('@/components/admin/OwnerPlan').then((m) => m.OwnerPlan), { ssr: false });
+const AdvancedReview = dynamic(() => import('@/components/admin/AdvancedReview').then((m) => m.AdvancedReview), { ssr: false });
 
 import React, { useEffect, useState, useCallback } from 'react';
+import dynamic from 'next/dynamic';
 import {
   collection,
   query,
@@ -20,7 +21,8 @@ import {
   OperationType,
 } from '@/lib/firebase';
 import { useAcademy } from '@/components/AcademyProvider';
-import { ACADEMY_COURSES, CRIMINAL_CASE_ROADMAP } from '@/lib/legal-data';
+import { ACADEMY_COURSE_CATALOG as ACADEMY_COURSES } from '@/lib/course-catalog';
+import { CRIMINAL_CASE_ROADMAP } from '@/lib/legal-reference-data';
 import {
   type AuditAction,
   type AuditEntityType,
@@ -30,16 +32,14 @@ import {
   type RevisionTargetType,
 } from '@/lib/governance';
 import { commitAtomicAdminWrite, formatFirestoreTimestamp } from '@/lib/admin-firestore';
-import { LessonAuthoringPanel } from '@/components/admin/LessonAuthoringPanel';
-import { RevisionGovernancePanel } from '@/components/admin/RevisionGovernancePanel';
-import { AuditLogPanel } from '@/components/admin/AuditLogPanel';
-import { LocalityGovernancePanel } from '@/components/admin/LocalityGovernancePanel';
-import { SourceRegistryPanel } from '@/components/admin/SourceRegistryPanel';
-import {
-  PrecedentGovernancePanel,
-  type PrefillNoticeFromCorrection,
-} from '@/components/admin/PrecedentGovernancePanel';
-import { DailyIntakePanel } from '@/components/admin/DailyIntakePanel';
+const LessonAuthoringPanel = dynamic(() => import('@/components/admin/LessonAuthoringPanel').then((m) => m.LessonAuthoringPanel), { ssr: false });
+const RevisionGovernancePanel = dynamic(() => import('@/components/admin/RevisionGovernancePanel').then((m) => m.RevisionGovernancePanel), { ssr: false });
+const AuditLogPanel = dynamic(() => import('@/components/admin/AuditLogPanel').then((m) => m.AuditLogPanel), { ssr: false });
+const LocalityGovernancePanel = dynamic(() => import('@/components/admin/LocalityGovernancePanel').then((m) => m.LocalityGovernancePanel), { ssr: false });
+const SourceRegistryPanel = dynamic(() => import('@/components/admin/SourceRegistryPanel').then((m) => m.SourceRegistryPanel), { ssr: false });
+import type { PrefillNoticeFromCorrection } from '@/components/admin/PrecedentGovernancePanel';
+const PrecedentGovernancePanel = dynamic(() => import('@/components/admin/PrecedentGovernancePanel').then((m) => m.PrecedentGovernancePanel), { ssr: false });
+const DailyIntakePanel = dynamic(() => import('@/components/admin/DailyIntakePanel').then((m) => m.DailyIntakePanel), { ssr: false });
 
 type AdminTab =
   | 'judgments'

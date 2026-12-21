@@ -9,17 +9,15 @@ import {
   FileText,
 } from 'lucide-react';
 import {
-  ACADEMIC_STUDY_PHASES,
-  countAcademicPhaseWords,
-  type AcademicStudyPhase,
-} from '@/lib/academic-phases/registry';
+  ACADEMIC_STUDY_PHASES_META,
+  type AcademicStudyPhaseMeta,
+} from '@/lib/academic-phases/catalog-meta';
+import type { AcademicPhaseSection } from '@/lib/academic-phases/types';
 
 /**
- * Academic Phases Deep Study Companion — shared expandable panel for AC02, AC03
- * (and upcoming AC04–AC09). Additive: rendered alongside the existing AC01 panel.
- *
- * - /courses: renders every registered academic phase.
- * - Lesson pages: pass onlyPhaseIds to render only the phases linked to that lesson.
+ * Academic Phases Deep Study Companion — shared expandable panel for AC02–AC31 & AC33.
+ * Lazy-loads full monograph sections from /api/academic-phases/[phaseId] when expanded
+ * so initial route bundles stay lean with zero content loss.
  */
 export function AcademicPhasesCompanionPanel({
   compactHeader = false,
@@ -31,8 +29,8 @@ export function AcademicPhasesCompanionPanel({
   const phases = useMemo(
     () =>
       onlyPhaseIds
-        ? ACADEMIC_STUDY_PHASES.filter((p) => onlyPhaseIds.includes(p.academicPhase))
-        : ACADEMIC_STUDY_PHASES,
+        ? ACADEMIC_STUDY_PHASES_META.filter((p) => onlyPhaseIds.includes(p.academicPhase))
+        : ACADEMIC_STUDY_PHASES_META,
     [onlyPhaseIds]
   );
 
@@ -55,15 +53,44 @@ function AcademicStudyPhaseBlock({
   phase,
   compactHeader,
 }: {
-  phase: AcademicStudyPhase;
+  phase: AcademicStudyPhaseMeta;
   compactHeader: boolean;
 }) {
-  const words = useMemo(() => countAcademicPhaseWords(phase), [phase]);
   const [panelOpen, setPanelOpen] = useState(false);
   const [showMetadata, setShowMetadata] = useState(false);
+  const [sections, setSections] = useState<AcademicPhaseSection[] | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     S01: true,
   });
+
+  const loadSections = () => {
+    if (sections !== null || loading) return;
+    setLoading(true);
+    setLoadError(null);
+    fetch('/api/academic-phases/' + encodeURIComponent(phase.academicPhase))
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then((data: { sections?: AcademicPhaseSection[] }) => {
+        setSections(Array.isArray(data.sections) ? data.sections : []);
+        setLoading(false);
+      })
+      .catch(() => {
+        setLoadError('Could not load monograph sections right now. Please try again.');
+        setLoading(false);
+      });
+  };
+
+  const handleTogglePanel = () => {
+    const next = !panelOpen;
+    setPanelOpen(next);
+    if (next && sections === null) {
+      loadSections();
+    }
+  };
 
   const phaseNo = String(phase.clpavPhase).padStart(2, '0');
   const anchorId = 'academic-phase-' + phase.academicPhase.toLowerCase() + '-companion';
@@ -73,8 +100,9 @@ function AcademicStudyPhaseBlock({
   };
 
   const expandAll = () => {
+    if (!sections) return;
     const next: Record<string, boolean> = {};
-    for (const s of phase.sections) next[s.code] = true;
+    for (const s of sections) next[s.code] = true;
     setOpenSections(next);
   };
 
@@ -99,7 +127,7 @@ function AcademicStudyPhaseBlock({
                 {phase.statusBadge}
               </span>
               <span className="font-mono-legal text-[11px] text-[var(--ink-muted)]">
-                {phase.sections.length} sections (S01–S25) · {words.toLocaleString()} words ·{' '}
+                {phase.sectionCount} sections (S01–S25) · {phase.wordCount.toLocaleString()} words ·{' '}
                 {phase.sourceModel}
               </span>
             </div>
@@ -128,7 +156,7 @@ function AcademicStudyPhaseBlock({
 
           <button
             type="button"
-            onClick={() => setPanelOpen((v) => !v)}
+            onClick={handleTogglePanel}
             aria-expanded={panelOpen}
             aria-controls={anchorId + '-body'}
             className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[var(--accent-burgundy)] text-white hover:bg-[var(--accent-burgundy-hover)] transition-colors shrink-0"
@@ -165,7 +193,8 @@ function AcademicStudyPhaseBlock({
                 <button
                   type="button"
                   onClick={expandAll}
-                  className="px-3 py-1.5 text-xs border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)]"
+                  disabled={!sections}
+                  className="px-3 py-1.5 text-xs border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] disabled:opacity-50"
                 >
                   Expand all S01–S25
                 </button>
@@ -229,42 +258,63 @@ function AcademicStudyPhaseBlock({
               </div>
             )}
 
-            <div className="space-y-2">
-              {phase.sections.map((sec) => {
-                const isOpen = Boolean(openSections[sec.code]);
-                return (
-                  <div
-                    key={sec.code}
-                    className="border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => toggleSection(sec.code)}
-                      aria-expanded={isOpen}
-                      className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-[var(--bg-canvas)]"
-                    >
-                      <div className="flex items-start gap-3">
-                        <span className="font-mono-legal text-[11px] font-semibold text-[var(--accent-burgundy)] mt-0.5">
-                          {sec.code}
-                        </span>
-                        <span className="text-sm font-medium text-[var(--ink-primary)]">{sec.title}</span>
-                      </div>
-                      {isOpen ? (
-                        <ChevronUp className="w-4 h-4 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
-                      ) : (
-                        <ChevronDown className="w-4 h-4 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
-                      )}
-                    </button>
+            {loading && (
+              <p className="text-xs text-[var(--ink-muted)] py-3" role="status">
+                Loading {phase.academicPhase} study companion sections…
+              </p>
+            )}
 
-                    {isOpen && (
-                      <div className="px-5 py-4 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]/45 text-sm text-[var(--ink-primary)] leading-relaxed whitespace-pre-line break-words">
-                        {sec.content}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+            {loadError && (
+              <div className="p-3 border border-[var(--accent-burgundy)] bg-[var(--bg-canvas)] text-xs text-[var(--ink-primary)] flex items-center justify-between gap-3" role="alert">
+                <span>{loadError}</span>
+                <button
+                  type="button"
+                  onClick={loadSections}
+                  className="px-2.5 py-1 border border-[var(--border-hairline)] bg-[var(--bg-surface)] font-semibold"
+                >
+                  Retry
+                </button>
+              </div>
+            )}
+
+            {sections && (
+              <div className="space-y-2">
+                {sections.map((sec) => {
+                  const isOpen = Boolean(openSections[sec.code]);
+                  return (
+                    <div
+                      key={sec.code}
+                      className="border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => toggleSection(sec.code)}
+                        aria-expanded={isOpen}
+                        className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-[var(--bg-canvas)]"
+                      >
+                        <div className="flex items-start gap-3">
+                          <span className="font-mono-legal text-[11px] font-semibold text-[var(--accent-burgundy)] mt-0.5">
+                            {sec.code}
+                          </span>
+                          <span className="text-sm font-medium text-[var(--ink-primary)]">{sec.title}</span>
+                        </div>
+                        {isOpen ? (
+                          <ChevronUp className="w-4 h-4 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
+                        )}
+                      </button>
+
+                      {isOpen && (
+                        <div className="px-5 py-4 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]/45 text-sm text-[var(--ink-primary)] leading-relaxed whitespace-pre-line break-words">
+                          {sec.content}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
       </div>
