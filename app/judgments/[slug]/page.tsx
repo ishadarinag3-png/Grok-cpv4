@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { JudgmentDetailClient } from '@/components/JudgmentDetailClient';
-import { SAMPLE_JUDGMENTS } from '@/lib/legal-data';
+import { findArchiveJudgmentBySlug } from '@/lib/judgments-archive';
 
 export async function generateMetadata({
   params,
@@ -8,7 +8,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const found = SAMPLE_JUDGMENTS.find((j) => j.slug === slug);
+  const found = findArchiveJudgmentBySlug(slug);
   if (found) {
     return {
       title: `${found.caseTitle} — ${found.courtName}`,

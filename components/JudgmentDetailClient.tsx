@@ -23,6 +23,7 @@ import {
 import { db, handleFirestoreError, OperationType } from '@/lib/firebase';
 import { useAcademy } from '@/components/AcademyProvider';
 import { ACADEMY_COURSES, SAMPLE_JUDGMENTS, type JudgmentDocumentClass, type JudgmentRecord } from '@/lib/legal-data';
+import { findArchiveJudgmentBySlug, isDraftVerificationPending } from '@/lib/judgments-archive';
 import { DOCUMENT_CLASS_LABELS } from '@/lib/phase08/daily-judgments-adapters';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
@@ -44,7 +45,7 @@ function isSafeHttpsUrl(raw?: string): string | null {
 export function JudgmentDetailClient({ slug }: { slug: string }) {
   const { language, user, signIn } = useAcademy();
   const [judgment, setJudgment] = useState<JudgmentRecord | null>(
-    SAMPLE_JUDGMENTS.find((s) => s.slug === slug) || null
+    findArchiveJudgmentBySlug(slug)
   );
   const [loading, setLoading] = useState(!judgment);
   const [saved, setSaved] = useState(false);
@@ -177,8 +178,8 @@ export function JudgmentDetailClient({ slug }: { slug: string }) {
       <header className="pb-6 border-b border-[var(--border-hairline)] space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <StatusIndicator
-            kind={judgment.isSample ? 'unverified' : 'verified'}
-            label={judgment.isSample ? 'Sample preview record' : 'Owner verified judgment'}
+            kind={judgment.isSample || isDraftVerificationPending(judgment) ? 'unverified' : 'verified'}
+            label={judgment.isSample ? 'Sample preview record' : isDraftVerificationPending(judgment) ? 'Draft — Legal Verification Pending' : 'Owner verified judgment'}
           />
           {judgment.documentClass && (
             <span className="px-2 py-0.5 text-[11px] font-mono-legal border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]">

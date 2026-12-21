@@ -38,6 +38,7 @@ import {
   type JudgmentDocumentClass,
   type JudgmentRecord,
 } from '@/lib/legal-data';
+import { J01_ARCHIVE_JUDGMENTS, isDraftVerificationPending } from '@/lib/judgments-archive';
 import {
   BNS_CUTOFF_ISO_DATE,
   DEFAULT_JUDGMENT_FILTER,
@@ -164,7 +165,7 @@ async function fetchPublishedJudgmentsArchive(): Promise<JudgmentRecord[]> {
   const liveSlugs = new Set(liveItems.map((i) => i.slug));
   return [
     ...liveItems.sort((a, b) => b.decisionDate.localeCompare(a.decisionDate)),
-    ...SAMPLE_JUDGMENTS.filter((s) => !liveSlugs.has(s.slug)),
+    ...J01_ARCHIVE_JUDGMENTS.filter((s) => !liveSlugs.has(s.slug)),
   ];
 }
 
@@ -201,7 +202,7 @@ export function JudgmentsPortalClient(props: JudgmentsPortalClientProps = {}) {
 }
 function ReaderPortal({ initialFilter }: JudgmentsPortalClientProps = {}) {
   const { language, isOwner, user, signIn } = useAcademy();
-  const [judgments, setJudgments] = useState<JudgmentRecord[]>(SAMPLE_JUDGMENTS);
+  const [judgments, setJudgments] = useState<JudgmentRecord[]>(J01_ARCHIVE_JUDGMENTS);
   const [loading, setLoading] = useState(true);
   const [archiveIncomplete,setArchiveIncomplete]=useState(false);
   const [filter, setFilter] = useState<JudgmentSearchFilter>(() => ({
@@ -1107,7 +1108,7 @@ function ReaderPortal({ initialFilter }: JudgmentsPortalClientProps = {}) {
                   )}
                   <span>
                     {j.courtName} · Decided {j.decisionDate} · {j.citation}
-                    {j.isSample ? ' · Sample Preview Record' : ' · Owner Verified'}
+                    {j.isSample ? ' · Sample Preview Record' : isDraftVerificationPending(j) ? ' · Draft — Legal Verification Pending' : ' · Owner Verified'}
                     {j.pdfUrl ? ' · PDF Attached' : ''}
                   </span>
                 </div>
