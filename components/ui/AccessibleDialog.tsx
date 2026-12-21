@@ -4,13 +4,8 @@ import React, { useRef, useState, useMemo, type RefObject } from 'react';
 import Link from 'next/link';
 import { X, Search, ArrowRight } from 'lucide-react';
 import { useModalFocusTrap } from '@/components/ui/useModalFocusTrap';
-import {
-  ACADEMY_COURSES,
-  CRIMINAL_CASE_ROADMAP,
-  PUNJAB_COURT_GLOSSARY,
-  STATUTE_TRANSITION_TABLE,
-  SAMPLE_JUDGMENTS,
-} from '@/lib/legal-data';
+import { ACADEMY_COURSE_CATALOG as ACADEMY_COURSES } from '@/lib/course-catalog';
+import { CRIMINAL_CASE_ROADMAP, PUNJAB_COURT_GLOSSARY, STATUTE_TRANSITION_TABLE, SAMPLE_JUDGMENTS } from '@/lib/legal-reference-data';
 import {
   PRACTICAL_QUESTIONS,
   PRACTICE_DIRECTORIES,

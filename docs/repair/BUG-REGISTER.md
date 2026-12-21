@@ -66,3 +66,47 @@
 - **Verification evidence:** 116/116 integration tests passing across 29 files.
 - **Commit hash:** Batch 1 commit on `glow-development`
 - **Final status:** REPAIRED & VERIFIED
+
+
+---
+
+# Batch 2 Additions (Phases 06–12)
+
+## BUG-006 — Oversized Client JS Bundles (4.35 MB /courses, 4.18 MB Lesson Reader, 1.1–1.44 MB Core Routes)
+- **Bug ID:** BUG-006
+- **Severity:** HIGH (Performance)
+- **Affected feature:** `/courses`, `/courses/[courseSlug]/[lessonSlug]`, `/`, `/admin`, `/practice-hub`, `/judgment-search`, `/notebook`
+- **Reproduction steps:** Run `npm run build` and inspect Next.js First Load JS route table.
+- **Root cause:** `lib/legal-data.ts` co-located 3 MB of lesson prose with small reference tables, and `AcademicPhase01CompanionPanel` / `AcademicPhasesCompanionPanel` statically imported 9.2 MB of collapsed monographs into client bundles.
+- **Files modified:** `lib/legal-data-types.ts`, `lib/legal-reference-data.ts`, `lib/course-catalog.ts`, `lib/legal-data.ts`, `lib/academic-phases/catalog-meta.ts`, `app/api/academic-phases/[phaseId]/route.ts`, `components/AcademicPhase01CompanionPanel.tsx`, `components/AcademicPhasesCompanionPanel.tsx`, `components/CoursesDirectoryClient.tsx`, `components/LessonDetailClient.tsx`, `components/CourseOverviewClient.tsx`, `components/HomeWorkbenchClient.tsx`, `app/admin/page.tsx`, `app/notebook/page.tsx`, and 19 client/lib import sites.
+- **Repair description:** Separated lightweight metadata and reference arrays, added on-demand `/api/academic-phases/[phaseId]` lazy loading for collapsed monographs, scoped lesson props, and dynamically imported heavy optional panels.
+- **Regression test:** Verified by all 604 unit tests (including all 32 `ac*-integration.test.ts` suites), 116 integration tests, and Playwright live AC01 expand check.
+- **Verification evidence:** `/courses` 4.35 MB → 413 kB (−90.5%); lesson reader 4.18 MB → 450 kB (−89.2%); `/` 1.19 MB → 429 kB (−64.0%); `/admin` 1.44 MB → 393 kB (−72.7%).
+- **Commit hash:** Batch 2 commit on `glow-development`
+- **Final status:** REPAIRED & VERIFIED
+
+## BUG-007 — Unlabelled Core Hindi Summary Stubs & Missing Language Attributes on Lesson Prose
+- **Bug ID:** BUG-007
+- **Severity:** MEDIUM (Multilingual Integrity & Accessibility)
+- **Affected feature:** Core lessons `m05-l02` through `m10-l01` in Hindi (`hi`) mode and screen-reader pronunciation on `/courses/[courseSlug]/[lessonSlug]`
+- **Reproduction steps:** Switch language to Hindi on `m05-l02`–`m10-l01`; a 208–246 character summary rendered without disclosing it was a stub, and lesson prose containers lacked `lang="pa"` / `lang="hi"` attributes.
+- **Root cause:** `LessonDetailClient.tsx` rendered `lesson.contentHi` without length-parity disclosure or explicit `lang` attributes.
+- **Files modified:** `components/LessonDetailClient.tsx`
+- **Repair description:** Added explicit `lang` attributes and Gurmukhi/Devanagari font classes plus an honest `role="note"` Hindi Summary Stub banner with one-click buttons to switch to full English or Punjabi lessons.
+- **Regression test:** Verified live in Playwright Chromium on `m05-l02` (`m05-l02 Hindi stub notice visible: true`).
+- **Verification evidence:** Live Playwright check + `docs/repair/LANGUAGE-PARITY.md`.
+- **Commit hash:** Batch 2 commit on `glow-development`
+- **Final status:** REPAIRED & VERIFIED
+
+## BUG-008 — WCAG 2.1 AA Violation (`scrollable-region-focusable`) on Homepage Drafting Template Preview
+- **Bug ID:** BUG-008
+- **Severity:** MEDIUM (Accessibility — WCAG 2.1 AA Serious)
+- **Affected feature:** `components/DraftingLabSection.tsx` on `/`
+- **Reproduction steps:** Run `axe-core` (`wcag2a`, `wcag2aa`) on `/`; reports 1 serious violation on the horizontally scrollable `<pre>` element.
+- **Root cause:** `<pre className="... overflow-x-auto">` had no `tabIndex={0}` or `aria-label`.
+- **Files modified:** `components/DraftingLabSection.tsx`
+- **Repair description:** Added `tabIndex={0}` and `aria-label="Drafting template preview"`.
+- **Regression test:** Re-ran `axe-core` on `/` after production rebuild.
+- **Verification evidence:** `HOME_AXE_VIOLATIONS_AFTER_FIX=0` (0 violations across all 7 tested routes).
+- **Commit hash:** Batch 2 commit on `glow-development`
+- **Final status:** REPAIRED & VERIFIED

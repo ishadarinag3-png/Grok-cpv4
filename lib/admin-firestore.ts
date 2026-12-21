@@ -10,7 +10,7 @@ import {
 } from 'firebase/firestore';
 import type { User } from 'firebase/auth';
 import { db } from '@/lib/firebase';
-import { ACADEMY_COURSES } from '@/lib/legal-data';
+import { ACADEMY_COURSE_CATALOG as ACADEMY_COURSES } from '@/lib/course-catalog';
 import {
   buildAuditEventFields,
   generateAuditEventId,

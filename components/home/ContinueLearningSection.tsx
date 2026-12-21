@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, BookOpenCheck, FolderOpen } from 'lucide-react';
 import { useAcademy } from '@/components/AcademyProvider';
-import { ACADEMY_COURSES } from '@/lib/legal-data';
+import { ACADEMY_COURSE_CATALOG as ACADEMY_COURSES } from '@/lib/course-catalog';
 import { summarizeCanonicalProgress } from '@/lib/learner-progress';
 import { EmptyState } from '@/components/ui/States';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';

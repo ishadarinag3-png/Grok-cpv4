@@ -5,7 +5,7 @@ import { ArrowRight, Compass } from 'lucide-react';
 import { useAcademy } from '@/components/AcademyProvider';
 import { LadyJusticeArtwork } from '@/components/LadyJusticeArtwork';
 import { getUiStrings } from '@/lib/i18n/ui-strings';
-import { ACADEMY_COURSES } from '@/lib/legal-data';
+import { ACADEMY_COURSE_CATALOG as ACADEMY_COURSES } from '@/lib/course-catalog';
 import { summarizeCanonicalProgress } from '@/lib/learner-progress';
 
 export function HeroSection() {

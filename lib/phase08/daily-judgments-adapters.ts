@@ -1,4 +1,5 @@
-import { ACADEMY_COURSES, type JudgmentDocumentClass } from '@/lib/legal-data';
+import { ACADEMY_COURSE_CATALOG as ACADEMY_COURSES } from '@/lib/course-catalog';
+import type { JudgmentDocumentClass } from '@/lib/legal-data-types';
 import { sanitizeFirestoreId } from '@/lib/governance';
 
 export type AdapterExecutionMode = 'link_manual' | 'official_feed' | 'manual_manifest';

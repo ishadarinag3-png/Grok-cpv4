@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Landmark } from 'lucide-react';
 import { useAcademy } from '@/components/AcademyProvider';
-import { ACADEMY_COURSES } from '@/lib/legal-data';
+import { ACADEMY_COURSE_CATALOG as ACADEMY_COURSES } from '@/lib/course-catalog';
 import { summarizeCanonicalProgress } from '@/lib/learner-progress';
 import {
   PRACTICE_TOOLS,

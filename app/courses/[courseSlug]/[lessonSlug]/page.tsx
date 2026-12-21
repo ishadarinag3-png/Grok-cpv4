@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ACADEMY_COURSES } from '@/lib/legal-data';
+import { ACADEMY_COURSE_CATALOG } from '@/lib/course-catalog';
 import { LessonDetailClient } from '@/components/LessonDetailClient';
 
 export async function generateMetadata({
@@ -37,5 +38,6 @@ export default async function CourseLessonPage({
     notFound();
   }
 
-  return <LessonDetailClient course={course} lesson={lesson} />;
+  const courseMeta = ACADEMY_COURSE_CATALOG.find((c) => c.slug === courseSlug) ?? course;
+  return <LessonDetailClient course={courseMeta} lesson={lesson} />;
 }

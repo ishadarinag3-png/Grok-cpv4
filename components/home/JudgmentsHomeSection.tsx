@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink, Scale } from 'lucide-react';
 import { useAcademy } from '@/components/AcademyProvider';
-import { SAMPLE_JUDGMENTS } from '@/lib/legal-data';
+import { SAMPLE_JUDGMENTS } from '@/lib/legal-reference-data';
 import { DAILY_JUDGMENT_PORTALS } from '@/lib/navigation/catalogue';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 import { EmptyState } from '@/components/ui/States';

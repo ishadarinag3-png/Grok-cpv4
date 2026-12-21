@@ -12,7 +12,7 @@ import {
 import type { User } from 'firebase/auth';
 import { BookPlus, CheckCircle2, Edit3, Trash2 } from 'lucide-react';
 import { db, handleFirestoreError, OperationType } from '@/lib/firebase';
-import { ACADEMY_COURSES } from '@/lib/legal-data';
+import { ACADEMY_COURSE_CATALOG as ACADEMY_COURSES } from '@/lib/course-catalog';
 import {
   sanitizeFirestoreId,
   validateLessonInput,

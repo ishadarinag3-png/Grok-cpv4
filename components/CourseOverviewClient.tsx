@@ -5,13 +5,14 @@ import Link from 'next/link';
 import { collection, getDocs, limit, query, where } from 'firebase/firestore';
 import { ArrowRight, BookOpen, CheckCircle2, ClipboardCheck } from 'lucide-react';
 import { db } from '@/lib/firebase';
-import { ACADEMY_COURSES, type AcademyCourse } from '@/lib/legal-data';
+import { ACADEMY_COURSE_CATALOG as ACADEMY_COURSES } from '@/lib/course-catalog';
+import type { AcademyCourse, CourseCatalogEntry } from '@/lib/legal-data-types';
 import type { FirestoreLessonRow } from '@/lib/governance';
 import { useAcademy } from '@/components/AcademyProvider';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { StatusIndicator } from '@/components/ui/StatusIndicator';
 
-export function CourseOverviewClient({ course }: { course: AcademyCourse }) {
+export function CourseOverviewClient({ course }: { course: AcademyCourse | CourseCatalogEntry }) {
   const { language, setLanguage, progressMap } = useAcademy();
   const [liveLessons, setLiveLessons] = useState<FirestoreLessonRow[]>([]);
   const [expandedLessonId, setExpandedLessonId] = useState<string | null>(null);
@@ -68,7 +69,7 @@ export function CourseOverviewClient({ course }: { course: AcademyCourse }) {
       ? ACADEMY_COURSES[courseIdx + 1]
       : null;
 
-  const totalMcqs = course.lessons.reduce((sum, l) => sum + l.mcqs.length, 0);
+  const totalMcqs = course.lessons.reduce((sum, l) => sum + ('mcqCount' in l ? l.mcqCount : l.mcqs.length), 0);
   const completedCount = course.lessons.filter((l) => progressMap[l.id]?.completed).length;
 
   return (
@@ -235,12 +236,12 @@ export function CourseOverviewClient({ course }: { course: AcademyCourse }) {
                   <div className="pt-1 flex flex-wrap items-center gap-4 text-xs text-[var(--ink-muted)]">
                     <span className="inline-flex items-center gap-1.5">
                       <ClipboardCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{lesson.checklist.length} Checklist Steps</span>
+                      <span>{('checklistCount' in lesson ? lesson.checklistCount : lesson.checklist.length)} Checklist Steps</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>
-                        {lesson.mcqs.length} {lesson.mcqs.length === 1 ? 'MCQ' : 'MCQs'} with
+                        {('mcqCount' in lesson ? lesson.mcqCount : lesson.mcqs.length)} {('mcqCount' in lesson ? lesson.mcqCount : lesson.mcqs.length) === 1 ? 'MCQ' : 'MCQs'} with
                         Statutory Explanation
                       </span>
                     </span>

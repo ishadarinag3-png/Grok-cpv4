@@ -5,21 +5,23 @@ import Link from 'next/link';
 import { collection, getDocs, limit, query, where } from 'firebase/firestore';
 import { ArrowRight, BookOpen, CheckCircle2, Search } from 'lucide-react';
 import { db } from '@/lib/firebase';
-import { ACADEMY_COURSES, type AcademyCourse } from '@/lib/legal-data';
+import dynamic from 'next/dynamic';
+import { ACADEMY_COURSE_CATALOG as ACADEMY_COURSES } from '@/lib/course-catalog';
+import type { AcademyCourse, CourseCatalogEntry } from '@/lib/legal-data-types';
 import { useAcademy } from '@/components/AcademyProvider';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { EmptyState } from '@/components/ui/States';
-import { Phase11ComplaintJourneyPanel } from '@/components/courses/Phase11ComplaintJourneyPanel';
-import { Phase12CustodyBailOfficesPanel } from '@/components/courses/Phase12CustodyBailOfficesPanel';
-import { Phase13MedicalForensicRecordsPanel } from '@/components/courses/Phase13MedicalForensicRecordsPanel';
-import { Phase14ExhibitsElectronicEvidencePanel } from '@/components/courses/Phase14ExhibitsElectronicEvidencePanel';
-import { Phase15TrialAdvocacyPanel } from '@/components/courses/Phase15TrialAdvocacyPanel';
-import { Phase16VigilanceNdpsArmsPanel } from '@/components/courses/Phase16VigilanceNdpsArmsPanel';
-import { Phase17MatrimonialProtectiveRemediesPanel } from '@/components/courses/Phase17MatrimonialProtectiveRemediesPanel';
-import { Phase18MotorAccidentsMactPanel } from '@/components/courses/Phase18MotorAccidentsMactPanel';
-import { Phase19PunjabSpecialCyberFinancialPanel } from '@/components/courses/Phase19PunjabSpecialCyberFinancialPanel';
-import { Phase18PracticeSupplement } from '@/components/courses/Phase18PracticeSupplement';
-import { EssentialLawBooksReference } from '@/components/courses/EssentialLawBooksReference';
+const Phase11ComplaintJourneyPanel = dynamic(() => import('@/components/courses/Phase11ComplaintJourneyPanel').then((m) => m.Phase11ComplaintJourneyPanel), { ssr: true });
+const Phase12CustodyBailOfficesPanel = dynamic(() => import('@/components/courses/Phase12CustodyBailOfficesPanel').then((m) => m.Phase12CustodyBailOfficesPanel), { ssr: true });
+const Phase13MedicalForensicRecordsPanel = dynamic(() => import('@/components/courses/Phase13MedicalForensicRecordsPanel').then((m) => m.Phase13MedicalForensicRecordsPanel), { ssr: true });
+const Phase14ExhibitsElectronicEvidencePanel = dynamic(() => import('@/components/courses/Phase14ExhibitsElectronicEvidencePanel').then((m) => m.Phase14ExhibitsElectronicEvidencePanel), { ssr: true });
+const Phase15TrialAdvocacyPanel = dynamic(() => import('@/components/courses/Phase15TrialAdvocacyPanel').then((m) => m.Phase15TrialAdvocacyPanel), { ssr: true });
+const Phase16VigilanceNdpsArmsPanel = dynamic(() => import('@/components/courses/Phase16VigilanceNdpsArmsPanel').then((m) => m.Phase16VigilanceNdpsArmsPanel), { ssr: true });
+const Phase17MatrimonialProtectiveRemediesPanel = dynamic(() => import('@/components/courses/Phase17MatrimonialProtectiveRemediesPanel').then((m) => m.Phase17MatrimonialProtectiveRemediesPanel), { ssr: true });
+const Phase18MotorAccidentsMactPanel = dynamic(() => import('@/components/courses/Phase18MotorAccidentsMactPanel').then((m) => m.Phase18MotorAccidentsMactPanel), { ssr: true });
+const Phase19PunjabSpecialCyberFinancialPanel = dynamic(() => import('@/components/courses/Phase19PunjabSpecialCyberFinancialPanel').then((m) => m.Phase19PunjabSpecialCyberFinancialPanel), { ssr: true });
+const Phase18PracticeSupplement = dynamic(() => import('@/components/courses/Phase18PracticeSupplement').then((m) => m.Phase18PracticeSupplement), { ssr: true });
+const EssentialLawBooksReference = dynamic(() => import('@/components/courses/EssentialLawBooksReference').then((m) => m.EssentialLawBooksReference), { ssr: true });
 import { AcademicPhase01CompanionPanel } from '@/components/AcademicPhase01CompanionPanel';
 import { AcademicPhasesCompanionPanel } from '@/components/AcademicPhasesCompanionPanel';
 
@@ -103,7 +105,7 @@ export function CoursesDirectoryClient() {
     0
   );
 
-  const filteredCourses = useMemo<AcademyCourse[]>(() => {
+  const filteredCourses = useMemo<Array<AcademyCourse | CourseCatalogEntry>>(() => {
     const q = searchQuery.trim().toLowerCase();
     return ACADEMY_COURSES.filter((course) => {
       if (!matchesTrack(course.moduleNumber, track)) return false;
