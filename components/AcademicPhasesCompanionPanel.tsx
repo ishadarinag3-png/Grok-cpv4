@@ -15,7 +15,7 @@ import {
 import type { AcademicPhaseSection } from '@/lib/academic-phases/types';
 
 /**
- * Academic Phases Deep Study Companion — shared expandable panel for AC02–AC31 & AC33.
+ * Academic Phases Deep Study Companion — shared expandable panel for AC02–AC33.
  * Lazy-loads full monograph sections from /api/academic-phases/[phaseId] when expanded
  * so initial route bundles stay lean with zero content loss.
  */
