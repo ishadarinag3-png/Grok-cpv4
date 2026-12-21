@@ -1,4 +1,26 @@
+import {
+  normalizeLessonProgressRecord,
+  type LessonProgressRecord,
+} from '@/lib/learner-progress';
+import {
+  safeSetLocalStorageItem,
+  type SafeStorageWriteResult,
+  type StorageLike,
+} from '@/lib/storage-privacy-guard';
+
 export type ProgressSaveStatus = 'idle' | 'saving' | 'saved' | 'failed';
+export type ProgressPersistenceTarget = 'device' | 'account' | 'memory-only';
+
+export const GUEST_PROGRESS_STORAGE_KEY = 'clpa_guest_progress_v1';
+
+export const PROGRESS_MESSAGES = {
+  SAVING: 'Saving progress…',
+  SAVED_DEVICE: 'Progress saved on this device.',
+  SAVED_ACCOUNT: 'Progress saved to your account.',
+  SAVE_FAILED: 'Progress could not be saved.',
+  TEMPORARY_ONLY: 'Temporary progress only. Reloading may lose changes.',
+  RETRY_ACTION: 'Retry saving',
+} as const;
 
 export interface ProgressEntryPayload {
   lessonId: string;
@@ -6,6 +28,26 @@ export interface ProgressEntryPayload {
   completed: boolean;
   mcqScore: number;
   mcqTotal: number;
+  bestScore?: number;
+  latestScore?: number;
+  totalAttempts?: number;
+  firstCompletedAt?: string | null;
+  latestAttemptAt?: string | null;
+  assessmentVersion?: number;
+}
+
+export interface ProgressSaveResult {
+  persisted: boolean;
+  target: ProgressPersistenceTarget;
+  record: LessonProgressRecord;
+  message: string;
+  detail?: string;
+  reason?: string;
+  blockedByPrivacyGuard?: boolean;
+}
+
+export interface ReadableStorageLike extends StorageLike {
+  getItem(key: string): string | null;
 }
 
 export interface QueuedProgressWrite {
@@ -41,6 +83,92 @@ export function createInitialProgressSyncState(maxQueueSize = 25): ProgressSyncS
     pendingQueue: [],
     maxQueueSize: Math.max(1, maxQueueSize),
   };
+}
+
+/**
+ * Reads guest progress safely from browser storage, handling disabled storage,
+ * private browsing exceptions, and malformed JSON without throwing.
+ */
+export function readGuestProgressMap(
+  storage?: Pick<ReadableStorageLike, 'getItem'> | null
+): Record<string, LessonProgressRecord> {
+  const targetStorage =
+    storage !== undefined
+      ? storage
+      : typeof window !== 'undefined'
+        ? (() => {
+            try {
+              return window.localStorage;
+            } catch {
+              return null;
+            }
+          })()
+        : null;
+
+  if (!targetStorage) return {};
+
+  try {
+    const raw = targetStorage.getItem(GUEST_PROGRESS_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const clean: Record<string, LessonProgressRecord> = {};
+    for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
+      const safeId = key.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 128);
+      if (!safeId) continue;
+      const normalized = normalizeLessonProgressRecord(value);
+      if (normalized) {
+        clean[safeId] = normalized;
+      }
+    }
+    return clean;
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * Persists guest progress through the privacy guard and returns the exact
+ * SafeStorageWriteResult so callers NEVER report false success on failure.
+ */
+export function persistGuestProgressMap(
+  map: Readonly<Record<string, LessonProgressRecord>>,
+  storage?: StorageLike | null
+): SafeStorageWriteResult {
+  let serialized: string;
+  try {
+    serialized = JSON.stringify(map);
+  } catch {
+    return {
+      persisted: false,
+      blockedByPrivacyGuard: false,
+      reason: 'Progress data could not be serialised for local storage.',
+    };
+  }
+
+  let resolvedStorage: StorageLike | null | undefined = storage;
+  if (resolvedStorage === undefined) {
+    if (typeof window === 'undefined') {
+      resolvedStorage = null;
+    } else {
+      try {
+        resolvedStorage = window.localStorage;
+      } catch {
+        return {
+          persisted: false,
+          blockedByPrivacyGuard: false,
+          reason: 'Browser storage access was denied.',
+        };
+      }
+    }
+  }
+
+  return safeSetLocalStorageItem({
+    key: GUEST_PROGRESS_STORAGE_KEY,
+    value: serialized,
+    dataKind: 'bookmark_metadata',
+    storage: resolvedStorage,
+  });
 }
 
 /**

@@ -1,7 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { resolveIntegrationBaseUrl } from './_base-url';
 
-const BASE_URL = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:3000';
+const BASE_URL = resolveIntegrationBaseUrl();
 
 describe('Phase 41 & Legal-Verification Server Endpoint Enforcement (HTTP Integration)', () => {
   it('GET /api/statutory-comparison supports bidirectional lookup with Cache-Control: no-store', async () => {

@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Markdown from 'react-markdown';
-import { CheckCircle2, BookmarkPlus, Check } from 'lucide-react';
+import { CheckCircle2, BookmarkPlus, Check, RotateCcw, AlertTriangle } from 'lucide-react';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '@/lib/firebase';
 import { useAcademy } from '@/components/AcademyProvider';
@@ -11,13 +11,27 @@ import {
   type AcademyCourse,
   type PracticalLesson,
 } from '@/lib/legal-data';
-import { evaluateLessonAssessment } from '@/lib/learner-progress';
+import { evaluateLessonAssessment, type AssessmentEvaluation } from '@/lib/learner-progress';
+import { PROGRESS_MESSAGES } from '@/lib/progress-sync';
+import {
+  countUnansweredQuestions,
+  findFirstUnansweredQuestionId,
+  mapSelectedOptionIdsToCanonicalAnswers,
+  prepareMcqAttempt,
+  type McqMode,
+} from '@/lib/mcq-engine';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ReportErrorPanel } from '@/components/phase07/ReportErrorPanel';
 import { getAc01ChaptersForLesson } from '@/lib/academic-phases/ac01-phase01';
 import { AcademicPhase01CompanionPanel } from '@/components/AcademicPhase01CompanionPanel';
 import { getAcademicStudyPhasesForLesson } from '@/lib/academic-phases/registry';
 import { AcademicPhasesCompanionPanel } from '@/components/AcademicPhasesCompanionPanel';
+
+interface PersistenceNotice {
+  kind: 'saving' | 'saved' | 'failed';
+  primary: string;
+  detail?: string;
+}
 
 export function LessonDetailClient({
   course,
@@ -32,19 +46,41 @@ export function LessonDetailClient({
     user,
     signIn,
     progressMap,
+    temporaryProgressMap,
     progressSaveStatus,
     pendingProgressRetries,
     retryPendingProgressWrites,
     saveLessonProgress,
     recordVisit,
   } = useAcademy();
-  const [checkedSteps, setCheckedSteps] = useState<Record<number, boolean>>({});
-  const [mcqAnswers, setMcqAnswers] = useState<Record<string, number>>({});
-  const [saveState,setSaveState]=useState("");
-  const [mcqSubmitted, setMcqSubmitted] = useState(false);
-  const [savedNote, setSavedNote] = useState(false);
 
-  const existingProgress = progressMap[lesson.id];
+  const [checkedSteps, setCheckedSteps] = useState<Record<number, boolean>>({});
+  const [mcqMode, setMcqMode] = useState<McqMode>('assessment');
+  const [attemptNumber, setAttemptNumber] = useState<number>(1);
+  const [selectedOptionIds, setSelectedOptionIds] = useState<Record<string, string>>({});
+  const [mcqSubmitted, setMcqSubmitted] = useState(false);
+  const [lastEvaluation, setLastEvaluation] = useState<AssessmentEvaluation | null>(null);
+  const [persistenceNotice, setPersistenceNotice] = useState<PersistenceNotice | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [savedNote, setSavedNote] = useState(false);
+  const isSubmittingRef = useRef(false);
+
+  const persistedProgress = progressMap[lesson.id];
+  const temporaryProgress = temporaryProgressMap[lesson.id];
+  const existingProgress = persistedProgress ?? temporaryProgress;
+
+  // Hydration-safe, attempt-scoped shuffled MCQs (frozen during active attempt; reshuffled on Retake)
+  const preparedMcqs = useMemo(
+    () =>
+      prepareMcqAttempt(lesson.mcqs, {
+        lessonId: lesson.id,
+        attemptNumber,
+        shuffleQuestions: attemptNumber > 1 && mcqMode === 'assessment',
+      }),
+    [lesson.mcqs, lesson.id, attemptNumber, mcqMode]
+  );
+
+  const unansweredCount = countUnansweredQuestions(preparedMcqs, selectedOptionIds);
 
   const moduleCode = String(course.moduleNumber).padStart(2, '0');
   const courseOverviewHref = `/courses/${course.slug}`;
@@ -74,19 +110,128 @@ export function LessonDetailClient({
   const nextItem =
     currentIdx >= 0 && currentIdx < allLessons.length - 1 ? allLessons[currentIdx + 1] : null;
 
+  const handleSelectOption = (questionId: string, optionId: string) => {
+    if (isSubmittingRef.current) return;
+    setSelectedOptionIds((prev) => ({ ...prev, [questionId]: optionId }));
+    // Clear stale score / feedback immediately when answers are edited
+    if (mcqSubmitted) {
+      setMcqSubmitted(false);
+      setLastEvaluation(null);
+    }
+    if (persistenceNotice) {
+      setPersistenceNotice(null);
+    }
+  };
+
+  const handleRetakeAssessment = () => {
+    if (isSubmittingRef.current) return;
+    setSelectedOptionIds({});
+    setMcqSubmitted(false);
+    setLastEvaluation(null);
+    setPersistenceNotice(null);
+    setAttemptNumber((prev) => prev + 1);
+  };
+
+  const handleJumpToUnanswered = () => {
+    const firstId = findFirstUnansweredQuestionId(preparedMcqs, selectedOptionIds);
+    if (!firstId || typeof document === 'undefined') return;
+    const el = document.getElementById(`mcq-question-${firstId}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.focus({ preventScroll: true });
+    }
+  };
+
   const handleSubmitMcq = async () => {
-    const result = evaluateLessonAssessment(lesson.mcqs, mcqAnswers);
+    if (isSubmittingRef.current) return;
+    const canonicalAnswers = mapSelectedOptionIdsToCanonicalAnswers(preparedMcqs, selectedOptionIds);
+    const result = evaluateLessonAssessment(
+      preparedMcqs.map((q) => ({ id: q.id, correctIndex: q.correctOriginalIndex })),
+      canonicalAnswers
+    );
     if (!result.allAnswered || result.total === 0) return;
+
+    isSubmittingRef.current = true;
+    setIsSubmitting(true);
     setMcqSubmitted(true);
-    setSaveState("Saving…");
+    setLastEvaluation(result);
+    setPersistenceNotice({
+      kind: 'saving',
+      primary: PROGRESS_MESSAGES.SAVING,
+    });
+
     try {
-      await saveLessonProgress(lesson.id, course.slug, result.completed, result.score, result.total);
-      setSaveState(
-        result.completed
-          ? `Progress saved (${result.score}/${result.total} — Completed)`
-          : `Assessment recorded (${result.score}/${result.total}) — review explanations and retake to mark complete`
+      const saveResult = await saveLessonProgress(
+        lesson.id,
+        course.slug,
+        result.completed,
+        result.score,
+        result.total
       );
-    } catch { setSaveState("Save failed. Submit again to retry."); }
+
+      if (saveResult.persisted) {
+        const scoreSummary = saveResult.record.completed
+          ? `Attempt: ${result.score}/${result.total} · Best: ${saveResult.record.bestScore}/${saveResult.record.mcqTotal} (Completed)`
+          : `Attempt: ${result.score}/${result.total} — review explanations and retake to mark complete`;
+        setPersistenceNotice({
+          kind: 'saved',
+          primary: saveResult.message,
+          detail: scoreSummary,
+        });
+      } else {
+        setPersistenceNotice({
+          kind: 'failed',
+          primary: PROGRESS_MESSAGES.SAVE_FAILED,
+          detail: PROGRESS_MESSAGES.TEMPORARY_ONLY,
+        });
+      }
+    } catch {
+      setPersistenceNotice({
+        kind: 'failed',
+        primary: PROGRESS_MESSAGES.SAVE_FAILED,
+        detail: PROGRESS_MESSAGES.TEMPORARY_ONLY,
+      });
+    } finally {
+      isSubmittingRef.current = false;
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleRetrySave = async () => {
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
+    setIsSubmitting(true);
+    setPersistenceNotice({
+      kind: 'saving',
+      primary: PROGRESS_MESSAGES.SAVING,
+    });
+    try {
+      const res = await retryPendingProgressWrites();
+      if (res.failed === 0 && res.succeeded > 0) {
+        setPersistenceNotice({
+          kind: 'saved',
+          primary:
+            user && user.emailVerified
+              ? PROGRESS_MESSAGES.SAVED_ACCOUNT
+              : PROGRESS_MESSAGES.SAVED_DEVICE,
+        });
+      } else {
+        setPersistenceNotice({
+          kind: 'failed',
+          primary: PROGRESS_MESSAGES.SAVE_FAILED,
+          detail: PROGRESS_MESSAGES.TEMPORARY_ONLY,
+        });
+      }
+    } catch {
+      setPersistenceNotice({
+        kind: 'failed',
+        primary: PROGRESS_MESSAGES.SAVE_FAILED,
+        detail: PROGRESS_MESSAGES.TEMPORARY_ONLY,
+      });
+    } finally {
+      isSubmittingRef.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   const handleSaveNote = async () => {
@@ -187,7 +332,11 @@ export function LessonDetailClient({
           <p className="text-lg text-[var(--accent-burgundy)] mt-1.5">{lesson.titlePa}</p>
         )}
         <p className="text-sm sm:text-base text-[var(--ink-secondary)] mt-3">
-          {language === 'pa' ? lesson.summaryPa : language === 'hi' ? 'English summary · '+lesson.summary : lesson.summary}
+          {language === 'pa'
+            ? lesson.summaryPa
+            : language === 'hi'
+              ? 'English summary · ' + lesson.summary
+              : lesson.summary}
         </p>
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -201,12 +350,20 @@ export function LessonDetailClient({
             <span>{savedNote ? 'Saved to Notebook' : 'Save Operational Brief to Notebook'}</span>
           </button>
 
-          {existingProgress?.completed && (
+          {persistedProgress?.completed && (
             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-burgundy)]">
               <CheckCircle2 className="w-4 h-4" />
               <span>
-                Completed (Canonical Progress: {existingProgress.mcqScore}/{existingProgress.mcqTotal})
+                Completed (Best: {persistedProgress.bestScore}/{persistedProgress.mcqTotal} · Attempts:{' '}
+                {persistedProgress.totalAttempts})
               </span>
+            </span>
+          )}
+
+          {!persistedProgress?.completed && temporaryProgress && (
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)]">
+              <AlertTriangle className="w-4 h-4 text-[var(--accent-burgundy)]" />
+              <span>{PROGRESS_MESSAGES.TEMPORARY_ONLY}</span>
             </span>
           )}
         </div>
@@ -319,34 +476,76 @@ export function LessonDetailClient({
       </section>
 
       {/* Interactive Self-Assessment MCQs */}
-      <section className="py-8">
-        <h2 className="font-display text-2xl font-semibold text-[var(--ink-primary)] mb-2">
-          Chamber Self-Assessment MCQ
-        </h2>
-        <p className="text-xs text-[var(--ink-muted)] mb-6">
-          Scores are stored against the canonical lesson identifier ({lesson.id}) across all reading languages.
-        </p>
+      <section className="py-8" aria-labelledby="chamber-mcq-heading">
+        <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+          <div>
+            <h2
+              id="chamber-mcq-heading"
+              className="font-display text-2xl font-semibold text-[var(--ink-primary)] mb-1"
+            >
+              Chamber Self-Assessment MCQ
+            </h2>
+            <p className="text-xs text-[var(--ink-muted)]">
+              Scores are stored against the canonical lesson identifier ({lesson.id}) across all reading languages.
+              Options are shuffled per attempt without altering correct answers.
+              {existingProgress && (
+                <>
+                  {' '}
+                  Best score: <strong>{existingProgress.bestScore}/{existingProgress.mcqTotal}</strong>
+                  {existingProgress.completed ? ' · Completion earned & preserved' : ''}
+                </>
+              )}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Quiz mode">
+            {(['assessment', 'practice'] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={mcqMode === mode}
+                onClick={() => {
+                  setMcqMode(mode);
+                  setMcqSubmitted(false);
+                  setLastEvaluation(null);
+                  setPersistenceNotice(null);
+                }}
+                className={`px-3 py-1.5 text-xs font-medium min-h-[36px] transition-colors ${
+                  mcqMode === mode
+                    ? 'bg-[var(--accent-navy)] text-white'
+                    : 'border border-[var(--border-hairline)] text-[var(--ink-secondary)]'
+                }`}
+              >
+                {mode === 'assessment' ? 'Assessment Mode' : 'Practice Mode'}
+              </button>
+            ))}
+          </div>
+        </div>
 
         <div className="space-y-6">
-          {lesson.mcqs.map((q, qIdx) => {
-            const selected = mcqAnswers[q.id];
+          {preparedMcqs.map((q, qIdx) => {
+            const selectedId = selectedOptionIds[q.id];
+            const showExplanation =
+              mcqSubmitted || (mcqMode === 'practice' && Boolean(selectedId));
             return (
-              <div
+              <fieldset
                 key={q.id}
-                className="p-6 border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+                id={`mcq-question-${q.id}`}
+                tabIndex={-1}
+                className="p-6 border border-[var(--border-hairline)] bg-[var(--bg-surface)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-burgundy)]"
               >
-                <p className="text-sm font-semibold text-[var(--ink-primary)] mb-4">
+                <legend className="text-sm font-semibold text-[var(--ink-primary)] mb-4">
                   {qIdx + 1}. {q.question}
-                </p>
+                </legend>
                 <div className="space-y-2.5">
-                  {q.options.map((opt, optIdx) => {
-                    const isPicked = selected === optIdx;
-                    const isCorrect = optIdx === q.correctIndex;
+                  {q.options.map((opt) => {
+                    const isPicked = selectedId === opt.optionId;
+                    const isCorrect = opt.optionId === q.correctOptionId;
                     return (
                       <label
-                        key={optIdx}
+                        key={opt.optionId}
                         className={`flex items-start gap-3 p-3 border text-sm cursor-pointer transition-colors ${
-                          mcqSubmitted && isCorrect
+                          showExplanation && isCorrect
                             ? 'border-[var(--accent-navy)] bg-[var(--bg-subtle)]'
                             : isPicked
                               ? 'border-[var(--accent-burgundy)] bg-[var(--bg-canvas)]'
@@ -355,23 +554,28 @@ export function LessonDetailClient({
                       >
                         <input
                           type="radio"
-                          name={q.id}
+                          name={`${q.id}-attempt-${attemptNumber}`}
+                          value={opt.optionId}
                           checked={isPicked}
-                          onChange={() =>
-                            setMcqAnswers((prev) => ({ ...prev, [q.id]: optIdx }))
-                          }
+                          disabled={isSubmitting}
+                          onChange={() => handleSelectOption(q.id, opt.optionId)}
                           className="mt-1 accent-[var(--accent-burgundy)]"
                         />
-                        <span className="text-[var(--ink-primary)]">{opt}</span>
+                        <span className="text-[var(--ink-primary)]">
+                          <span className="font-mono-legal text-xs font-semibold mr-2 text-[var(--ink-muted)]">
+                            {opt.displayLetter}.
+                          </span>
+                          {opt.text}
+                        </span>
                       </label>
                     );
                   })}
                 </div>
 
-                {mcqSubmitted && (
+                {showExplanation && (
                   <div className="mt-4 p-4 bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs space-y-1">
                     <p className="font-semibold text-[var(--ink-primary)]">
-                      {selected === q.correctIndex ? 'Correct Answer' : 'Review Explanation'} ·{' '}
+                      {selectedId === q.correctOptionId ? 'Correct Answer' : 'Review Explanation'} ·{' '}
                       <span className="font-mono-legal text-[var(--accent-burgundy)]">
                         {q.statuteRef}
                       </span>
@@ -379,44 +583,120 @@ export function LessonDetailClient({
                     <p className="text-[var(--ink-secondary)] leading-relaxed">{q.explanation}</p>
                   </div>
                 )}
-              </div>
+              </fieldset>
             );
           })}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-4">
+        {/* Question-by-question review summary after submission */}
+        {mcqSubmitted && lastEvaluation && (
+          <div
+            className="mt-6 p-4 border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-xs space-y-2"
+            aria-label="Question-by-question review summary"
+          >
+            <p className="font-semibold text-[var(--ink-primary)]">
+              Attempt #{attemptNumber} Review: {lastEvaluation.score}/{lastEvaluation.total} (
+              {lastEvaluation.passed
+                ? 'Passed'
+                : `Pass mark: ${lastEvaluation.passingScore}/${lastEvaluation.total}`}
+              )
+            </p>
+            <ul className="flex flex-wrap gap-2">
+              {preparedMcqs.map((q, idx) => {
+                const correct = selectedOptionIds[q.id] === q.correctOptionId;
+                return (
+                  <li key={q.id}>
+                    <a
+                      href={`#mcq-question-${q.id}`}
+                      className={`inline-block px-2.5 py-1 border font-medium ${
+                        correct
+                          ? 'border-[var(--accent-navy)] text-[var(--ink-primary)]'
+                          : 'border-[var(--accent-burgundy)] text-[var(--accent-burgundy)]'
+                      }`}
+                    >
+                      Q{idx + 1}: {correct ? 'Correct' : 'Review'}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           <button
             type="button"
             suppressHydrationWarning
-            disabled={saveState==="Saving…" || !lesson.mcqs.length || lesson.mcqs.some(q => mcqAnswers[q.id] == null)} onClick={() => void handleSubmitMcq()}
-            className="px-6 py-2.5 text-sm font-medium bg-[var(--accent-burgundy)] text-white hover:bg-[var(--accent-burgundy-hover)]"
+            disabled={isSubmitting || !preparedMcqs.length || unansweredCount > 0}
+            onClick={() => void handleSubmitMcq()}
+            className="px-6 py-2.5 text-sm font-medium bg-[var(--accent-burgundy)] text-white hover:bg-[var(--accent-burgundy-hover)] disabled:opacity-50"
           >
-            {lesson.mcqs.some(q => mcqAnswers[q.id] == null) ? "Answer all questions to submit" : "Submit Assessment & Save Progress"}
+            {isSubmitting
+              ? PROGRESS_MESSAGES.SAVING
+              : unansweredCount > 0
+                ? `Answer all questions to submit (${unansweredCount} remaining)`
+                : 'Submit Assessment & Save Progress'}
           </button>
-          <span role="status">{saveState}</span>
-          {progressSaveStatus === 'failed' && pendingProgressRetries > 0 && (
+
+          {unansweredCount > 0 && (
             <button
               type="button"
-              onClick={async () => {
-                setSaveState('Retrying sync…');
-                const res = await retryPendingProgressWrites();
-                setSaveState(
-                  res.failed === 0 && res.succeeded > 0
-                    ? 'Pending progress synced'
-                    : 'Sync still failing. Check connection and retry.'
-                );
-              }}
-              className="px-3 py-1.5 text-xs font-medium border border-[var(--accent-burgundy)] text-[var(--accent-burgundy)] hover:bg-[var(--bg-subtle)]"
+              onClick={handleJumpToUnanswered}
+              className="px-4 py-2.5 text-xs font-medium border border-[var(--border-hairline)] text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
             >
-              Retry failed sync ({pendingProgressRetries})
+              Jump to unanswered question
             </button>
           )}
-          {(!user || !user.emailVerified) && (
-            <span className="text-xs text-[var(--ink-muted)]">
-              Progress is saved locally in this browser; sign in with a verified Google account to sync it permanently to your Chamber account.
-            </span>
+
+          {mcqSubmitted && (
+            <button
+              type="button"
+              disabled={isSubmitting}
+              onClick={handleRetakeAssessment}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-medium border border-[var(--accent-navy)] text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Retake Assessment</span>
+            </button>
+          )}
+
+          {(persistenceNotice?.kind === 'failed' ||
+            (progressSaveStatus === 'failed' && pendingProgressRetries > 0)) && (
+            <button
+              type="button"
+              disabled={isSubmitting}
+              onClick={() => void handleRetrySave()}
+              className="px-4 py-2 text-xs font-medium border border-[var(--accent-burgundy)] text-[var(--accent-burgundy)] hover:bg-[var(--bg-subtle)]"
+            >
+              {PROGRESS_MESSAGES.RETRY_ACTION}
+              {pendingProgressRetries > 0 ? ` (${pendingProgressRetries})` : ''}
+            </button>
           )}
         </div>
+
+        {/* Accessible persistence status & error feedback */}
+        {persistenceNotice && (
+          <div
+            role={persistenceNotice.kind === 'failed' ? 'alert' : 'status'}
+            aria-live={persistenceNotice.kind === 'failed' ? 'assertive' : 'polite'}
+            className={`mt-4 p-3 border text-xs ${
+              persistenceNotice.kind === 'failed'
+                ? 'border-[var(--accent-burgundy)] bg-[var(--bg-subtle)] text-[var(--accent-burgundy)]'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)]'
+            }`}
+          >
+            <p className="font-semibold">{persistenceNotice.primary}</p>
+            {persistenceNotice.detail && (
+              <p className="mt-1 text-[var(--ink-secondary)]">{persistenceNotice.detail}</p>
+            )}
+          </div>
+        )}
+
+        {(!user || !user.emailVerified) && (
+          <p className="mt-3 text-xs text-[var(--ink-muted)]">
+            When browser storage is available, progress is saved on this device; sign in with a verified Google account to sync it to your Chamber account.
+          </p>
+        )}
       </section>
 
       {/* Academic Content Phase 01 (AC01) — Additive Deep Study Companion for linked parent lesson */}

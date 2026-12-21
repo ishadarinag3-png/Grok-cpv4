@@ -1,7 +1,8 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { resolveIntegrationBaseUrl } from './_base-url';
 
-const BASE_URL = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:3000';
+const BASE_URL = resolveIntegrationBaseUrl();
 
 describe('Phase 60 — Courtroom Simulator Live HTTP Integration', () => {
   test('GET /api/courtroom-simulator returns 3 fictional scenarios with privacy and draft flags', async () => {

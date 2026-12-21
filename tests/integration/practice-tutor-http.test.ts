@@ -1,11 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { resolveIntegrationBaseUrl } from './_base-url';
 
-const BASE_URL =
-  process.env.SMOKE_BASE_URL ||
-  process.env.CLPAV4_BASE_URL ||
-  process.env.TEST_BASE_URL ||
-  'http://127.0.0.1:3000';
+const BASE_URL = resolveIntegrationBaseUrl();
 
 describe('Phase 63 & 52 — /api/practice-tutor & /practice-tutor live HTTP checks', () => {
   it('GET /api/practice-tutor returns 5 drills, analytics snapshot, and hard-locked policy with no-store', async () => {

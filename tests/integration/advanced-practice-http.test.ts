@@ -1,7 +1,8 @@
 import {it} from 'node:test';
 import assert from 'node:assert/strict';
 import {PHASES} from '../../lib/advanced-practice/catalogue';
-const base=process.env.SMOKE_BASE_URL||'http://127.0.0.1:3000';
+import { resolveIntegrationBaseUrl } from './_base-url';
+const base = resolveIntegrationBaseUrl();
 async function inspect(path:string,status=200,marker?:string){
  const r=await fetch(base+path,{signal:AbortSignal.timeout(15000)});
  assert.equal(r.status,status,path);

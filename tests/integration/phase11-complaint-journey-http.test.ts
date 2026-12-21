@@ -1,7 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { resolveIntegrationBaseUrl } from './_base-url';
 
-const BASE_URL = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:3000';
+const BASE_URL = resolveIntegrationBaseUrl();
 
 describe('Phase 11 Complaint-to-Police-Report HTTP Integration (/api/phase11-complaint-journey & /courses)', () => {
   it('GET /api/phase11-complaint-journey returns 6 stages, 5 questions, 4 statutory categories, and hard policy locks', async () => {

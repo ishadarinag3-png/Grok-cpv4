@@ -1,7 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { resolveIntegrationBaseUrl } from './_base-url';
 
-const BASE_URL = process.env.SMOKE_BASE_URL || process.env.CLPAV4_BASE_URL || 'http://127.0.0.1:3000';
+const BASE_URL = resolveIntegrationBaseUrl();
 
 describe('Phase 47 & 48 — Personalised Legal Digests & Bilingual Punjabi-English Hub HTTP Integration', () => {
   it('GET /api/legal-digests returns default digest, bilingual lexicon, categories, and hard-locked policy with no-store', async () => {

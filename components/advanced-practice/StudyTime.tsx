@@ -27,7 +27,7 @@ export function StudyTime({track=false}:{track?:boolean}){
     if(document.visibilityState!=='visible'||!document.hasFocus()||now-last>60000)return;
     try{
       if(localStorage.getItem(CONSENT)!=='yes')return;
-      safeSetLocalStorageItem({key:DATA,value:addBucket(localStorage.getItem(DATA)||'[]',now),dataKind:'ui_preference'});notify();setTime(now);
+      const res=safeSetLocalStorageItem({key:DATA,value:addBucket(localStorage.getItem(DATA)||'[]',now),dataKind:'ui_preference'});if(!res.persisted){setError('Device storage unavailable. Time was not recorded.');return;}setError('');notify();setTime(now);
     }catch{setError('Device storage unavailable. Time was not recorded.')}
   },BUCKET_MS);
   return()=>{clearInterval(timer);window.removeEventListener('pointerdown',activity);window.removeEventListener('keydown',activity);window.removeEventListener('scroll',activity,true)};

@@ -1,7 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { resolveIntegrationBaseUrl } from './_base-url';
 
-const BASE_URL = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:3176';
+const BASE_URL = resolveIntegrationBaseUrl();
 const API = `${BASE_URL}/api/phase16-vigilance-ndps-arms`;
 
 async function post(payload: unknown) {

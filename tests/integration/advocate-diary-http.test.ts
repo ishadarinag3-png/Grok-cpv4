@@ -1,7 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { resolveIntegrationBaseUrl } from './_base-url';
 
-const BASE_URL = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:3000';
+const BASE_URL = resolveIntegrationBaseUrl();
 
 describe('Phase 57 — Digital Advocate Diary HTTP Integration', () => {
   it('GET /advocate-diary renders HTTP 200 with noindex and synthetic memory-only privacy notice', async () => {
