@@ -7,10 +7,10 @@
 
 | Phase / Workstream | Infrastructure | Directory / Routes | Draft Content | Translation Parity | Functional Verification | Legal Verification | Production Acceptance |
 |---|---|---|---|---|---|---|---|
-| Core Curriculum (Modules 00–10, 15 lessons, 75 MCQs) | WORKING | WORKING | DRAFT CONTENT (15/15) | EN 15/15, PA 15/15, HI 6/15 full + 9/15 stubs (disclosed) | WORKING (verified) | REQUIRES LEGAL VERIFICATION | OPEN (Owner Gate) |
+| Core Curriculum (Modules 00–10, 15 lessons, 75 MCQs) | WORKING | WORKING | DRAFT CONTENT (15/15) | EN 15/15, PA 15/15, HI 15/15 full drafts | WORKING (verified) | REQUIRES LEGAL VERIFICATION | OPEN (Owner Gate) |
 | Advanced Practice (110 chapters) | WORKING | WORKING | DRAFT CONTENT (110/110) | EN+PA 110/110 (0 Devanagari in PA) | WORKING (verified) | REQUIRES LEGAL VERIFICATION | OPEN (Owner Gate) |
-| Academic Companions AC01–AC31 & AC33 (32 phases, 1,193,329 words) | WORKING (lazy-loaded API) | WORKING | DRAFT CONTENT (32/33) | Bilingual EN+PA (Gurmukhi pure) | WORKING (verified) | REQUIRES LEGAL VERIFICATION | OPEN (Owner Gate) |
-| Academic Companion AC32 (NDPS Act 1985) | WORKING | WORKING | PARTIALLY WORKING (Part 1 S01–S13 saved; Part 2 pending) | Draft Part 1 only | PARTIALLY WORKING | REQUIRES LEGAL VERIFICATION | OPEN |
+| Academic Companions AC01–AC33 (33 phases, 1,233,063 words) | WORKING (lazy-loaded API) | WORKING | DRAFT CONTENT (33/33; AC01 3/10 ch loaded) | Bilingual EN+PA (Gurmukhi pure) | WORKING (verified) | REQUIRES LEGAL VERIFICATION | OPEN (Owner Gate) |
+| Academic Companion AC32 (NDPS Act 1985) | WORKING | WORKING | DRAFT CONTENT (Full S01–S25 integrated) | Bilingual EN+PA (Gurmukhi pure) | WORKING (verified) | REQUIRES LEGAL VERIFICATION | OPEN (Owner Gate) |
 | Judgments Archive (`/judgments`) | WORKING | WORKING | DRAFT CONTENT (16 SC draft briefs + sample records) | EN+PA bilingual | WORKING (verified) | REQUIRES LEGAL VERIFICATION | OPEN (Owner Gate) |
 | Daily Judgments Feed (`/daily-judgments`) | WORKING | WORKING | Owner-gated intake | EN+PA structure | WORKING (verified) | REQUIRES OWNER FEED ACTIVATION | OPEN (Owner Gate) |
 | Practice Hub, Judgment Search, Precedents, Law Comparison, Special Statutes | WORKING | WORKING | DRAFT CONTENT | EN/PA/HI labels | WORKING (verified) | REQUIRES LEGAL VERIFICATION | OPEN (Owner Gate) |
