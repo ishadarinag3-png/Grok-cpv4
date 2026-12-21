@@ -1,7 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { resolveIntegrationBaseUrl } from './_base-url';
 
-const BASE_URL = process.env.INTEGRATION_BASE_URL || 'http://127.0.0.1:3000';
+const BASE_URL = resolveIntegrationBaseUrl();
 
 describe('Phase 55 & 65 HTTP Integration: /api/release-readiness and /release-readiness', () => {
   it('GET /api/release-readiness returns 200 with 10-point gate, 9 technical PASS, Gate #10 HOLD, and no-store', async () => {

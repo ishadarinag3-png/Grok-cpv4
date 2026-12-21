@@ -1,7 +1,8 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { resolveIntegrationBaseUrl } from './_base-url';
 
-const BASE_URL = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:3000';
+const BASE_URL = resolveIntegrationBaseUrl();
 
 describe('Phase 42 — Advanced Judgment & Citation Search Live HTTP Integration', () => {
   test('GET /api/judgment-search returns indexed records, facet counts, privacy policy, and rejects treatment=good_law with 422', async () => {

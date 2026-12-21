@@ -1,7 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { resolveIntegrationBaseUrl } from './_base-url';
 
-const BASE_URL = process.env.SMOKE_BASE_URL || process.env.INTEGRATION_BASE_URL || process.env.CLPAV4_BASE_URL || 'http://127.0.0.1:3000';
+const BASE_URL = resolveIntegrationBaseUrl();
 
 describe('Phase 49 — Punjab Practice Bulletin live HTTP API', () => {
   it('GET /api/punjab-practice-bulletin returns synthetic bulletins, policy locks, and compiled brief preview', async () => {

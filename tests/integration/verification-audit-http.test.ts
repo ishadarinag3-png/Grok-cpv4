@@ -1,7 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { resolveIntegrationBaseUrl } from './_base-url';
 
-const BASE_URL = process.env.INTEGRATION_BASE_URL || 'http://127.0.0.1:3000';
+const BASE_URL = resolveIntegrationBaseUrl();
 
 describe('Phase 53 & 54 — /api/verification-audit & /verification-audit live HTTP integration', () => {
   it('GET /api/verification-audit returns 7-rule compliance scorecard, editorial queue, and policy with Cache-Control: no-store', async () => {

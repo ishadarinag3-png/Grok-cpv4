@@ -1,7 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { resolveIntegrationBaseUrl } from './_base-url';
 
-const BASE_URL = process.env.SMOKE_BASE_URL || process.env.CLPAV4_BASE_URL || 'http://127.0.0.1:3000';
+const BASE_URL = resolveIntegrationBaseUrl();
 
 describe('Phase 45, 61 & 64 — Chamber Workspace, Research Folders & Commercial Tiers HTTP Integration', () => {
   it('GET /api/chamber-workspace returns seeded folders, chamber roles/tasks, 5 tiers, and hard-locked policy with no-store', async () => {

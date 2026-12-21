@@ -3,11 +3,22 @@
 import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
+  mergeLessonAssessmentAttempt,
+  mergeProgressRecords,
+  normalizeLessonProgressRecord,
+  type LessonProgressRecord,
+} from '@/lib/learner-progress';
+import {
+  clearUserRetryQueue,
   createInitialProgressSyncState,
   enqueueProgressRetry,
   flushProgressRetryQueue,
   markProgressWriteSaved,
+  persistGuestProgressMap,
+  PROGRESS_MESSAGES,
+  readGuestProgressMap,
   rollbackProgressMapEntry,
+  type ProgressSaveResult,
   type ProgressSaveStatus,
   type ProgressSyncState,
 } from '@/lib/progress-sync';
@@ -54,12 +65,7 @@ export interface LastVisitedRecord {
 }
 
 export interface LessonProgressMap {
-  [lessonId: string]: {
-    completed: boolean;
-    mcqScore: number;
-    mcqTotal: number;
-    courseSlug: string;
-  };
+  [lessonId: string]: LessonProgressRecord;
 }
 
 interface AcademyContextValue {
@@ -76,6 +82,7 @@ interface AcademyContextValue {
   searchOpen: boolean;
   exploreSheetOpen: boolean;
   lastVisited: LastVisitedRecord | null;
+  storageWarning: string | null;
   setLanguage: (lang: LanguageMode) => void;
   setTheme: (theme: ThemeMode) => void;
   setReadingWidth: (width: ReadingWidthMode) => void;
@@ -89,6 +96,7 @@ interface AcademyContextValue {
   logOut: () => Promise<void>;
   authError: string | null;
   progressMap: LessonProgressMap;
+  temporaryProgressMap: LessonProgressMap;
   progressLoading: boolean;
   progressComplete: boolean;
   progressSaveStatus: ProgressSaveStatus;
@@ -101,48 +109,11 @@ interface AcademyContextValue {
     completed: boolean,
     mcqScore: number,
     mcqTotal: number
-  ) => Promise<void>;
+  ) => Promise<ProgressSaveResult>;
 }
 
-const GUEST_PROGRESS_STORAGE_KEY = 'clpa_guest_progress_v1';
 const PROGRESS_PAGE_SIZE = 50;
 const PROGRESS_MAX_PAGES = 20;
-
-function readGuestProgressFromStorage(): LessonProgressMap {
-  if (typeof window === 'undefined') return {};
-  try {
-    const raw = window.localStorage.getItem(GUEST_PROGRESS_STORAGE_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw) as unknown;
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
-    const clean: LessonProgressMap = {};
-    for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
-      if (!value || typeof value !== 'object') continue;
-      const entry = value as Record<string, unknown>;
-      const safeId = key.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 128);
-      if (!safeId) continue;
-      const mcqTotal = Math.max(0, Math.min(Number(entry.mcqTotal || 0), 100));
-      const mcqScore = Math.max(0, Math.min(Number(entry.mcqScore || 0), mcqTotal));
-      clean[safeId] = {
-        completed: Boolean(entry.completed),
-        mcqScore,
-        mcqTotal,
-        courseSlug: typeof entry.courseSlug === 'string' ? entry.courseSlug.slice(0, 120) : '',
-      };
-    }
-    return clean;
-  } catch {
-    return {};
-  }
-}
-
-function writeGuestProgressToStorage(map: LessonProgressMap): void {
-  safeSetLocalStorageItem({
-    key: GUEST_PROGRESS_STORAGE_KEY,
-    value: JSON.stringify(map),
-    dataKind: 'bookmark_metadata',
-  });
-}
 
 const AcademyContext = createContext<AcademyContextValue | undefined>(undefined);
 
@@ -205,15 +176,18 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
   const [searchOpen, setSearchOpen] = useState<boolean>(false);
   const [exploreSheetOpen, setExploreSheetOpen] = useState<boolean>(false);
   const [lastVisited, setLastVisited] = useState<LastVisitedRecord | null>(null);
+  const [storageWarning, setStorageWarning] = useState<string | null>(null);
   const [prefsHydrated, setPrefsHydrated] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [progressMap, setProgressMap] = useState<LessonProgressMap>({});
+  const [temporaryProgressMap, setTemporaryProgressMap] = useState<LessonProgressMap>({});
   const [progressLoading, setProgressLoading] = useState(false);
   const [progressComplete, setProgressComplete] = useState(true);
   const [progressSync, setProgressSync] = useState<ProgressSyncState>(() =>
     createInitialProgressSyncState()
   );
   const progressMapRef = useRef<LessonProgressMap>({});
+  const temporaryProgressMapRef = useRef<LessonProgressMap>({});
   const progressSyncRef = useRef<ProgressSyncState>(progressSync);
   const authGenerationRef = useRef(0);
   const activeUidRef = useRef<string | null>(null);
@@ -221,6 +195,10 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     progressMapRef.current = progressMap;
   }, [progressMap]);
+
+  useEffect(() => {
+    temporaryProgressMapRef.current = temporaryProgressMap;
+  }, [temporaryProgressMap]);
 
   useEffect(() => {
     progressSyncRef.current = progressSync;
@@ -311,7 +289,7 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
           }
         }
       } catch {
-        // Ignore malformed localStorage
+        // Ignore unavailable or malformed localStorage
       } finally {
         setPrefsHydrated(true);
       }
@@ -355,7 +333,7 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
       setAuthReady(true);
 
       if (!currentUser) {
-        const localGuestMap = readGuestProgressFromStorage();
+        const localGuestMap = readGuestProgressMap();
         setProgressMap(localGuestMap);
         setProgressLoading(false);
         setProgressComplete(true);
@@ -413,7 +391,7 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
 
       if (!currentUser.emailVerified) {
         if (isCurrentGeneration()) {
-          setProgressMap(readGuestProgressFromStorage());
+          setProgressMap(readGuestProgressMap());
           setProgressLoading(false);
           setProgressComplete(true);
         }
@@ -446,13 +424,10 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
           if (!isCurrentGeneration()) return;
 
           progSnap.forEach((docSnap) => {
-            const d = docSnap.data();
-            nextMap[docSnap.id] = {
-              completed: Boolean(d.completed),
-              mcqScore: Number(d.mcqScore || 0),
-              mcqTotal: Number(d.mcqTotal || 0),
-              courseSlug: String(d.courseSlug || ''),
-            };
+            const normalized = normalizeLessonProgressRecord(docSnap.data());
+            if (normalized) {
+              nextMap[docSnap.id] = normalized;
+            }
           });
 
           pagesFetched += 1;
@@ -463,29 +438,35 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
           lastDoc = progSnap.docs[progSnap.docs.length - 1];
         }
 
-        // Merge any guest progress accumulated locally before sign-in
-        const pendingGuestMap = readGuestProgressFromStorage();
+        // Safely merge any guest progress accumulated locally before sign-in without losing completion or higher scores
+        const pendingGuestMap = readGuestProgressMap();
         const guestEntries = Object.entries(pendingGuestMap);
         if (guestEntries.length > 0) {
           const syncedIds: string[] = [];
           for (const [lessonId, guestEntry] of guestEntries) {
-            const remoteEntry = nextMap[lessonId];
-            const shouldPush =
+            const safeLessonId = lessonId.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 128);
+            if (!safeLessonId) continue;
+            const remoteEntry = nextMap[safeLessonId];
+            const merged = mergeProgressRecords(remoteEntry, guestEntry);
+            if (!merged) continue;
+
+            const needsRemoteWrite =
               !remoteEntry ||
-              (guestEntry.completed && !remoteEntry.completed) ||
-              guestEntry.mcqScore > remoteEntry.mcqScore;
-            if (shouldPush) {
-              const safeLessonId = lessonId.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 128);
-              if (!safeLessonId) continue;
-              nextMap[safeLessonId] = guestEntry;
+              merged.completed !== remoteEntry.completed ||
+              merged.bestScore > remoteEntry.bestScore ||
+              merged.mcqTotal > remoteEntry.mcqTotal;
+
+            nextMap[safeLessonId] = merged;
+
+            if (needsRemoteWrite) {
               try {
                 await setDoc(doc(db, 'users', currentUser.uid, 'progress', safeLessonId), {
                   ownerId: currentUser.uid,
                   lessonId: safeLessonId,
-                  courseSlug: guestEntry.courseSlug.slice(0, 120),
-                  completed: guestEntry.completed,
-                  mcqScore: Math.max(0, Math.min(guestEntry.mcqScore, guestEntry.mcqTotal)),
-                  mcqTotal: Math.max(0, Math.min(guestEntry.mcqTotal, 100)),
+                  courseSlug: merged.courseSlug.slice(0, 120),
+                  completed: merged.completed,
+                  mcqScore: Math.max(0, Math.min(merged.bestScore, merged.mcqTotal)),
+                  mcqTotal: Math.max(0, Math.min(merged.mcqTotal, 100)),
                   updatedAt: serverTimestamp(),
                 });
                 syncedIds.push(lessonId);
@@ -503,7 +484,10 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
             for (const id of syncedIds) {
               delete remaining[id];
             }
-            writeGuestProgressToStorage(remaining);
+            const writeResult = persistGuestProgressMap(remaining);
+            if (!writeResult.persisted) {
+              setStorageWarning(writeResult.reason);
+            }
           }
         }
 
@@ -526,10 +510,23 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  const persistPreference = useCallback(
+    (key: string, value: string, dataKind: 'ui_preference' | 'bookmark_metadata' = 'ui_preference') => {
+      const res = safeSetLocalStorageItem({ key, value, dataKind });
+      if (!res.persisted) {
+        setStorageWarning(res.reason);
+      } else {
+        setStorageWarning(null);
+      }
+      return res;
+    },
+    []
+  );
+
   const setLanguage = useCallback(
     (nextLang: LanguageMode) => {
       setLanguageState(nextLang);
-      safeSetLocalStorageItem({ key: 'clpa_lang', value: nextLang, dataKind: 'ui_preference' });
+      persistPreference('clpa_lang', nextLang, 'ui_preference');
       if (user && user.emailVerified) {
         const userRef = doc(db, 'users', user.uid);
         updateDoc(userRef, {
@@ -538,13 +535,13 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
         }).catch(() => {});
       }
     },
-    [user]
+    [user, persistPreference]
   );
 
   const setTheme = useCallback(
     (nextTheme: ThemeMode) => {
       setThemeState(nextTheme);
-      safeSetLocalStorageItem({ key: 'clpa_theme', value: nextTheme, dataKind: 'ui_preference' });
+      persistPreference('clpa_theme', nextTheme, 'ui_preference');
       if (user && user.emailVerified) {
         const userRef = doc(db, 'users', user.uid);
         updateDoc(userRef, {
@@ -553,40 +550,52 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
         }).catch(() => {});
       }
     },
-    [user]
+    [user, persistPreference]
   );
 
-  const setReadingWidth = useCallback((width: ReadingWidthMode) => {
-    setReadingWidthState(width);
-    safeSetLocalStorageItem({ key: 'clpa_reading_width', value: width, dataKind: 'ui_preference' });
-  }, []);
+  const setReadingWidth = useCallback(
+    (width: ReadingWidthMode) => {
+      setReadingWidthState(width);
+      persistPreference('clpa_reading_width', width, 'ui_preference');
+    },
+    [persistPreference]
+  );
 
-  const setReadingFontSize = useCallback((size: ReadingFontSizeMode) => {
-    setReadingFontSizeState(size);
-    safeSetLocalStorageItem({ key: 'clpa_reading_size', value: size, dataKind: 'ui_preference' });
-  }, []);
+  const setReadingFontSize = useCallback(
+    (size: ReadingFontSizeMode) => {
+      setReadingFontSizeState(size);
+      persistPreference('clpa_reading_size', size, 'ui_preference');
+    },
+    [persistPreference]
+  );
 
   const toggleScalesMotion = useCallback(() => {
     setScalesMotionEnabled((prev) => {
       const next = !prev;
-      safeSetLocalStorageItem({ key: 'clpa_scales_motion', value: next ? 'running' : 'paused', dataKind: 'ui_preference' });
+      persistPreference('clpa_scales_motion', next ? 'running' : 'paused', 'ui_preference');
       return next;
     });
-  }, []);
+  }, [persistPreference]);
 
-  const setSidebarCollapsed = useCallback((collapsed: boolean) => {
-    setSidebarCollapsedState(collapsed);
-    safeSetLocalStorageItem({ key: 'clpa_sidebar_collapsed', value: String(collapsed), dataKind: 'ui_preference' });
-  }, []);
+  const setSidebarCollapsed = useCallback(
+    (collapsed: boolean) => {
+      setSidebarCollapsedState(collapsed);
+      persistPreference('clpa_sidebar_collapsed', String(collapsed), 'ui_preference');
+    },
+    [persistPreference]
+  );
 
-  const recordVisit = useCallback((visit: Omit<LastVisitedRecord, 'visitedAt'>) => {
-    const entry: LastVisitedRecord = {
-      ...visit,
-      visitedAt: new Date().toISOString(),
-    };
-    setLastVisited(entry);
-    safeSetLocalStorageItem({ key: 'clpa_last_visited', value: JSON.stringify(entry), dataKind: 'bookmark_metadata' });
-  }, []);
+  const recordVisit = useCallback(
+    (visit: Omit<LastVisitedRecord, 'visitedAt'>) => {
+      const entry: LastVisitedRecord = {
+        ...visit,
+        visitedAt: new Date().toISOString(),
+      };
+      setLastVisited(entry);
+      persistPreference('clpa_last_visited', JSON.stringify(entry), 'bookmark_metadata');
+    },
+    [persistPreference]
+  );
 
   const signIn = useCallback(async () => {
     setAuthError(null);
@@ -600,7 +609,8 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
 
   const logOut = useCallback(async () => {
     setAuthError(null);
-    setProgressSync(createInitialProgressSyncState());
+    setTemporaryProgressMap({});
+    setProgressSync((prev) => clearUserRetryQueue(prev));
     await signOutUser();
   }, []);
 
@@ -611,93 +621,218 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
       completed: boolean,
       mcqScore: number,
       mcqTotal: number
-    ) => {
+    ): Promise<ProgressSaveResult> => {
       const safeLessonId = lessonId.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 128);
-      if (!safeLessonId) return;
+      const normalizedTotal = Math.max(0, Math.min(Math.round(mcqTotal), 100));
+      const normalizedScore = Math.max(0, Math.min(Math.round(mcqScore), normalizedTotal));
+      const safeSlug = courseSlug.slice(0, 120);
 
-      const normalizedTotal = Math.max(0, Math.min(mcqTotal, 100));
-      const normalizedScore = Math.max(0, Math.min(mcqScore, normalizedTotal));
-      const nextEntry = {
-        completed,
-        mcqScore: normalizedScore,
-        mcqTotal: normalizedTotal,
-        courseSlug: courseSlug.slice(0, 120),
-      };
+      const priorBase = mergeProgressRecords(
+        progressMapRef.current[safeLessonId],
+        temporaryProgressMapRef.current[safeLessonId]
+      );
+      const mergedRecord = mergeLessonAssessmentAttempt(priorBase, {
+        courseSlug: safeSlug,
+        passed: completed,
+        score: normalizedScore,
+        total: normalizedTotal,
+      });
 
+      if (!safeLessonId) {
+        return {
+          persisted: false,
+          target: 'memory-only',
+          record: mergedRecord,
+          message: PROGRESS_MESSAGES.SAVE_FAILED,
+          detail: PROGRESS_MESSAGES.TEMPORARY_ONLY,
+          reason: 'Invalid lesson identifier.',
+        };
+      }
+
+      // Guest / unverified local-device persistence path
       if (!user || !user.emailVerified) {
-        const guest = { ...readGuestProgressFromStorage(), [safeLessonId]: nextEntry };
-        writeGuestProgressToStorage(guest);
-        setProgressMap(guest);
+        setProgressSync((prev) => ({ ...prev, status: 'saving', lastError: null }));
+        const diskGuest = readGuestProgressMap();
+        const combined: LessonProgressMap = { ...diskGuest };
+        for (const [k, v] of Object.entries(progressMapRef.current)) {
+          const m = mergeProgressRecords(combined[k], v);
+          if (m) combined[k] = m;
+        }
+        const mergedWithDisk = mergeProgressRecords(combined[safeLessonId], mergedRecord) ?? mergedRecord;
+        combined[safeLessonId] = mergedWithDisk;
+
+        const writeResult = persistGuestProgressMap(combined);
+        if (!writeResult.persisted) {
+          // Preserve temporary progress in memory while reporting honest failure
+          setTemporaryProgressMap((prev) => ({ ...prev, [safeLessonId]: mergedWithDisk }));
+          setProgressSync((prev) => ({
+            ...prev,
+            status: 'failed',
+            lastError: writeResult.reason,
+          }));
+          return {
+            persisted: false,
+            target: 'memory-only',
+            record: mergedWithDisk,
+            message: PROGRESS_MESSAGES.SAVE_FAILED,
+            detail: PROGRESS_MESSAGES.TEMPORARY_ONLY,
+            reason: writeResult.reason,
+            blockedByPrivacyGuard: writeResult.blockedByPrivacyGuard,
+          };
+        }
+
+        setProgressMap(combined);
+        setTemporaryProgressMap((prev) => {
+          if (!(safeLessonId in prev)) return prev;
+          const next = { ...prev };
+          delete next[safeLessonId];
+          return next;
+        });
         setProgressSync((prev) => ({
           ...prev,
           status: 'saved',
           lastSavedLessonId: safeLessonId,
           lastError: null,
         }));
-        return;
+        return {
+          persisted: true,
+          target: 'device',
+          record: mergedWithDisk,
+          message: PROGRESS_MESSAGES.SAVED_DEVICE,
+        };
       }
+
+      // Signed-in verified account persistence path (Firestore)
       const targetUid = user.uid;
-      const previousEntry = progressMapRef.current[safeLessonId];
+      const previousPersisted = progressMapRef.current[safeLessonId];
       const path = `users/${targetUid}/progress/${safeLessonId}`;
 
       setProgressSync((prev) => ({ ...prev, status: 'saving', lastError: null }));
-      setProgressMap((prev) => ({ ...prev, [safeLessonId]: nextEntry }));
+      setProgressMap((prev) => ({ ...prev, [safeLessonId]: mergedRecord }));
 
       try {
         await setDoc(doc(db, 'users', targetUid, 'progress', safeLessonId), {
           ownerId: targetUid,
           lessonId: safeLessonId,
-          courseSlug: nextEntry.courseSlug,
-          completed: nextEntry.completed,
-          mcqScore: nextEntry.mcqScore,
-          mcqTotal: nextEntry.mcqTotal,
+          courseSlug: mergedRecord.courseSlug,
+          completed: mergedRecord.completed,
+          mcqScore: mergedRecord.bestScore,
+          mcqTotal: mergedRecord.mcqTotal,
           updatedAt: serverTimestamp(),
         });
       } catch (error) {
         const message =
           error instanceof Error ? error.message : 'Unable to save progress to Chamber account.';
         if (auth.currentUser?.uid === targetUid) {
-          setProgressMap((prev) => rollbackProgressMapEntry(prev, safeLessonId, previousEntry));
+          setProgressMap((prev) => rollbackProgressMapEntry(prev, safeLessonId, previousPersisted));
+          setTemporaryProgressMap((prev) => ({ ...prev, [safeLessonId]: mergedRecord }));
           setProgressSync((prev) =>
             enqueueProgressRetry(
               prev,
               targetUid,
               {
                 lessonId: safeLessonId,
-                courseSlug: nextEntry.courseSlug,
-                completed: nextEntry.completed,
-                mcqScore: nextEntry.mcqScore,
-                mcqTotal: nextEntry.mcqTotal,
+                courseSlug: mergedRecord.courseSlug,
+                completed: mergedRecord.completed,
+                mcqScore: mergedRecord.bestScore,
+                mcqTotal: mergedRecord.mcqTotal,
+                bestScore: mergedRecord.bestScore,
+                latestScore: mergedRecord.latestScore,
+                totalAttempts: mergedRecord.totalAttempts,
+                firstCompletedAt: mergedRecord.firstCompletedAt,
+                latestAttemptAt: mergedRecord.latestAttemptAt,
+                assessmentVersion: mergedRecord.assessmentVersion,
               },
               message
             )
           );
         }
         handleFirestoreError(error, OperationType.WRITE, path);
-        throw error;
+        return {
+          persisted: false,
+          target: 'memory-only',
+          record: mergedRecord,
+          message: PROGRESS_MESSAGES.SAVE_FAILED,
+          detail: PROGRESS_MESSAGES.TEMPORARY_ONLY,
+          reason: message,
+        };
       }
+
       if (auth.currentUser?.uid === targetUid) {
-        setProgressMap((prev) => ({ ...prev, [safeLessonId]: nextEntry }));
+        setProgressMap((prev) => ({ ...prev, [safeLessonId]: mergedRecord }));
+        setTemporaryProgressMap((prev) => {
+          if (!(safeLessonId in prev)) return prev;
+          const next = { ...prev };
+          delete next[safeLessonId];
+          return next;
+        });
         setProgressSync((prev) => markProgressWriteSaved(prev, targetUid, safeLessonId));
       }
+
+      return {
+        persisted: true,
+        target: 'account',
+        record: mergedRecord,
+        message: PROGRESS_MESSAGES.SAVED_ACCOUNT,
+      };
     },
     [user]
   );
 
   const retryPendingProgressWrites = useCallback(async () => {
+    // Guest retry path for failed localStorage writes
     if (!user || !user.emailVerified) {
-      return { succeeded: 0, failed: 0 };
+      const pendingEntries = Object.entries(temporaryProgressMapRef.current);
+      if (pendingEntries.length === 0) {
+        return { succeeded: 0, failed: 0 };
+      }
+      setProgressSync((prev) => ({ ...prev, status: 'saving', lastError: null }));
+      const combined: LessonProgressMap = {
+        ...readGuestProgressMap(),
+        ...progressMapRef.current,
+      };
+      for (const [id, tempRecord] of pendingEntries) {
+        const merged = mergeProgressRecords(combined[id], tempRecord);
+        if (merged) combined[id] = merged;
+      }
+      const writeResult = persistGuestProgressMap(combined);
+      if (!writeResult.persisted) {
+        setProgressSync((prev) => ({
+          ...prev,
+          status: 'failed',
+          lastError: writeResult.reason,
+        }));
+        return { succeeded: 0, failed: pendingEntries.length };
+      }
+      setProgressMap(combined);
+      setTemporaryProgressMap({});
+      setProgressSync((prev) => ({
+        ...prev,
+        status: 'saved',
+        lastSavedLessonId: pendingEntries[pendingEntries.length - 1][0],
+        lastError: null,
+      }));
+      return { succeeded: pendingEntries.length, failed: 0 };
     }
+
+    // Signed-in retry path with out-of-order merge protection
     const targetUid = user.uid;
     setProgressSync((prev) => ({ ...prev, status: 'saving', lastError: null }));
     const result = await flushProgressRetryQueue(progressSyncRef.current, targetUid, async (payload) => {
+      const existing = progressMapRef.current[payload.lessonId];
+      const normalizedPayload = normalizeLessonProgressRecord(payload, payload.courseSlug);
+      const safeMerged = mergeProgressRecords(existing, normalizedPayload ?? undefined);
+      const completedToWrite = safeMerged ? safeMerged.completed : payload.completed;
+      const scoreToWrite = safeMerged ? safeMerged.bestScore : payload.mcqScore;
+      const totalToWrite = safeMerged ? safeMerged.mcqTotal : payload.mcqTotal;
+
       await setDoc(doc(db, 'users', targetUid, 'progress', payload.lessonId), {
         ownerId: targetUid,
         lessonId: payload.lessonId,
         courseSlug: payload.courseSlug,
-        completed: payload.completed,
-        mcqScore: payload.mcqScore,
-        mcqTotal: payload.mcqTotal,
+        completed: completedToWrite,
+        mcqScore: scoreToWrite,
+        mcqTotal: totalToWrite,
         updatedAt: serverTimestamp(),
       });
     });
@@ -707,12 +842,18 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
         setProgressMap((prev) => {
           const next = { ...prev };
           for (const p of result.succeededPayloads) {
-            next[p.lessonId] = {
-              completed: p.completed,
-              mcqScore: p.mcqScore,
-              mcqTotal: p.mcqTotal,
-              courseSlug: p.courseSlug,
-            };
+            const normalized = normalizeLessonProgressRecord(p, p.courseSlug);
+            const merged = mergeProgressRecords(next[p.lessonId], normalized ?? undefined);
+            if (merged) {
+              next[p.lessonId] = merged;
+            }
+          }
+          return next;
+        });
+        setTemporaryProgressMap((prev) => {
+          const next = { ...prev };
+          for (const p of result.succeededPayloads) {
+            delete next[p.lessonId];
           }
           return next;
         });
@@ -725,6 +866,13 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
       failed: result.failedCount + result.exhaustedCount,
     };
   }, [user]);
+
+  const guestPendingCount =
+    !user || !user.emailVerified ? Object.keys(temporaryProgressMap).length : 0;
+  const accountPendingCount =
+    user && user.emailVerified
+      ? progressSync.pendingQueue.filter((item) => item.uid === user.uid).length
+      : 0;
 
   return (
     <AcademyErrorBoundary>
@@ -743,6 +891,7 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
           searchOpen,
           exploreSheetOpen,
           lastVisited,
+          storageWarning,
           setLanguage,
           setTheme,
           setReadingWidth,
@@ -756,13 +905,12 @@ export function AcademyProvider({ children }: { children: React.ReactNode }) {
           logOut,
           authError,
           progressMap,
+          temporaryProgressMap,
           progressLoading,
           progressComplete,
           progressSaveStatus: progressSync.status,
           progressSaveError: progressSync.lastError,
-          pendingProgressRetries: user
-            ? progressSync.pendingQueue.filter((item) => item.uid === user.uid).length
-            : 0,
+          pendingProgressRetries: accountPendingCount + guestPendingCount,
           retryPendingProgressWrites,
           saveLessonProgress,
         }}
